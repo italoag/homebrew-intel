@@ -273,6 +273,11 @@ def migration_plan(partial=False):
 
 
 def migrate(apply, partial=False):
+    if apply:
+        # O clone local do tap precisa estar fresco: brew lê o sha256 do
+        # bottle block da fórmula e divergência com o asset publicado aborta
+        # o despejo no meio da migração (caso openjpeg).
+        brew('update', capture=False)
     snapshot, installed, plan, blocked = migration_plan(partial)
     tap = snapshot['tap']
     # Pacotes já instalados a partir deste tap não precisam de migração:
