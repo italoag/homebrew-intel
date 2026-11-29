@@ -1,0 +1,4 @@
+# p11-kit linka libintl do gettext quando presente no ambiente de build
+# (meson detecta opportunisticamente); upstream não declara e o
+# brew linkage --test reprova o bottle. Declarada aqui ate upstream corrigir.
+gettext

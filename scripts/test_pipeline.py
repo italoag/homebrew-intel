@@ -57,9 +57,13 @@ class SafetyTests(unittest.TestCase):
     def test_migration_download_failure_keeps_existing_packages(self):
         with tempfile.TemporaryDirectory() as tmp:
             plan = [{'full_name': 'u/intel/jq', 'action': 'reinstall', 'previous_origin': 'homebrew/core'}]
+            def fail_on_fetch(*args, **kwargs):
+                if args[0] == 'fetch':
+                    raise RuntimeError('network down')
+                return ''
             with patch.object(sync, 'WORK', Path(tmp)), \
                  patch.object(sync, 'migration_plan', return_value=({'tap': 'u/intel'}, [], plan, {})), \
-                 patch.object(sync, 'brew', side_effect=RuntimeError('network down')) as commands:
+                 patch.object(sync, 'brew', side_effect=fail_on_fetch) as commands:
                 with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(RuntimeError, 'network down'):
                     sync.migrate(True)
                 self.assertEqual(commands.call_args.args, ('fetch', '--force-bottle', 'u/intel/jq'))
@@ -319,11 +323,48 @@ end
             (root / 'Patches' / 'folly' / 'fix.diff').write_text('diff')
             source = 'class Folly < Formula\n  url "x"\nend\n'
             with patch.object(p, 'ROOT', root):
-                once = p.add_local_patches({'folly': source})['folly']
-                twice = p.add_local_patches({'folly': once})['folly']
+                once = p.add_local_patches({'folly': source}, 'italoag/intel')['folly']
+                twice = p.add_local_patches({'folly': once}, 'italoag/intel')['folly']
             self.assertIn('Patches/folly/fix.diff', once)
             self.assertEqual(once.count('patch do'), 1)
             self.assertEqual(twice.count('patch do'), 1)
+
+    def test_extra_deps_injected_after_last_depends_on(self):
+        # p11-kit linka libintl do gettext sem declarar: extra-deps.txt injeta
+        # o depends_on qualificado após o último; se upstream declarar, vira no-op.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'Patches' / 'p11-kit').mkdir(parents=True)
+            (root / 'Patches' / 'p11-kit' / 'extra-deps.txt').write_text('gettext\n')
+            source = ('class P11Kit < Formula\n  url "x"\n'
+                      '  depends_on "italoag/intel/libtasn1"\n'
+                      '  def install\n  end\nend\n')
+            with patch.object(p, 'ROOT', root):
+                out = p.add_local_patches({'p11-kit': source}, 'italoag/intel')['p11-kit']
+            self.assertIn('depends_on "italoag/intel/gettext"', out)
+            dep_lines = [l for l in out.splitlines() if 'depends_on' in l]
+            self.assertEqual(dep_lines[-1], '  depends_on "italoag/intel/gettext"')
+            again = p.add_local_patches.__wrapped__ if 0 else None
+            with patch.object(p, 'ROOT', root):
+                twice = p.add_local_patches({'p11-kit': out}, 'italoag/intel')['p11-kit']
+            self.assertEqual(twice.count('depends_on "italoag/intel/gettext"'), 1)
+
+    def test_extra_deps_enter_graph_for_cascade(self):
+        # A aresta no grafo é o que invalida o fp: sem ela, bump do gettext
+        # não reconstruiria o p11-kit e o bottle quebraria em silêncio.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'Patches' / 'p11-kit').mkdir(parents=True)
+            (root / 'Patches' / 'p11-kit' / 'extra-deps.txt').write_text('gettext\n')
+            def info_by_name(ref):
+                short = ref.split('/')[-1]
+                return {'full_name': short, 'bottle': {}, 'aliases': [], 'oldnames': []}
+            with patch.object(p, 'ROOT', root), \
+                 patch.object(p, 'formula_info', side_effect=info_by_name), \
+                 patch.object(p, 'deps', return_value=[]), \
+                 patch.object(p, 'run', return_value='class P11Kit < Formula\nend\n'):
+                graph, *_ = p.build_graph(['p11-kit'], set())
+        self.assertEqual(graph['p11-kit'], ['gettext'])
 
     def test_heavy_deps_are_recognized_and_prioritized(self):
         self.assertTrue(p.heavy('llvm@21'))

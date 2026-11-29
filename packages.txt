@@ -186,10 +186,8 @@ nss
 oci-cli
 oniguruma
 onnx
-onnxruntime
 openclaw-cli
 openexr
-openjdk
 openjdk@21
 openjdk@25
 openjpeg

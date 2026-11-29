@@ -255,6 +255,19 @@ def short_name(key):
     return key.split('/')[-1]
 
 
+def extra_deps(name):
+    # Patches/<short>/extra-deps.txt: deps que o upstream não declara mas o
+    # binário linka (ex.: p11-kit -> libintl do gettext). Sem a declaração o
+    # brew linkage --test reprova o bottle como "undeclared dependency". Uma
+    # dep por linha, nome curto upstream; entra no grafo (cascata de fp) e na
+    # fórmula gerada. Se o upstream passar a declarar, vira no-op inofensivo.
+    path = ROOT / 'Patches' / short_name(name) / 'extra-deps.txt'
+    if not path.is_file():
+        return []
+    return [line.strip() for line in path.read_text().splitlines()
+            if line.strip() and not line.startswith('#')]
+
+
 def topo(roots, graph):
     order, active, done = [], set(), set()
     def visit(name):
@@ -755,7 +768,9 @@ def build_graph(roots, external_taps):
             continue
         if info['full_name'].removeprefix('homebrew/core/') != name:
             raise RuntimeError('Use nome canônico em vez de alias: ' + name)
-        graph[name] = [canonical(dep, external_taps) for dep in deps(full_ref)]
+        discovered = [canonical(dep, external_taps) for dep in deps(full_ref)]
+        injected = [canonical(dep, external_taps) for dep in extra_deps(name)]
+        graph[name] = list(dict.fromkeys(discovered + injected))
         sources[name] = run('brew', 'cat', '--formula', full_ref, capture=True)
         # arm64-only upstream (openjdk 27 largou Intel): o install recusa no
         # runner x86_64; o info JSON nem expõe o requisito, só a fonte.
@@ -871,13 +886,26 @@ def write_aux_files(aliases, renames):
         renames_path.unlink()
 
 
-def add_local_patches(normalized):
+def add_local_patches(normalized, tap):
     # Patches/<short>/*.diff que a fórmula não referencia entram como patch
     # block no tap gerado: correções nossas para quebras do SDK 26 (ex.: folly
     # compilando com -mno-sse2) sem editar o upstream.
     for name, source in normalized.items():
         patch_dir = ROOT / 'Patches' / short_name(name)
+        for dep in extra_deps(name):
+            line = f'  depends_on "{tap}/{dep}"\n'
+            if line in source:
+                continue
+            matches = list(re.finditer(r'(?m)^  depends_on [^\n]+\n', source))
+            if matches:
+                idx = matches[-1].end()
+                source = source[:idx] + line + source[idx:]
+            else:
+                head, sep, tail = source.rpartition('\nend\n')
+                if sep:
+                    source = head + '\n' + line + 'end\n' + tail
         if not patch_dir.is_dir():
+            normalized[name] = source
             continue
         for patch_file in sorted(patch_dir.glob('*.diff')):
             rel = patch_file.relative_to(ROOT).as_posix()
@@ -1041,7 +1069,7 @@ def plan():
     # para o membro canônico, ou resolveriam no alias do core.
     normalized = add_local_patches(
         {name: transform(src, tap, set(graph), reusable[name], lookup)
-         for name, src in sources.items()})
+         for name, src in sources.items()}, tap)
     write_aux_files(alias_map, renames)
     patches, patch_shas = collect_patches(order, normalized, file_owner)
     for rel, content in patches.items():
