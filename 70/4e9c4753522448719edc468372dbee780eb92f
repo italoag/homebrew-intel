@@ -1,0 +1,21 @@
+dep-substitutions.json
+  s_a6c2d66b4b0258::t_f431051741b3ea 2
+scripts/test_pipeline.py
+  s_a6c2d66b4b0258::t_6359be6311250d 374,377-378,384,395
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "704e9c4753522448719edc468372dbee780eb92f",
+  "prompts": {},
+  "sessions": {
+    "s_a6c2d66b4b0258": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "malleable-nigella",
+        "model": "unknown"
+      },
+      "human_author": "Italo A. G. <182202+italoag@users.noreply.github.com>"
+    }
+  }
+}
