@@ -70,7 +70,7 @@ class OpenclawCli < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "46d66a8eccb53e6160a497dbfbd67e0b37bad561ab2faab9cc3b4f8ddbd162a9"
+    sha256 cellar: :any, tahoe: "d322b7445d49376834e6a68ec4d7353548c721253bce4f235f50a498b71d643a"
   end
 
 end

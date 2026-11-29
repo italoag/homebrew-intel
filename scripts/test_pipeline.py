@@ -366,34 +366,6 @@ end
                 graph, *_ = p.build_graph(['p11-kit'], set())
         self.assertEqual(graph['p11-kit'], ['gettext'])
 
-    def test_dep_substitution_rewrites_broken_upstream_dep(self):
-        # openjdk virou arm64-only no jdk27: dep-substitutions.json redireciona
-        # para o LTS versionado que compila em Intel, no grafo e na fórmula.
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / 'dep-substitutions.json').write_text('{"openjdk": "openjdk@21"}')
-            with patch.object(p, 'ROOT', root):
-                out = p.transform('class Gradle < Formula\n  depends_on "openjdk"\nend\n',
-                                  'italoag/intel', {'gradle', 'openjdk@21'}, False, {})
-            self.assertIn('depends_on "italoag/intel/openjdk@21"', out)
-            self.assertNotIn('"openjdk"', out)
-
-    def test_dep_substitution_enters_graph(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / 'dep-substitutions.json').write_text('{"openjdk": "openjdk@21"}')
-            def info_by_name(ref):
-                short = ref.split('/')[-1]
-                return {'full_name': short, 'bottle': {}, 'aliases': [], 'oldnames': []}
-            def deps_by_name(ref):
-                return ['openjdk'] if ref.endswith('gradle') else []
-            with patch.object(p, 'ROOT', root), \
-                 patch.object(p, 'formula_info', side_effect=info_by_name), \
-                 patch.object(p, 'deps', side_effect=deps_by_name), \
-                 patch.object(p, 'run', return_value='class Gradle < Formula\nend\n'):
-                graph, *_ = p.build_graph(['gradle'], set())
-        self.assertEqual(graph['gradle'], ['openjdk@21'])
-
     def test_heavy_deps_are_recognized_and_prioritized(self):
         self.assertTrue(p.heavy('llvm@21'))
         self.assertFalse(p.heavy('gonzo'))

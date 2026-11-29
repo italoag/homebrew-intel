@@ -51,5 +51,9 @@ class GitDelta < Formula
     output = pipe_output(bin/"delta", git_log_output)
     assert_match "Hello, Delta!", output
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "c36c291c4824892c4682484b784cd77567a3bd92ff8ac5584a9dcc5580b121f7"
+  end
 
 end

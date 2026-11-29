@@ -33,7 +33,15 @@ class Watchman < Formula
     depends_on "italoag/intel/openssl@4"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "vendor", "--manifest-path", "watchman/cli/Cargo.toml"
+  end
+
   def install
+    ENV["RUST_VENDORED_CRATES_DIR"] = buildpath/"vendor"
+
     # Match the F14 ABI in bottled Folly instead of compiling for the host CPU.
     if OS.linux? && Tab.for_formula(Formula["italoag/intel/folly"]).built_as_bottle
       ENV["HOMEBREW_OPTFLAGS"] = Hardware::CPU.optimization_flags.fetch(Hardware.oldest_cpu)
@@ -75,7 +83,7 @@ class Watchman < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "bf5a115d88a28867455af66ac9e6446c2b504cb0dfb8ec0d0c7e8ca07297fb28"
+    sha256 cellar: :any, tahoe: "e40f670c876abd403d839872e7cef55f2e9236831c32a219b16de349761f9ca8"
   end
 
 end

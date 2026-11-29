@@ -1,8 +1,8 @@
 {
   "tap": "italoag/intel",
-  "fingerprint": "65677c07486c1278dd048a7f686c6b995cf260a34ff3b90400257f700005a3c4",
+  "fingerprint": "d5235399219ac89976b8d1a4985759f66b59b94c800e10a17952471f230ab356",
   "tag": "tahoe-bottles",
-  "core_commit": "525ea535743ae163b3b891bb57804c8c7f83b30d",
+  "core_commit": "70c7d3b20e755869d9c9b4ae6e99ffc023c720a9",
   "roots": [
     "jq",
     "abseil",
@@ -188,7 +188,6 @@
     "oci-cli",
     "oniguruma",
     "onnx",
-    "onnxruntime",
     "openclaw-cli",
     "openexr",
     "openjdk@21",
@@ -574,11 +573,6 @@
     "nss",
     "oci-cli",
     "onnx",
-    "eigen",
-    "nlohmann-json",
-    "re2",
-    "safeint",
-    "onnxruntime",
     "openclaw-cli",
     "openjdk@21",
     "openssl@3",
@@ -589,6 +583,7 @@
     "python@3.12",
     "python@3.13",
     "qrcp",
+    "re2",
     "ruby",
     "asciidoctor",
     "ripgrep",
@@ -658,7 +653,6 @@
     "double-conversion",
     "doxygen",
     "dstp",
-    "eigen",
     "fast_float",
     "firefly",
     "flatbuffers",
@@ -716,7 +710,6 @@
     "minisign",
     "nasm",
     "nettle",
-    "nlohmann-json",
     "npth",
     "oniguruma",
     "opus",
@@ -733,7 +726,6 @@
     "re2",
     "rustscan",
     "s-lang",
-    "safeint",
     "sfsexp",
     "spdlog",
     "talloc",
@@ -748,13 +740,7 @@
     "xtrans"
   ],
   "pending": [
-    "ghidra",
-    "git-delta",
-    "gonzo",
-    "llvm",
-    "localai",
-    "node",
-    "onnxruntime",
-    "openclaw-cli"
+    "gnupg",
+    "llvm"
   ]
 }

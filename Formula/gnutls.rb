@@ -85,7 +85,7 @@ class Gnutls < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "6f652c63a56d72f62c6dbb4cbc9f2191434e5b7c32975d5925fff58606a020d6"
+    sha256 tahoe: "19d5665cee8330de5d9918c6a4c7ccea9c25a59b50e34a4656f0e2620605c2c6"
   end
 
 end
