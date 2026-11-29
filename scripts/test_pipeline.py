@@ -371,17 +371,17 @@ end
         # para o LTS versionado que compila em Intel, no grafo e na fórmula.
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / 'dep-substitutions.json').write_text('{"openjdk": "openjdk@21"}')
+            (root / 'dep-substitutions.json').write_text('{"openjdk": "openjdk@25"}')
             with patch.object(p, 'ROOT', root):
                 out = p.transform('class Gradle < Formula\n  depends_on "openjdk"\nend\n',
-                                  'italoag/intel', {'gradle', 'openjdk@21'}, False, {})
-            self.assertIn('depends_on "italoag/intel/openjdk@21"', out)
+                                  'italoag/intel', {'gradle', 'openjdk@25'}, False, {})
+            self.assertIn('depends_on "italoag/intel/openjdk@25"', out)
             self.assertNotIn('"openjdk"', out)
 
     def test_dep_substitution_enters_graph(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / 'dep-substitutions.json').write_text('{"openjdk": "openjdk@21"}')
+            (root / 'dep-substitutions.json').write_text('{"openjdk": "openjdk@25"}')
             def info_by_name(ref):
                 short = ref.split('/')[-1]
                 return {'full_name': short, 'bottle': {}, 'aliases': [], 'oldnames': []}
@@ -392,7 +392,7 @@ end
                  patch.object(p, 'deps', side_effect=deps_by_name), \
                  patch.object(p, 'run', return_value='class Gradle < Formula\nend\n'):
                 graph, *_ = p.build_graph(['gradle'], set())
-        self.assertEqual(graph['gradle'], ['openjdk@21'])
+        self.assertEqual(graph['gradle'], ['openjdk@25'])
 
     def test_heavy_deps_are_recognized_and_prioritized(self):
         self.assertTrue(p.heavy('llvm@21'))
