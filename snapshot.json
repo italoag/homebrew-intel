@@ -1,8 +1,8 @@
 {
   "tap": "italoag/intel",
-  "fingerprint": "986cf414a9d7db8e83d69b2317cfa7c0ffc60ae4347a0b9c7432cfdd245d1f25",
+  "fingerprint": "88cbc61ad70e0b03c5ed9cff69a85fa6d321e146cec1384ceee371271b579505",
   "tag": "tahoe-bottles",
-  "core_commit": "941ded336c5487681bbdb34154919122b374f0a6",
+  "core_commit": "9cb9713d4699f7d3996ee87d7ad9920aed48124f",
   "roots": [
     "gradle",
     "jq",
@@ -358,7 +358,7 @@
     "webp",
     "libtiff",
     "little-cms2",
-    "openjdk@21",
+    "openjdk@25",
     "gradle",
     "automake",
     "libtool",
@@ -482,7 +482,6 @@
     "libuninameslist",
     "woff2",
     "fontforge",
-    "openjdk@25",
     "ghidra",
     "jbig2dec",
     "spdlog",
@@ -578,6 +577,7 @@
     "onnx",
     "openapi-generator",
     "openclaw-cli",
+    "openjdk@21",
     "openssl@3",
     "pinentry-mac",
     "pipx",
@@ -744,7 +744,6 @@
     "xtrans"
   ],
   "pending": [
-    "ghidra",
     "llvm",
     "openapi-generator"
   ]

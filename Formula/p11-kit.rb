@@ -13,7 +13,6 @@ class P11Kit < Formula
   depends_on "italoag/intel/pkgconf" => :build
   depends_on "italoag/intel/ca-certificates"
   depends_on "italoag/intel/libtasn1"
-  depends_on "italoag/intel/gettext"
 
   uses_from_macos "italoag/intel/libffi"
 
@@ -47,7 +46,7 @@ class P11Kit < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "51f5e4b72532816e820897ee1972f55d1fb58d0c9b34c902d40ed37f17bfbf55"
+    sha256 tahoe: "021a99ff41b562b1b0b871367501b4456e59dca25480323bc31f0597a5ff6979"
   end
 
 end
