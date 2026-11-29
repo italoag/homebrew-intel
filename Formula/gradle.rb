@@ -17,7 +17,7 @@ class Gradle < Formula
   end
 
   depends_on "italoag/intel/gradle-completion"
-  depends_on "italoag/intel/openjdk@25"
+  depends_on "italoag/intel/openjdk@21"
 
   allow_network_access! :test
 

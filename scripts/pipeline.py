@@ -255,6 +255,23 @@ def short_name(key):
     return key.split('/')[-1]
 
 
+def dep_substitutions():
+    # dep-substitutions.json na raiz: upstream quebrou a dep para Intel
+    # (openjdk virou arm64-only no jdk27): qualquer fórmula que dependa dele
+    # resolve para o LTS versionado que ainda compila nesta plataforma.
+    path = ROOT / 'dep-substitutions.json'
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text())
+
+
+def substitute_dep(dep, subs):
+    short = dep.removeprefix('homebrew/core/')
+    if '/' in short:
+        return dep
+    return subs.get(short, dep)
+
+
 def extra_deps(name):
     # Patches/<short>/extra-deps.txt: deps que o upstream não declara mas o
     # binário linka (ex.: p11-kit -> libintl do gettext). Sem a declaração o
@@ -304,6 +321,8 @@ def transform(source, tap, names, keep_bottle=False, lookup=None):
         raw = match[3]
         member = raw if raw in names else raw.removeprefix('homebrew/core/')
         member = lookup.get(member, member)  # alias/nome antigo -> membro canônico
+        if '/' not in member:
+            member = dep_substitutions().get(member, member)
         if member not in names and '/' not in member:
             # Nome curto que só um tap externo autorizado fornece no fechamento
             # (depends_on "x" resolvendo para owner/tap/x): qualifica para o
@@ -768,7 +787,9 @@ def build_graph(roots, external_taps):
             continue
         if info['full_name'].removeprefix('homebrew/core/') != name:
             raise RuntimeError('Use nome canônico em vez de alias: ' + name)
-        discovered = [canonical(dep, external_taps) for dep in deps(full_ref)]
+        subs = dep_substitutions()
+        discovered = [canonical(substitute_dep(dep, subs), external_taps)
+                      for dep in deps(full_ref)]
         injected = [canonical(dep, external_taps) for dep in extra_deps(name)]
         graph[name] = list(dict.fromkeys(discovered + injected))
         sources[name] = run('brew', 'cat', '--formula', full_ref, capture=True)
