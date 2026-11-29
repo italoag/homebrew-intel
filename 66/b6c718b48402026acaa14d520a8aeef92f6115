@@ -1,0 +1,25 @@
+scripts/test_pipeline.py
+  s_a6c2d66b4b0258::t_d05c156d8be389 326-327,332-358,362,364-367
+  s_a6c2d66b4b0258::t_c00c072d069354 60-63,66,359-361,363
+  s_a6c2d66b4b0258::t_2e809d036a4839 368
+scripts/pipeline.py
+  s_a6c2d66b4b0258::t_599ba1b70188a2 258-270,771-773,889,895-906,908,1072
+Patches/p11-kit/extra-deps.txt
+  s_a6c2d66b4b0258::t_2cc55630b9b88b 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "66b6c718b48402026acaa14d520a8aeef92f6115",
+  "prompts": {},
+  "sessions": {
+    "s_a6c2d66b4b0258": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "malleable-nigella",
+        "model": "unknown"
+      },
+      "human_author": "Italo A. G. <182202+italoag@users.noreply.github.com>"
+    }
+  }
+}
