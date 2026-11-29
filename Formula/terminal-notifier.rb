@@ -11,6 +11,8 @@ class TerminalNotifier < Formula
   depends_on xcode: :build
   depends_on :macos
 
+  deny_network_access!
+
   def install
     xcodebuild "-arch", Hardware::CPU.arch,
                "-project", "Terminal Notifier.xcodeproj",
@@ -35,7 +37,7 @@ class TerminalNotifier < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "10f9b33317ff488ef2070435137292549a6e54004dedf34e121024bdcb1f762e"
+    sha256 cellar: :any_skip_relocation, tahoe: "7b18c53fae7ec80e4847b281517b79eb4360ef07d71ee546cb351d9374f517c4"
   end
 
 end

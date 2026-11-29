@@ -182,7 +182,7 @@ class OciCli < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "bb92228917c9a16b77a77c3de3d0ab7156c336545a40da5dd19ffcf588b941bc"
+    sha256 cellar: :any, tahoe: "d6623b77232ac490fb5ebe9f7bfb67ff77902675812228be8d4f0215df038bda"
   end
 
 end
