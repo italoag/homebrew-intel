@@ -1489,6 +1489,49 @@ def install_missing_deps(full, tap, order_index, release=None,
         installed = set(run('brew', 'list', '--formula', capture=True).split())
 
 
+def adoptable_ci_unbuildable(short, done, asset_names, assets):
+    # Membro fora do orçamento do CI (llvm não cabe em 6h nem em 3 shards): se
+    # a versão corrente já tem bottle íntegro publicado, o shard pode adotá-lo
+    # em vez de deixar o membro pendente para sempre. Checagens: entrada no
+    # manifesto combinado (passou pela validação da esteira alguma vez), asset
+    # presente no release, nome casando com a versão da fórmula corrente (um
+    # bump upstream invalida a adoção — o bottle velho não serve para a versão
+    # nova) e sha256 do bloco igual ao digest do asset (a lição do openjpeg:
+    # bloco apontando para asset de outro conteúdo derruba o despejo).
+    entry = done.get(short) or {}
+    asset = entry.get('asset')
+    if not asset or asset not in asset_names:
+        return None
+    rb = TAP_ROOT / 'Formula' / (short + '.rb')
+    if not rb.exists():
+        return None
+    source = rb.read_text()
+    # Nome derivado da versão corrente: o .rb do shard é a fonte normalizada
+    # SEM o bloco bottle promovido (o transform o remove para membros do
+    # build_set), então bottle_assets não resolve aqui. Nossos bottles usam
+    # sempre root_url + nome padrão, nunca url explícita por arquivo.
+    version = formula_version(source)
+    if not version:
+        return None
+    revision = re.search(r'^  revision (\d+)\s*$', source, re.M)
+    suffixes = [f'_{revision.group(1)}'] if revision else []
+    suffixes.append('')
+    expected = {f'{short}-{version}{suffix}.{tag}.bottle.tar.gz'
+                for suffix in suffixes for tag in (BOTTLE_TAG, 'all')}
+    if asset not in expected:
+        return None
+    # Checagem bônus quando a fonte tem sha tahoe (ex.: fórmula promovida no
+    # modo local): digest do asset divergente denuncia substituição fora da
+    # esteira. Sem sha na fonte a validação fica pela versão — a consistência
+    # sha↔asset do despejo é garantia do bloco promovido, independente daqui.
+    sha = re.search(r'sha256[^\n]*tahoe:\s+"([0-9a-f]{64})"', source)
+    info = next((a for a in assets if a['name'] == asset), None)
+    digest = (info or {}).get('digest') or ''
+    if sha and digest.startswith('sha256:') and digest[len('sha256:'):] != sha.group(1):
+        return None
+    return asset
+
+
 def build_shard(idx, local=False):
     checks()
     started = time.monotonic()
@@ -1597,9 +1640,21 @@ def build_shard(idx, local=False):
             # Não cabe no limite de 6h: tentar só queima o runner inteiro e
             # termina em timeout, sem bottle. O bottle publicado continua
             # válido para os dependentes; a reconstrução fica para o builder
-            # dedicado (modo local, sem orçamento).
-            print(f'[{idx}] {short}: fora do CI — excede o limite de 6h do job; '
-                  'reconstruir no builder dedicado', flush=True)
+            # dedicado (modo local, sem orçamento). Quando a versão corrente
+            # já tem bottle íntegro no release, o shard o adota com o fp do
+            # plan: sem o registro o membro nunca saía da lista de pendentes
+            # (a cascata de fp muda a cada dep republicada e o CI nunca pode
+            # reconstruir), bloqueando a migração dos dependentes para sempre.
+            asset = adoptable_ci_unbuildable(short, done, asset_names, assets)
+            if asset:
+                fragment[short] = {'fp': fps[name], 'asset': asset}
+                print(f'[{idx}] {short}: fora do CI — bottle publicado adotado; '
+                      'a reconstrução segue com o builder dedicado', flush=True)
+                frag_path.write_text(json.dumps(fragment, indent=2))
+                upload_asset(release['id'], frag_path, frag_name)
+            else:
+                print(f'[{idx}] {short}: fora do CI — excede o limite de 6h do job; '
+                      'reconstruir no builder dedicado', flush=True)
             return
         if short in forced:
             # rebuild.txt (ou PIPELINE_LOCAL_REBUILD) pediu reconstrução

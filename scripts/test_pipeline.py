@@ -462,6 +462,51 @@ end
 '''
 
 
+class CiUnbuildableAdoptionTests(unittest.TestCase):
+    def test_adoptable_ci_unbuildable_validates_version_and_integrity(self):
+        # llvm não cabe no CI: o shard adota o bottle já publicado quando ele é
+        # da versão corrente. A fonte normalizada do shard não tem bloco bottle,
+        # então a validação é por nome derivado da versão; bump upstream (23.1.6
+        # -> 23.2) ou asset ausente/corrompido bloqueiam a adoção.
+        source = ('class Llvm < Formula\n'
+                  '  stable do\n'
+                  '    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"\n'
+                  '  end\n'
+                  'end\n')
+        asset = 'llvm-23.1.6.tahoe.bottle.tar.gz'
+        done = {'llvm': {'fp': 'x', 'asset': asset}}
+        assets = [{'name': asset, 'digest': 'sha256:' + 'a' * 64}]
+        with tempfile.TemporaryDirectory() as tmp:
+            tap = Path(tmp)
+            (tap / 'Formula').mkdir()
+            rb = tap / 'Formula' / 'llvm.rb'
+            rb.write_text(source)
+            with patch.object(p, 'TAP_ROOT', tap):
+                self.assertEqual(
+                    p.adoptable_ci_unbuildable('llvm', done, {asset}, assets), asset)
+                # bump de versão: o asset 23.1.6 não serve para a 23.2
+                rb.write_text(source.replace('23.1.6', '23.2.0'))
+                self.assertIsNone(
+                    p.adoptable_ci_unbuildable('llvm', done, {asset}, assets))
+                rb.write_text(source)
+                # asset removido do release
+                self.assertIsNone(
+                    p.adoptable_ci_unbuildable('llvm', done, set(), assets))
+                # digest divergente do sha da fonte promovida (cenário openjpeg)
+                promoted = source.replace('end\nend\n',
+                    'end\n  bottle do\n'
+                    '    sha256 cellar: :any, tahoe: "' + 'b' * 64 + '"\n'
+                    '  end\nend\n', 1)
+                rb.write_text(promoted)
+                self.assertIsNone(
+                    p.adoptable_ci_unbuildable('llvm', done, {asset}, assets))
+                # sha da fonte igual ao digest: adota
+                promoted_ok = promoted.replace('b' * 64, 'a' * 64)
+                rb.write_text(promoted_ok)
+                self.assertEqual(
+                    p.adoptable_ci_unbuildable('llvm', done, {asset}, assets), asset)
+
+
 class BottleReferenceTests(unittest.TestCase):
     def test_formula_version_from_explicit_and_url(self):
         self.assertEqual(p.formula_version(Z3_SOURCE), '5.4.1')
