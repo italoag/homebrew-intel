@@ -1,6 +1,5 @@
 # Bootstrap pequeno; acrescente nomes canônicos de homebrew/core.
 # Não inclua casks, aliases, HEAD ou opções de compilação.
-gradle
 jq
 
 # Detectadas no inventário local
@@ -187,7 +186,6 @@ nss
 oci-cli
 oniguruma
 onnx
-openapi-generator
 openclaw-cli
 openexr
 openjdk@21
