@@ -68,5 +68,9 @@ class OpenclawCli < Formula
     output = shell_output("#{bin}/openclaw status")
     assert_match "OpenClaw status", output
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "7f2ae3894cd060a0546ebb8c1933e86324934708a000736eabf44733e840a5db"
+  end
 
 end
