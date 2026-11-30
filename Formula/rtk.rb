@@ -1,8 +1,8 @@
 class Rtk < Formula
   desc "CLI proxy to minimize LLM token consumption"
   homepage "https://www.rtk-ai.app/"
-  url "https://github.com/rtk-ai/rtk/archive/refs/tags/v1.2.1.tar.gz"
-  sha256 "c5068215a2f3d8df7e1f6c98cac1863b6fa69bd84f282669516fdba383440ed6"
+  url "https://github.com/rtk-ai/rtk/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "7274c2ba24075b7271c35e959027af6cb9ed36aecaf1ef6adba7ffdae5fe2f91"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/rtk-ai/rtk.git", branch: "develop"
@@ -29,7 +29,7 @@ class Rtk < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "4c025d4191436072792c85745c693040135714a5a671c361e135ce9ed37d1f8d"
+    sha256 cellar: :any_skip_relocation, tahoe: "0b730395702237cb5429fa91b41cb61adf6d4f77a0a5c5612ceb778580ecfc13"
   end
 
 end
