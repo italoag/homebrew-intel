@@ -2,7 +2,7 @@
   "tap": "italoag/intel",
   "fingerprint": "7f4bcda6c4f1cf5c9e4962e4ef8fc9522e55a01e662532298f16c84dac1cc9cb",
   "tag": "tahoe-bottles",
-  "core_commit": "09e234e1aaa01e6268f0e3c2af01aaa3a4d85af2",
+  "core_commit": "b5570a2ffd88fad8905e59a1e7d660c680876b01",
   "roots": [
     "jq",
     "abseil",
