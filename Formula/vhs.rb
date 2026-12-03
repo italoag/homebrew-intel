@@ -39,7 +39,7 @@ class Vhs < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "515de0b83ecee38b76e7f0f7e501d558ef01641c31c72979b4a44896d036bd59"
+    sha256 cellar: :any_skip_relocation, tahoe: "a76d51d107bfd5f9fd01c69fee7b3c1ca66940f2a64f29ce6d3e428e1cec7940"
   end
 
 end

@@ -76,7 +76,7 @@ class Cairo < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c4606fc20f55cd22a763f92eed1580ffc8f770e8ebf6a816329c7cd3276b9ef0"
+    sha256 cellar: :any, tahoe: "64bf74926bc13b3afc3a31608b85f85e809fd9da99d5802acf6da7de1aa64eb6"
   end
 
 end

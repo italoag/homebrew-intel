@@ -1,10 +1,9 @@
 class Xapian < Formula
   desc "C++ search engine library"
   homepage "https://xapian.org/"
-  url "https://oligarchy.co.uk/xapian/2.1.0/xapian-core-2.1.0.tar.xz"
-  sha256 "8e1259586d342e3d12b5e1f772e9185a10f2ba16e541566b5c3c239f71b8aacc"
+  url "https://oligarchy.co.uk/xapian/2.2.0/xapian-core-2.2.0.tar.xz"
+  sha256 "9b6dafef9fbdb20a49c7a918279fb3acefa2a9d7cb2b5ffd06846d4cf345f595"
   license "GPL-2.0-or-later"
-  revision 1
   version_scheme 1
   compatibility_version 1
 
@@ -25,8 +24,8 @@ class Xapian < Formula
   skip_clean :la
 
   resource "bindings" do
-    url "https://oligarchy.co.uk/xapian/2.1.0/xapian-bindings-2.1.0.tar.xz"
-    sha256 "f52ec189f13b4fa66ea625a6eb94bb32dd651b9ec806be6a911dda54cbe3875c"
+    url "https://oligarchy.co.uk/xapian/2.2.0/xapian-bindings-2.2.0.tar.xz"
+    sha256 "2ecdd328a65fdd8b979ef27cece619c21e73fac068ff2bd8dc3e46f60b5a1f10"
 
     livecheck do
       formula :parent
@@ -43,14 +42,6 @@ class Xapian < Formula
     system "make", "install"
 
     resource("bindings").stage do
-      # TODO: Remove when the release wrapper is regenerated with SWIG 4.4+ (xapian/xapian@64c7de24cb)
-      # SWIG 4.3.0 swapped the mutex unlock/destroy calls, aborting Python 3.15 at exit:
-      # https://github.com/swig/swig/commit/892be2b8024d391dbc78028a2e99b7800db2ea99
-      inreplace "python3/xapian_wrap.cc" do |s|
-        s.sub! "~Mutex() {\n           PyThread_release_lock", "~Mutex() {\n           PyThread_free_lock"
-        s.sub! "Unlock() {\n           PyThread_free_lock", "Unlock() {\n           PyThread_release_lock"
-      end
-
       ENV["XAPIAN_CONFIG"] = bin/"xapian-config"
       ENV.delete "PYTHONDONTWRITEBYTECODE" # makefile relies on install .pyc files
 
@@ -71,7 +62,7 @@ class Xapian < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "7a19e1a2428a104808d387c00de9059aa5023fd954209b652c3f24bf8c99ee81"
+    sha256 cellar: :any, tahoe: "986bfbdf25b6d447133c3d14208e38bd33ef84a3eae6cf29b205f6ad8977f223"
   end
 
 end

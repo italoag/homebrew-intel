@@ -59,7 +59,7 @@ class Libwebsockets < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "1aaf161cdbd8708fa1dbc6bb04dcd7c08b202f75f037ffeed4df7fccf1865db5"
+    sha256 tahoe: "d85fd31129bd9af3fa149367d8300918509cc70561c4aa1ca846f60667f2449e"
   end
 
 end

@@ -64,7 +64,7 @@ class Pipx < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "548df69647bbbbf7466a8ea19df03d83fb9e7730d6204ab319b5222aaeb90f26"
+    sha256 cellar: :any_skip_relocation, tahoe: "1d580070be1184640c08ac696a843ea73e719938a1509de7c888a7ed5578f327"
   end
 
 end

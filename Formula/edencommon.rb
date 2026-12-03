@@ -68,5 +68,9 @@ class Edencommon < Formula
                     "-ledencommon_utils", "-lfolly", "-lfmt", "-lboost_context", "-lglog", "-o", "test"
     assert_match "ruby", shell_output("./test #{Process.pid}")
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "c7bb97d32e93b412661dc22c8665268f527621fdd76a835234f079ac2111f969"
+  end
 
 end

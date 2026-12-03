@@ -4,7 +4,7 @@ class Fontforge < Formula
   url "https://github.com/fontforge/fontforge/releases/download/20251009/fontforge-20251009.tar.xz"
   sha256 "69046500185a5581b58139dfad30c0b3d8128f00ebbfddc31f2fcf877e329e52"
   license "GPL-3.0-or-later"
-  revision 2
+  revision 3
   compatibility_version 1
   head "https://github.com/fontforge/fontforge.git", branch: "master"
 
@@ -91,7 +91,7 @@ class Fontforge < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "28c5c50a4a5433128d6061185ef20eb6893e1df2b6c9c668ded78f77c5b002c2"
+    sha256 tahoe: "3cb02f27d224da4c688872ee78a46e955673b0333e518fd3c422a360bc4eea43"
   end
 
 end

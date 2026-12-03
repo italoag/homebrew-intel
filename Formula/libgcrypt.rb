@@ -42,7 +42,7 @@ class Libgcrypt < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "2786bacd96f72d05fd751cc0ba35e2f65b0423e5af45f9b5b3bd9169db9a3b80"
+    sha256 cellar: :any, tahoe: "0fb75727e16a891e154d1246f7301d0be9f2d4a361c3b8e055a677a45ffd021e"
   end
 
 end

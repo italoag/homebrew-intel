@@ -41,7 +41,7 @@ class Py3cairo < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "3fa8f6f811b32400ea7bc170f9d50866234b77edc1c47352461fc2f08cc1a584"
+    sha256 cellar: :any, tahoe: "54c9d5db8791611c2f8757c504360d341129e0a588a18f3ea3ec412b60465c77"
   end
 
 end

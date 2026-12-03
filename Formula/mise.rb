@@ -1,8 +1,8 @@
 class Mise < Formula
   desc "Polyglot runtime manager (asdf rust clone)"
   homepage "https://mise.jdx.dev/"
-  url "https://github.com/jdx/mise/archive/refs/tags/v2026.11.16.tar.gz"
-  sha256 "f42b301bab823b07607039c0b935019ba4f0bed878853707ce5763e0d0201c8d"
+  url "https://github.com/jdx/mise/archive/refs/tags/v2026.12.1.tar.gz"
+  sha256 "9b45cf5740b4e9d50581cd4eebbb43273ce54942e699ecedf88370fb59a8c506"
   license "MIT"
   head "https://github.com/jdx/mise.git", branch: "main"
 
@@ -59,7 +59,7 @@ class Mise < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "4164dd7ec16d9d5b99436876fa0938e97b1a601f861d45f15f86a6456cb9b1d4"
+    sha256 cellar: :any_skip_relocation, tahoe: "3947eebd89e74f0c057347ef6ac9ef0254dec5bf30231a5096944d8ceced1355"
   end
 
 end

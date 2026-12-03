@@ -166,7 +166,7 @@ class Libssh2 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "b215a027ac49db22aa97fd711856edc2ce86b9a0d184273e9d0c355ee1897d14"
+    sha256 cellar: :any, tahoe: "df15d03bda9b3d8e521e0341192f2b6cd197f71e1a917b1affc6dd936ce4b2bf"
   end
 
 end

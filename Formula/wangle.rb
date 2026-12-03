@@ -84,7 +84,7 @@ class Wangle < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "9df139424fcbf48cbb01235360aea4f93212f90f05711fd3ddb3ca5820caf963"
+    sha256 cellar: :any, tahoe: "d80e6f06c36c73533c57e847d203fe67694ff516efb8b77e41341783b0461d66"
   end
 
 end

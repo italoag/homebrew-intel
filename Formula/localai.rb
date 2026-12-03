@@ -31,5 +31,4 @@ class Localai < Formula
       assert_match "HTTP/1.1 200 OK", response
     end
   end
-
 end
