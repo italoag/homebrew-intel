@@ -1,10 +1,10 @@
 class Poppler < Formula
   desc "PDF rendering library (based on the xpdf-3.0 code base)"
   homepage "https://poppler.freedesktop.org/"
-  url "https://poppler.freedesktop.org/poppler-26.11.0.tar.xz"
-  sha256 "41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb"
+  url "https://poppler.freedesktop.org/poppler-26.12.0.tar.xz"
+  sha256 "1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024"
   license any_of: ["GPL-2.0-only", "GPL-3.0-only"] # see README-XPDF
-  compatibility_version 9
+  compatibility_version 10
   head "https://gitlab.freedesktop.org/poppler/poppler.git", branch: "master"
 
   livecheck do
@@ -92,10 +92,6 @@ class Poppler < Formula
 
   test do
     system bin/"pdfinfo", test_fixtures("test.pdf")
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "fe1befa5af2b2086c693de12087f6bbf17902cbc35a9decd3e9aaa2c239106b9"
   end
 
 end

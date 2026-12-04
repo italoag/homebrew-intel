@@ -166,7 +166,7 @@ class OpenjdkAT21 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c943f33fd9095b76e580ddb7a3d9626d638f6c6fd29687cbc32451f2aa86b12a"
+    sha256 cellar: :any, tahoe: "5cdb8796de894cd8e239c172d9b5b4c147067fee53b2c6fab6f718ddc7350e20"
   end
 
 end

@@ -1,8 +1,8 @@
 class Jj < Formula
   desc "Git-compatible distributed version control system"
   homepage "https://github.com/jj-vcs/jj"
-  url "https://github.com/jj-vcs/jj/archive/refs/tags/v0.47.1.tar.gz"
-  sha256 "838fb5ddbf474ccee6639ce68835cedf88c8285b5c812599c56688286fb0b7a6"
+  url "https://github.com/jj-vcs/jj/archive/refs/tags/v0.48.0.tar.gz"
+  sha256 "2d93a81fdec6ea90e40dc50f781bbdab0b91cfbf47724b37ffdfec23f8b71a52"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/jj-vcs/jj.git", branch: "main"
@@ -29,10 +29,6 @@ class Jj < Formula
     system bin/"jj", "describe", "-m", "initial commit"
     assert_match "README.md", shell_output("#{bin}/jj file list")
     assert_match "initial commit", shell_output("#{bin}/jj log")
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "fd3b41fe1d261a6edf4333775f4e79ae3f60447f7dbeea467dcd2dad239fd826"
   end
 
 end

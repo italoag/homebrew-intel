@@ -1,10 +1,10 @@
 class Llhttp < Formula
   desc "Port of http_parser to llparse"
   homepage "https://llhttp.org/"
-  url "https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.4.4.tar.gz"
-  sha256 "5600adb1498f82a9c719b8eb19310021737388e0d92362a6d47be532710d3c96"
+  url "https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.5.0.tar.gz"
+  sha256 "956d68fbe263eecd774aadc4e8880fdb380526f712745ab4ee1402d251a3b362"
   license "MIT"
-  compatibility_version 2
+  compatibility_version 3
 
 
   depends_on "italoag/intel/cmake" => :build
@@ -51,7 +51,7 @@ class Llhttp < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "21e03d0d7fd65d900d09898fcff4931c78c7c110883a3bf78dae3dc6db3f1f68"
+    sha256 cellar: :any, tahoe: "c7d4bf0fe42afb480742b6d61c33d467186cdd8986ee8a9f12385ac94db91c2d"
   end
 
 end

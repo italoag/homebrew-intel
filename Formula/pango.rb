@@ -67,7 +67,7 @@ class Pango < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "a59370b00e67cc6907f8ef557341e1ccdc84814e269a10ecf3029c8b3c4862ea"
+    sha256 cellar: :any, tahoe: "9fa855d4037d18fa410acb6afbe7313087ddf476f2798ec536ef537d6d61bdaf"
   end
 
 end

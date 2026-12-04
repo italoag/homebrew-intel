@@ -85,7 +85,7 @@ class Libtiff < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "5e1d6ebe86fbf2809711a4695328ef057d9364e64fa4679f7c12a4b330934875"
+    sha256 cellar: :any, tahoe: "6f9fdfab0767ffa7b2e8d629e3d2b8ec184fd71ea504dc2a13af6406deecd44c"
   end
 
 end

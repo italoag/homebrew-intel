@@ -556,7 +556,7 @@ class LlvmAT21 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c76f90d2aa72a9f80c381636834697928278f056fa8f2247d8488441a3de1b13"
+    sha256 cellar: :any, tahoe: "3aadefed539b99b674636bc6d8dc89169e405f43d9b00a5b7037ba7fa526583c"
   end
 
 end

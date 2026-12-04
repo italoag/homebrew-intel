@@ -194,7 +194,7 @@ class Glib < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "eb0c6f52d7574a2bf141f9274feecae336e78b6bf4933cfc64795efe01303f9e"
+    sha256 tahoe: "87663c4107b4615eca115a6dab62fb091a8b830a3ad0954d1759a09d8c207e9d"
   end
 
 end

@@ -1,9 +1,9 @@
 class Mpg123 < Formula
   desc "MP3 player for Linux and UNIX"
   homepage "https://www.mpg123.de/"
-  url "https://www.mpg123.de/download/mpg123-1.33.7.tar.bz2"
-  mirror "https://downloads.sourceforge.net/project/mpg123/mpg123/1.33.7/mpg123-1.33.7.tar.bz2"
-  sha256 "31d0e35a4ca567ec9b5ebda6c3062bb4435d6d3eacd6ef0d95cadd7854dc03ee"
+  url "https://www.mpg123.de/download/mpg123-1.34.0.tar.bz2"
+  mirror "https://downloads.sourceforge.net/project/mpg123/mpg123/1.34.0/mpg123-1.34.0.tar.bz2"
+  sha256 "1973178986722c26d960ff706607fa409f657c06fba33b085cdf86e76a495e57"
   license "LGPL-2.1-only"
   compatibility_version 1
 
@@ -38,7 +38,7 @@ class Mpg123 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "921ac0454ce477b08e2e77cd0584b8d869483f4c1706e783a3c5b1d0b4e6b8df"
+    sha256 tahoe: "68c6d31876429c7ba18dd827a168671bf2653a51131d6ed8ea735b4b458a386a"
   end
 
 end

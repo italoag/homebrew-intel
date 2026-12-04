@@ -132,7 +132,7 @@ class SphinxDoc < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "105f3e6d94f6b0b5d87b6403b6f9c761e61308db2d46d4ca7c8602dcc2e03ea4"
+    sha256 cellar: :any_skip_relocation, tahoe: "01827c5402614a0737a2da57f295722fb7339d3cb3d79b01875ea7eec0ef7a68"
   end
 
 end

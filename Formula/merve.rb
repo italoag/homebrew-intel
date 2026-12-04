@@ -52,7 +52,7 @@ class Merve < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "278de512c0d8c4e3d0e740dc3bd1a4a0f6fb752f93a55ca856fe81e7c041d00f"
+    sha256 cellar: :any, tahoe: "b186c8077341eb4b1dae413913d7ed1f5c0bb64e79fa9082c4ac72b952e8f8c9"
   end
 
 end

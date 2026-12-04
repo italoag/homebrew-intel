@@ -62,7 +62,7 @@ class Xapian < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "986bfbdf25b6d447133c3d14208e38bd33ef84a3eae6cf29b205f6ad8977f223"
+    sha256 cellar: :any, tahoe: "a9d4e73379c52397784baf87086d3f5a14cb59f987524e86e23dde39e6460921"
   end
 
 end

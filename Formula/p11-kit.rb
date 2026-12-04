@@ -46,7 +46,7 @@ class P11Kit < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "021a99ff41b562b1b0b871367501b4456e59dca25480323bc31f0597a5ff6979"
+    sha256 tahoe: "1f2b9b5f1afea86f9331e441023e580067a0e9162f779674073b42efcee0cc01"
   end
 
 end
