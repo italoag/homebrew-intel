@@ -93,5 +93,4 @@ class Poppler < Formula
   test do
     system bin/"pdfinfo", test_fixtures("test.pdf")
   end
-
 end

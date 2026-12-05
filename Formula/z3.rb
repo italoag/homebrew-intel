@@ -67,7 +67,7 @@ class Z3 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "2d5cda1826efbd61dab7f8337aab1dd9d6aed370b7b88690f0b0e1793455bc6d"
+    sha256 cellar: :any, tahoe: "fed3d9f631ced41bac238a612c47e74deddf80b8a910b1c1ff651292c574f14d"
   end
 
 end

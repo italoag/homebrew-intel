@@ -91,7 +91,7 @@ class Fbthrift < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "7961d7ca67e9e4702fcdf3c1d059423341795fd974b94aecb3f6929eb30dad18"
+    sha256 cellar: :any, tahoe: "c3dbc404272901caf6132ffd728729682e23ef7b4d6e9ee5a719ff6251c38e0d"
   end
 
 end

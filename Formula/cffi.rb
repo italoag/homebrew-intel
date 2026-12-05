@@ -53,7 +53,7 @@ class Cffi < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "b30e2a9a24b5b5aad02f4decfdb2d65f4cb8e5de1ae921f58335ed44f1966f88"
+    sha256 cellar: :any_skip_relocation, tahoe: "59955080ee614822c62b3a38ccfe7ffead81da276023d522efdc382f6241c9ea"
   end
 
 end

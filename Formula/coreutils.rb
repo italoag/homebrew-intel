@@ -139,7 +139,7 @@ class Coreutils < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "125ff976d6796962deeab83a6792be93082af48264393ea85552c47a2af64e88"
+    sha256 tahoe: "714184ff789a2286a66788f07499f575e706d0a8640f5a177842e52b91158212"
   end
 
 end

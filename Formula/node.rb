@@ -14,6 +14,7 @@ class Node < Formula
   end
 
 
+  depends_on "italoag/intel/highway" => :build
   depends_on "italoag/intel/pkgconf" => :build
   depends_on "italoag/intel/python@3.15" => :build
   depends_on "italoag/intel/rust" => :build
@@ -40,11 +41,9 @@ class Node < Formula
 
   on_macos do
     depends_on "italoag/intel/llvm" => :build if DevelopmentTools.clang_build_version <= 1699
-    depends_on "italoag/intel/highway"
   end
 
   on_linux do
-    depends_on "italoag/intel/highway" => :build
     depends_on "zlib-ng-compat"
   end
 
@@ -88,6 +87,9 @@ class Node < Formula
     if OS.linux? && Hardware::CPU.arm?
       ENV["HOMEBREW_OPTFLAGS"] = Hardware::CPU.optimization_flags.fetch(Hardware.oldest_cpu)
     end
+    # Reduce overlinking to abseil to improve load performance
+    # Remove linkage to highway
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac?
 
     # Ensure Homebrew deps are used
     rm_r(["deps/icu-small", "deps/npm"])

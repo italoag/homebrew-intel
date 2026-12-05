@@ -64,7 +64,7 @@ class Protobuf < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "f564e07ad8c0a370b448d063a9e9ff199aad91ef3dc79e370cc7f2105ad11077"
+    sha256 cellar: :any, tahoe: "fa9211b9c435bb4de4141293706c92d22054c3f5403e5c167e84328cfb58bb4c"
   end
 
 end

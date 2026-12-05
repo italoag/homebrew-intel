@@ -27,6 +27,9 @@ class Sqlite < Formula
   deny_network_access!
 
   def install
+    # Remove unused zlib linkage from libsqlite
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac?
+
     # Default value of MAX_VARIABLE_NUMBER is 999 which is too low for many
     # applications. Set to 250000 (Same value used in Debian and Ubuntu).
     ENV.append "CPPFLAGS", %w[
@@ -47,6 +50,7 @@ class Sqlite < Formula
     ].join(" ")
 
     args = [
+      "--disable-static-shell",
       "--enable-readline",
       "--disable-editline",
       "--enable-session",
@@ -77,7 +81,7 @@ class Sqlite < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "3bf026b25d2d4942d8e7c27174fbda9b7456f2f99e4dbf587b59364043530989"
+    sha256 cellar: :any, tahoe: "860265face7da8197e6c3b85c4b01330d2c2a2d2091f0b1f4b5b149dee3d42fe"
   end
 
 end

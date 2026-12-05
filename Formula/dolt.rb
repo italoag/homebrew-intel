@@ -1,8 +1,8 @@
 class Dolt < Formula
   desc "Git for Data"
   homepage "https://www.dolthub.com"
-  url "https://github.com/dolthub/dolt/archive/refs/tags/v2.7.9.tar.gz"
-  sha256 "43e016f68278344faaf3c112d9366a90f9e0be397638db1ad9c5ca44ed8e404f"
+  url "https://github.com/dolthub/dolt/archive/refs/tags/v2.8.0.tar.gz"
+  sha256 "733cbb1cc7cdad8ea539524b0978a354ecf5743d43d93b362c7ea79a48d9d5dd"
   license "Apache-2.0"
   version_scheme 1
   compatibility_version 1
@@ -51,7 +51,7 @@ class Dolt < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "074821dc854025e1d4b8a4b2e9ddccee4e3fac01ae2bf76985455d3da2d0967a"
+    sha256 cellar: :any, tahoe: "88195d67c2afcd1801e9566480b8c70b8e5be1a8a51f16a17b48bb90206047b6"
   end
 
 end

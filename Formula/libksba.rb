@@ -45,7 +45,7 @@ class Libksba < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "34e4c5fd8f6943687a4a048205d8845f2600a2d33d2356773aba740ba427f5a5"
+    sha256 cellar: :any, tahoe: "63a01e4cfd78885d43c6787ab04aa89f4f6e732af1582b720378b91ba293ffe6"
   end
 
 end

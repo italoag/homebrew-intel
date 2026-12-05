@@ -82,7 +82,7 @@ class Mvfst < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "40cbac8f78def6b9f0dec1b3dcabeac5cb197832ed4464e9dad972d94e52d30b"
+    sha256 cellar: :any, tahoe: "770407832e7ee03635d17eb82d69eba3f5689b5a5281e4ad9f86f050528b428e"
   end
 
 end

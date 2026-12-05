@@ -1,15 +1,14 @@
 class Vhs < Formula
   desc "Your CLI home video recorder"
   homepage "https://github.com/charmbracelet/vhs"
-  url "https://github.com/charmbracelet/vhs/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "ba9fbcb40133d1734c580ccb6b0fcae9673bf51d227f00877ac581c56ad15b77"
+  url "https://github.com/charmbracelet/vhs/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "96b1bc01eace8c6264172378be1dc3990fee555e013c5f7a1505018bc17dede5"
   license "MIT"
   head "https://github.com/charmbracelet/vhs.git", branch: "main"
 
 
   depends_on "italoag/intel/go" => :build
   depends_on "italoag/intel/ffmpeg"
-  depends_on "italoag/intel/ttyd"
 
   deny_network_access!
 
@@ -36,10 +35,6 @@ class Vhs < Formula
     system bin/"vhs", "validate", "test.tape"
 
     assert_match version.to_s, shell_output("#{bin}/vhs --version")
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "a76d51d107bfd5f9fd01c69fee7b3c1ca66940f2a64f29ce6d3e428e1cec7940"
   end
 
 end

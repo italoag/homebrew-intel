@@ -76,7 +76,7 @@ class Libx11 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "3e0d088205cc6a5ee43b420497ba8d4721a0490cff0b6b795b2b7cbf5b8a804c"
+    sha256 tahoe: "fe4782dd3dc92f923b0a077b26ea053530e8d884e491716459702c65f85bf8ba"
   end
 
 end

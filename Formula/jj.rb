@@ -30,5 +30,4 @@ class Jj < Formula
     assert_match "README.md", shell_output("#{bin}/jj file list")
     assert_match "initial commit", shell_output("#{bin}/jj log")
   end
-
 end

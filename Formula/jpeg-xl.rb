@@ -110,7 +110,7 @@ class JpegXl < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "b060fd1e633197180ce8d01cfe764391b19d1b2c3f7a964ca5c4d8b413811603"
+    sha256 cellar: :any, tahoe: "7db9710390bd093b021dea57bfc9525428f17d730bfa6786f51de9425409e6b8"
   end
 
 end
