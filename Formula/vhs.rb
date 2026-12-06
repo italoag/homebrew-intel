@@ -36,5 +36,9 @@ class Vhs < Formula
 
     assert_match version.to_s, shell_output("#{bin}/vhs --version")
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any_skip_relocation, tahoe: "ccda405eeca235e7cc2834080b62aad25509d8a8e814f5519edb3e5e65ad6af2"
+  end
 
 end

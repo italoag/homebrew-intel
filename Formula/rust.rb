@@ -257,7 +257,7 @@ class Rust < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "a78ea79aa1a2ef799a027479afb7c4a774586bdfae377db0302d8334839e5172"
+    sha256 cellar: :any, tahoe: "3d2406354db810137835e1bc18dff275fc7202273f9fe7e588b1a8a6c3f6edac"
   end
 
 end

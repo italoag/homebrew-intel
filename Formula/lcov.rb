@@ -233,7 +233,7 @@ class Lcov < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "230c681e2585eb757f5af94a49246cca846ce117730d22191594157570663ca2"
+    sha256 cellar: :any_skip_relocation, tahoe: "684abceddeab06bf2f9c93fff4e58d1ffab98054f4b6b3006f91e6abad19f9a5"
   end
 
 end

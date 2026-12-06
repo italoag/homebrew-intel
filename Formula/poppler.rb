@@ -93,4 +93,9 @@ class Poppler < Formula
   test do
     system bin/"pdfinfo", test_fixtures("test.pdf")
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 tahoe: "cd4ae3377d72506747e0a7b39f6adba69ba1b9166a02d7a3dda0a551070b62ef"
+  end
+
 end

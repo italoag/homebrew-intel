@@ -93,7 +93,7 @@ class Librsvg < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "00a5b4df51b5d40fa2fdde2a539a270aca2ab4c5da47ba50406dcc52340e8561"
+    sha256 cellar: :any, tahoe: "5980ba142207a48ad41ef0e1e1fdd9a220fb316799e329d7077d1722c7cbcb2a"
   end
 
 end

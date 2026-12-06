@@ -54,7 +54,7 @@ class Yamale < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "88b4d19adad72bdc702add3017499f75c6329a73349a29a8864c817e2813f3d5"
+    sha256 cellar: :any, tahoe: "533f0b3dc6135c31dde3ef2eb6ea93d5e02942d2637f0582b8674a69075d7ce5"
   end
 
 end
