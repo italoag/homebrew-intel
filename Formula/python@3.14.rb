@@ -569,7 +569,7 @@ class PythonAT314 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "197f41b25709b1a6ef589a50518319c696b94b1d3685b2a4c16ab0cf3cdf4532"
+    sha256 tahoe: "e741d76bb0c5d113e3367bbd5e37761634168ae03d1a8843053a4ed65e63f578"
   end
 
 end

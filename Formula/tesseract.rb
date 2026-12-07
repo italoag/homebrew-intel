@@ -85,7 +85,7 @@ class Tesseract < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "0ae6a024fe3b3ae35e0596d548e23f3bcf351bdf0bdfbdeb3d62aefe7da521aa"
+    sha256 cellar: :any, tahoe: "cb63b0182dd3eb0d05b435e1a2d864d8f0e03f06ed8a7c36089f7b205675a767"
   end
 
 end

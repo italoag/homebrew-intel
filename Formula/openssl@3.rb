@@ -161,7 +161,7 @@ class OpensslAT3 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "fd64803046aadf28b1d836faadc047c2222fa051b60becba51cb65160e71fb7a"
+    sha256 tahoe: "0bd0471ad13ac6163b40a9a0c8b1fbc0867413f74d7aa03149e7ccd543b803e8"
   end
 
 end

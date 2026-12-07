@@ -31,6 +31,7 @@ class ChartTesting < Formula
     ]
     system "go", "build", *std_go_args(ldflags:, output: bin/"ct"), "./ct"
     etc.install "etc" => "ct"
+    generate_completions_from_executable(bin/"ct", shell_parameter_format: :cobra)
   end
 
   test do
