@@ -213,6 +213,18 @@ def retry(*args, attempts=3, delay=15):
             time.sleep(delay)
 
 
+def clean_ci_runner():
+    # A imagem do runner traz dezenas de fórmulas. Se uma delas migrou de
+    # formula para cask (azure-cli), o brew update instala o cask e resolve as
+    # deps fora do tap — chegou a compilar openssl@4 em todos os shards. Na VM
+    # descartável, limpar antes do update impede qualquer migração automática.
+    if os.environ.get('GITHUB_ACTIONS') != 'true':
+        return
+    installed = run('brew', 'list', '--formula', capture=True).split()
+    if installed:
+        run('brew', 'uninstall', '--force', '--ignore-dependencies', *installed)
+
+
 def brew_update():
     # Clone do Homebrew pode não ter refs remotas (origin/main ausente): o
     # update falha e derrubaria plan/shard. Repara com fetch e retenta.
@@ -605,6 +617,24 @@ def bottle_matches_version(source, short, asset):
     revision = re.search(r'^  revision (\d+)\s*$', source, re.M)
     expected = f'{version}_{revision.group(1)}' if revision else version
     return asset[len(short) + 1:].startswith(expected + '.')
+
+
+def published_bottle_matches_formula(short, entry, asset_names, source,
+                                     expected_fp=None):
+    # A prova normal é o fingerprint do plan: ele amarra fonte + fechamento
+    # de deps. Membros fora do orçamento do CI (llvm) aceitam também o bottle
+    # da mesma versão com fp antigo — compromisso deliberado, porque o CI não
+    # consegue reconstruí-los; fora desse caso, versão igual NÃO certifica
+    # ABI quando uma dependência mudou.
+    if entry.get('reused'):
+        return True
+    asset = entry.get('asset')
+    if not asset or asset not in asset_names:
+        return False
+    if expected_fp and entry.get('fp') == expected_fp:
+        return True
+    return bool(short in CI_UNBUILDABLE and source and
+                bottle_matches_version(source, short, asset))
 
 
 def forced_file_members():
@@ -1019,6 +1049,7 @@ def verify_closure(order, file_owner, dropped, graph, tap):
 
 def plan():
     checks()
+    clean_ci_runner()
     owner, repository, tap = repo_tap()
     WORK.mkdir(exist_ok=True)
     # Atualiza explicitamente; nas etapas seguintes as versões ficam congeladas.
@@ -1284,7 +1315,7 @@ def repair_bottle_urls(text, asset_names):
     return pattern.sub(repair, text)
 
 
-def adopt_bottles(release, full, formula_dir):
+def adopt_bottles(release, full, formula_dir, fps=None):
     # Dependência de outro shard: se o dono já publicou, adota o arquivo com o
     # bloco bottle e o brew despeja em vez de compilar a dep duplicada. Só
     # adota quando o asset existe de verdade (manifesto reconsultado a cada
@@ -1293,6 +1324,7 @@ def adopt_bottles(release, full, formula_dir):
     assets = release_assets(release['id'])
     asset_map = {asset['name']: asset['browser_download_url'] for asset in assets}
     manifest = combined_manifest(release, assets)
+    fp_by_short = {short_name(name): fp for name, fp in (fps or {}).items()}
     for dep in run('brew', 'deps', '--formula', '--full-name', '--include-build',
                    '--include-test', full, capture=True).split():
         dep_short = dep.split('/')[-1]
@@ -1300,13 +1332,21 @@ def adopt_bottles(release, full, formula_dir):
         if asset_name not in asset_map:
             continue
         entry = manifest.get(dep_short) or {}
-        if not (entry.get('reused') or entry.get('asset') in asset_map):
-            continue
         target = formula_dir / (dep_short + '.rb')
+        current = target.read_text() if target.exists() else ''
+        if not published_bottle_matches_formula(
+                dep_short, entry, asset_map, current, fp_by_short.get(dep_short)):
+            if entry.get('asset') in asset_map:
+                print('Ignorando bottle de versão anterior:', dep_short, flush=True)
+            continue
         fetched = fetch_if_present(asset_map[asset_name])
         if fetched is None:
             continue
         fetched = repair_bottle_urls(fetched.decode(), asset_map)
+        if 'bottle do' not in fetched:
+            print('Ignorando .rb publicado sem bloco bottle:', dep_short,
+                  flush=True)
+            continue
         # Manifesto e .rb vêm de runs diferentes: o arquivo pode ter o bloco
         # bottle de outra versão. Adotá-lo dá 404 no install e o shard compila
         # a dep da fonte em vez de despejar o bottle do dono.
@@ -1398,7 +1438,8 @@ def wait_left(deadline):
     return 0 if deadline is None else max(0.0, deadline - time.monotonic())
 
 
-def wait_for_publish(release, dep_short, timeout=0, interval=120):
+def wait_for_publish(release, dep_short, timeout=0, interval=120,
+                     expected_fp=None):
     # Dep pertence a outro shard e está no build_set desta run: o dono vai
     # publicá-la; compilar localmente duplicaria o trabalho (llvm@21 = horas).
     # Espera a entrada no manifesto e adota o .rb promovido ao aparecer. O
@@ -1413,28 +1454,40 @@ def wait_for_publish(release, dep_short, timeout=0, interval=120):
                      for asset in assets}
         entry = (combined_manifest(release, assets, ttl=110)
                  .get(dep_short) or {})
-        if entry.get('reused') or entry.get('asset') in asset_map:
+        rb = TAP_ROOT / 'Formula' / (dep_short + '.rb')
+        current = rb.read_text() if rb.exists() else ''
+        if published_bottle_matches_formula(dep_short, entry, asset_map, current,
+                                            expected_fp):
             asset_name = f'Formula-{dep_short}.rb'
             if asset_name not in asset_map:
-                print(f'Dep publicada por outro shard; adotada: {dep_short}',
-                      flush=True)
-                return True
-            fetched = fetch_if_present(asset_map[asset_name])
-            if fetched is not None:
-                source = repair_bottle_urls(fetched.decode(), asset_map)
-                # Manifesto e .rb podem vir de runs diferentes: adotar um .rb
-                # cujo bottle não existe faria o brew cair para a fonte em
-                # cada shard (o 404 do z3 5.4.1).
-                if not bottle_block_missing(source, dep_short, asset_map):
-                    (TAP_ROOT / 'Formula' / (dep_short + '.rb')).write_text(source)
+                if 'bottle do' in current and not bottle_block_missing(
+                        current, dep_short, asset_map):
                     print(f'Dep publicada por outro shard; adotada: {dep_short}',
                           flush=True)
                     return True
-                print(f'Dep {dep_short} publicada sem o bottle correspondente; '
-                      'aguardando o dono republicar', flush=True)
+                print(f'Formula-{dep_short}.rb ainda não publicada; '
+                      'aguardando o dono', flush=True)
             else:
-                print(f'Asset {asset_name} listado mas ainda indisponível; '
-                      'aguardando propagação', flush=True)
+                fetched = fetch_if_present(asset_map[asset_name])
+                if fetched is not None:
+                    source = repair_bottle_urls(fetched.decode(), asset_map)
+                    # Manifesto e .rb podem vir de runs diferentes: adotar um .rb
+                    # sem bloco — ou cujo bottle não existe — faria o brew cair
+                    # para a fonte em cada shard (llvm/z3).
+                    if 'bottle do' not in source:
+                        print(f'Dep {dep_short} publicada sem bloco bottle; '
+                              'aguardando o dono republicar', flush=True)
+                    elif not bottle_block_missing(source, dep_short, asset_map):
+                        rb.write_text(source)
+                        print(f'Dep publicada por outro shard; adotada: {dep_short}',
+                              flush=True)
+                        return True
+                    else:
+                        print(f'Dep {dep_short} publicada sem o bottle correspondente; '
+                              'aguardando o dono republicar', flush=True)
+                else:
+                    print(f'Asset {asset_name} listado mas ainda indisponível; '
+                          'aguardando propagação', flush=True)
         if time.monotonic() >= deadline:
             return False
         print(f'Aguardando dep de outro shard: {dep_short}', flush=True)
@@ -1442,11 +1495,10 @@ def wait_for_publish(release, dep_short, timeout=0, interval=120):
 
 
 def install_missing_deps(full, tap, order_index, release=None,
-                         build_set_shorts=(), wait_deadline=None):
-    # --build-bottle exige bottle em toda dep instalável e --force-bottle se
-    # aplica à operação inteira: pré-instala as ausentes com install comum
-    # (despeja bottle adotado/publicado), deixando o install final tratar só
-    # do alvo.
+                         build_set_shorts=(), wait_deadline=None, fps=None):
+    # --build-bottle exige bottle em toda dep instalável: pré-instala as
+    # ausentes sempre com --force-bottle (despeja bottle adotado/publicado e
+    # nunca compila dependência), deixando o install final tratar só do alvo.
     # --ignore-dependencies: a lista já é o fechamento transitivo em ordem
     # topológica, e a travagem de deps do brew conflita consigo mesma quando
     # a árvore mistura dep qualificada com dep curta de .rb antigo promovido
@@ -1455,6 +1507,7 @@ def install_missing_deps(full, tap, order_index, release=None,
     all_deps = run('brew', 'deps', '--formula', '--full-name',
                    '--include-build', '--include-test', full,
                    capture=True).split()
+    fp_by_short = {short_name(name): fp for name, fp in (fps or {}).items()}
     for dep_short in sorted({dep.split('/')[-1] for dep in all_deps},
                             key=lambda d: order_index.get(d, 0)):
         if dep_short in installed:
@@ -1466,25 +1519,23 @@ def install_missing_deps(full, tap, order_index, release=None,
             # membro é adiado. Sem essa regra a dep leve (z3) caía no fallback
             # local de cada consumidor e era compilada em paralelo em N shards
             # enquanto o dono publicava o mesmo bottle.
-            if not wait_for_publish(release, dep_short,
-                                    timeout=wait_left(wait_deadline)):
+            # llvm é CI_UNBUILDABLE: se o bottle da versão corrente não existe
+            # no início da consulta, nenhum shard desta run vai publicá-lo.
+            # Não faz sentido a segunda passada parada até o fim do orçamento;
+            # o builder dedicado publica fora da esteira e a próxima run adota.
+            timeout = 0 if dep_short in CI_UNBUILDABLE else wait_left(wait_deadline)
+            if not wait_for_publish(release, dep_short, timeout=timeout,
+                                    expected_fp=fp_by_short.get(dep_short)):
                 raise Deferred(f'{dep_short} ainda não publicada')
         try:
-            brew_install('--ignore-dependencies', tap + '/' + dep_short)
-        except subprocess.CalledProcessError:
-            # O .rb promovido/adotado pode apontar para um bottle que o dono
-            # ainda não publicou (ou que sumiu): sem o bloco bottle o brew
-            # compila a dep da fonte em vez de falhar no download. Se o keg
-            # já existe, a falha foi no link e brew_install já tentou o retry.
-            # A retomada compila da fonte, então roda SEM --ignore-dependencies:
-            # o flag zeraria HOMEBREW_DEPENDENCIES no filho de build e o
-            # superenv ficaria sem os opt_bin/pkgconfig das deps.
-            dep_rb = TAP_ROOT / 'Formula' / (dep_short + '.rb')
-            if keg_installed(dep_short) or not dep_rb.is_file():
-                raise
-            if 'bottle do' in dep_rb.read_text():
-                dep_rb.write_text(strip_bottle_block(dep_rb.read_text()))
-            brew_install(tap + '/' + dep_short)
+            brew_install('--force-bottle', '--ignore-dependencies',
+                         tap + '/' + dep_short)
+        except subprocess.CalledProcessError as err:
+            # Dependência nunca é compilada aqui: compilação pertence ao membro
+            # dono no shard dele. Se o bottle não despejou, o membro fica
+            # pendente para a próxima passada/run em vez de duplicar horas de
+            # compilação em paralelo (llvm/openssl@4).
+            raise Deferred(f'{dep_short} não despejou o bottle publicado') from err
         # O brew pode puxar transitivas pelo caminho: relê a lista real.
         installed = set(run('brew', 'list', '--formula', capture=True).split())
 
@@ -1534,6 +1585,8 @@ def adoptable_ci_unbuildable(short, done, asset_names, assets):
 
 def build_shard(idx, local=False):
     checks()
+    if not local:
+        clean_ci_runner()
     started = time.monotonic()
     budget = None if local else BUILD_BUDGET_SECONDS
     owner, repository, tap = repo_tap()
@@ -1599,12 +1652,6 @@ def build_shard(idx, local=False):
                                                           asset_names):
             dep_rb.write_text(strip_bottle_block(source))
     link_own_tap(owner, repository, tap)
-    if not local:
-        # Apenas VM descartável: evita satisfazer dependências com kegs de
-        # outro tap. Na máquina do usuário isso destruiria o ambiente.
-        installed = run('brew', 'list', '--formula', capture=True).split()
-        if installed:
-            run('brew', 'uninstall', '--force', '--ignore-dependencies', *installed)
     frag_name = 'manifest-local.json' if local else f'manifest-{idx}.json'
     # Funde o fragmento anterior: as entradas são o checkpoint do shard e
     # precisam sobreviver a um publish que falhe em consolidar — zerar o
@@ -1748,9 +1795,10 @@ def process_member(name, idx, tap, full, short, build_set, reusable, release,
         # Deps resolvem pelo tap: as com bottle publicado despejam; as que
         # outro shard ainda compila são adotadas quando publicarem, senão o
         # membro é adiado (só o shard dono compila).
-        adopt_bottles(release, full, TAP_ROOT / 'Formula')
+        adopt_bottles(release, full, TAP_ROOT / 'Formula', fps)
         install_missing_deps(full, tap, order_index, release,
-                             {short_name(n) for n in build_set}, wait_deadline)
+                             {short_name(n) for n in build_set}, wait_deadline,
+                             fps=fps)
         tab = formula_info(full).get('installed') or []
         if not local and tab and not all(item.get('poured_from_bottle')
                                         for item in tab):
@@ -1823,9 +1871,10 @@ def process_member(name, idx, tap, full, short, build_set, reusable, release,
     else:
         # Reutilizado ou inalterado: despeja o bottle oficial/publicado e
         # valida que funciona dentro do grafo do tap.
-        adopt_bottles(release, full, TAP_ROOT / 'Formula')
+        adopt_bottles(release, full, TAP_ROOT / 'Formula', fps)
         install_missing_deps(full, tap, order_index, release,
-                             {short_name(n) for n in build_set}, wait_deadline)
+                             {short_name(n) for n in build_set}, wait_deadline,
+                             fps=fps)
         # --include-test traz as test deps que brew test exige instaladas.
         brew_install('--force-bottle', '--include-test',
                      '--ignore-dependencies', full)

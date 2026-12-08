@@ -4,6 +4,7 @@ import importlib.util
 import io
 import json
 import os
+import subprocess
 from pathlib import Path
 import tempfile
 import time
@@ -73,6 +74,21 @@ class SafetyTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'execução local bloqueada'):
                 p.main()
             run.assert_not_called()
+
+    def test_ci_runner_is_cleaned_before_brew_update(self):
+        # A imagem traz azure-cli como fórmula; se ainda estiver instalada no
+        # brew update, a migração para cask instala deps fora do tap e compila
+        # openssl@4 em todos os shards.
+        with patch.dict(os.environ, {'GITHUB_ACTIONS': 'true'}, clear=True), \
+             patch.object(p, 'run', return_value='azure-cli\nopenssl@3\n') as run:
+            p.clean_ci_runner()
+        run.assert_any_call('brew', 'list', '--formula', capture=True)
+        run.assert_any_call('brew', 'uninstall', '--force', '--ignore-dependencies',
+                            'azure-cli', 'openssl@3')
+        with patch.dict(os.environ, {}, clear=True), \
+             patch.object(p, 'run') as local_run:
+            p.clean_ci_runner()
+        local_run.assert_not_called()
 
     def test_cycle_fails_before_build(self):
         with self.assertRaisesRegex(RuntimeError, 'Ciclo'):
@@ -590,7 +606,23 @@ class SingleOwnerBuildTests(unittest.TestCase):
         outcome, install, wait = self.run_install(published=True)
         self.assertEqual(outcome, 'ok')
         wait.assert_called_once()
-        install.assert_called_once_with('--ignore-dependencies', 'u/intel/z3')
+        install.assert_called_once_with('--force-bottle', '--ignore-dependencies',
+                                        'u/intel/z3')
+
+    def test_dependency_install_failure_never_falls_back_to_source_build(self):
+        # Se o bottle não despeja, a dep fica para a próxima run. O fallback
+        # antigo removia o bloco e compilava llvm/openssl em todos os shards.
+        def fake_run(*args, **kwargs):
+            return '' if args[1] == 'list' else 'u/intel/z3\n'
+        error = subprocess.CalledProcessError(1, ['brew', 'install'])
+        with patch.object(p, 'run', side_effect=fake_run), \
+             patch.object(p, 'brew_install', side_effect=error) as install, \
+             patch.object(p, 'wait_for_publish', return_value=True):
+            with self.assertRaisesRegex(p.Deferred, 'não despejou'):
+                p.install_missing_deps('u/intel/target', 'u/intel', {},
+                                       {'id': 1}, {'z3'})
+        install.assert_called_once_with('--force-bottle', '--ignore-dependencies',
+                                        'u/intel/z3')
 
     def test_already_installed_dependency_is_not_touched(self):
         outcome, install, wait = self.run_install(published=False,
@@ -603,7 +635,8 @@ class SingleOwnerBuildTests(unittest.TestCase):
         outcome, install, wait = self.run_install(published=False, build_set=())
         self.assertEqual(outcome, 'ok')
         wait.assert_not_called()
-        install.assert_called_once_with('--ignore-dependencies', 'u/intel/z3')
+        install.assert_called_once_with('--force-bottle', '--ignore-dependencies',
+                                        'u/intel/z3')
 
     def test_dependency_without_bottle_defers_instead_of_failing(self):
         # --build-bottle recusa o install quando a dep não tem bottle (o caso
@@ -670,6 +703,17 @@ class SingleOwnerBuildTests(unittest.TestCase):
                          {'openssl': 'o2', 'jq': 'j1'}, owner2)
         self.assertNotEqual(a['jq'], b['jq'])
 
+    def test_exact_fp_allows_bottle_when_version_is_not_derived(self):
+        # Algumas fórmulas (aom, re2, dart-sdk) não expõem versão parseável do
+        # URL. O fp do plan ainda prova que o asset publicado é o conteúdo atual.
+        source = 'class Aom < Formula\n  url "https://e.org/aom"\nend\n'
+        entry = {'asset': 'aom-3.15.3.tahoe.bottle.tar.gz', 'fp': 'bom'}
+        assets = {'aom-3.15.3.tahoe.bottle.tar.gz'}
+        self.assertTrue(p.published_bottle_matches_formula(
+            'aom', entry, assets, source, expected_fp='bom'))
+        self.assertFalse(p.published_bottle_matches_formula(
+            'aom', entry, assets, source, expected_fp='velho'))
+
     def test_published_bottle_survives_dependency_bump(self):
         # Mesma versão da fórmula = mesmo bottle, ainda que uma dep tenha
         # subido de patch: o publish do Homebrew também não reconstrói nesse
@@ -693,10 +737,81 @@ class SingleOwnerBuildTests(unittest.TestCase):
              patch.object(p, 'brew_install'), \
              patch.object(p, 'wait_for_publish', return_value=True) as wait:
             p.install_missing_deps('u/intel/target', 'u/intel', {}, {'id': 1},
-                                   {'z3'}, time.monotonic() + 600)
+                                   {'z3'}, time.monotonic() + 600,
+                                   fps={'z3': 'fp-atual'})
         self.assertGreater(wait.call_args.kwargs['timeout'], 500)
         self.assertLessEqual(wait.call_args.kwargs['timeout'], 600)
+        self.assertEqual(wait.call_args.kwargs['expected_fp'], 'fp-atual')
         self.assertEqual(p.wait_left(None), 0)
+
+    def test_ci_unbuildable_dependency_never_waits_for_ci_owner(self):
+        # llvm só sai no builder dedicado; esperar na segunda passada deixaria
+        # todos os shards ociosos até o fim do orçamento sem chance de o dono
+        # publicar dentro da própria run do CI.
+        def fake_run(*args, **kwargs):
+            return '' if args[1] == 'list' else 'u/intel/llvm\n'
+        with patch.object(p, 'run', side_effect=fake_run), \
+             patch.object(p, 'wait_for_publish', return_value=False) as wait:
+            with self.assertRaises(p.Deferred):
+                p.install_missing_deps('u/intel/target', 'u/intel', {}, {'id': 1},
+                                       {'llvm'}, time.monotonic() + 600)
+        self.assertEqual(wait.call_args.kwargs['timeout'], 0)
+
+    def test_wait_for_publish_rejects_asset_from_previous_version(self):
+        # Bump do llvm 23.1.6 -> 23.1.7: o asset velho não pode autorizar
+        # adoção; foi isso que fez três shards compilarem llvm em paralelo.
+        current = ('class Llvm < Formula\n'
+                   '  url "https://e.org/llvm-23.1.7.tar.gz"\n'
+                   '  revision 1\n'
+                   'end\n')
+        published_old = ('class Llvm < Formula\n'
+                         '  url "https://e.org/llvm-23.1.6.tar.gz"\n'
+                         '  bottle do\n'
+                         '    root_url "https://github.com/u/homebrew-intel/releases/download/tahoe-bottles"\n'
+                         '    sha256 tahoe: "' + 'a' * 64 + '"\n'
+                         '  end\n'
+                         'end\n')
+        old_asset = 'llvm-23.1.6.tahoe.bottle.tar.gz'
+        assets = [{'name': old_asset, 'browser_download_url': 'old'},
+                  {'name': 'Formula-llvm.rb', 'browser_download_url': 'rb'}]
+        with tempfile.TemporaryDirectory() as tmp:
+            tap = Path(tmp)
+            (tap / 'Formula').mkdir()
+            (tap / 'Formula' / 'llvm.rb').write_text(current)
+            with patch.object(p, 'TAP_ROOT', tap), \
+                 patch.object(p, 'release_assets', return_value=assets), \
+                 patch.object(p, 'combined_manifest',
+                              return_value={'llvm': {'asset': old_asset,
+                                                     'fp': 'fp-antigo'}}), \
+                 patch.object(p, 'fetch_if_present',
+                              return_value=published_old.encode()) as fetch:
+                self.assertFalse(p.wait_for_publish({'id': 1}, 'llvm',
+                                                    expected_fp='fp-atual'))
+            fetch.assert_not_called()
+
+    def test_wait_for_publish_rejects_formula_without_bottle_block(self):
+        # Um Formula-*.rb sem bloco bottle fazia o brew compilar a dependência;
+        # publicação adotável precisa sempre vir com o bloco.
+        source = ('class Z3 < Formula\n'
+                  '  url "https://e.org/z3-5.5.0.tar.gz"\n'
+                  'end\n')
+        asset = 'z3-5.5.0.tahoe.bottle.tar.gz'
+        assets = [{'name': asset, 'browser_download_url': 'asset'},
+                  {'name': 'Formula-z3.rb', 'browser_download_url': 'rb'}]
+        with tempfile.TemporaryDirectory() as tmp:
+            tap = Path(tmp)
+            (tap / 'Formula').mkdir()
+            target = tap / 'Formula' / 'z3.rb'
+            target.write_text(source)
+            with patch.object(p, 'TAP_ROOT', tap), \
+                 patch.object(p, 'release_assets', return_value=assets), \
+                 patch.object(p, 'combined_manifest',
+                              return_value={'z3': {'asset': asset,
+                                                   'fp': 'fp-atual'}}), \
+                 patch.object(p, 'fetch_if_present', return_value=source.encode()):
+                self.assertFalse(p.wait_for_publish({'id': 1}, 'z3',
+                                                    expected_fp='fp-atual'))
+            self.assertEqual(target.read_text(), source)
 
     def test_prioritize_never_puts_a_consumer_before_its_dependency(self):
         # rust é pesado, cmake é leve e dependência dele: ordenar só por peso
@@ -708,27 +823,34 @@ class SingleOwnerBuildTests(unittest.TestCase):
         self.assertEqual(order[0], 'llvm')
         self.assertLess(order.index('cmake'), order.index('rust'))
 
-    def test_adopt_skips_formula_pointing_to_absent_bottle(self):
+    def test_adopt_skips_asset_from_previous_version(self):
         with tempfile.TemporaryDirectory() as tmp:
             formula_dir = Path(tmp)
             target = formula_dir / 'z3.rb'
-            original = 'class Z3 < Formula\n  url "x"\nend\n'
+            original = ('class Z3 < Formula\n'
+                        '  url "https://github.com/Z3Prover/z3/archive/refs/tags/z3-5.4.1.tar.gz"\n'
+                        'end\n')
             target.write_text(original)
             release = {'id': 1}
-            assets = {'name': 'Formula-z3.rb', 'browser_download_url': 'u'}
+            old_asset = 'z3-5.4.0.tahoe.bottle.tar.gz'
+            assets = [{'name': 'Formula-z3.rb', 'browser_download_url': 'u'},
+                      {'name': old_asset, 'browser_download_url': 'old'}]
             with patch.object(p, 'run', return_value='u/intel/z3\n'), \
-                 patch.object(p, 'release_assets', return_value=[assets]), \
+                 patch.object(p, 'release_assets', return_value=assets), \
                  patch.object(p, 'combined_manifest',
-                              return_value={'z3': {'asset': 'z3-5.4.0.tahoe.bottle.tar.gz'}}), \
+                              return_value={'z3': {'asset': old_asset}}), \
                  patch.object(p, 'fetch_if_present', return_value=Z3_SOURCE.encode()):
                 p.adopt_bottles(release, 'u/intel/target', formula_dir)
-            # .rb do z3 5.4.1 aponta para um bottle que não existe: não adota.
+            # O bottle publicado é do z3 5.4.0 e a fórmula já está em 5.4.1.
             self.assertEqual(target.read_text(), original)
 
     def test_adopt_keeps_formula_whose_bottle_exists(self):
         with tempfile.TemporaryDirectory() as tmp:
             formula_dir = Path(tmp)
-            (formula_dir / 'z3.rb').write_text('class Z3 < Formula\n  url "x"\nend\n')
+            (formula_dir / 'z3.rb').write_text(
+                'class Z3 < Formula\n'
+                '  url "https://github.com/Z3Prover/z3/archive/refs/tags/z3-5.4.1.tar.gz"\n'
+                'end\n')
             release = {'id': 1}
             assets = [{'name': 'Formula-z3.rb', 'browser_download_url': 'u'},
                       {'name': 'z3-5.4.1.tahoe.bottle.tar.gz',
@@ -736,9 +858,11 @@ class SingleOwnerBuildTests(unittest.TestCase):
             with patch.object(p, 'run', return_value='u/intel/z3\n'), \
                  patch.object(p, 'release_assets', return_value=assets), \
                  patch.object(p, 'combined_manifest',
-                              return_value={'z3': {'asset': 'z3-5.4.1.tahoe.bottle.tar.gz'}}), \
+                              return_value={'z3': {'asset': 'z3-5.4.1.tahoe.bottle.tar.gz',
+                                                   'fp': 'fp-atual'}}), \
                  patch.object(p, 'fetch_if_present', return_value=Z3_SOURCE.encode()):
-                p.adopt_bottles(release, 'u/intel/target', formula_dir)
+                p.adopt_bottles(release, 'u/intel/target', formula_dir,
+                                {'z3': 'fp-atual'})
             self.assertIn('bottle do', (formula_dir / 'z3.rb').read_text())
 
 class CombinedManifestTests(unittest.TestCase):
