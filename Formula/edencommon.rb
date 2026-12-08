@@ -1,8 +1,8 @@
 class Edencommon < Formula
   desc "Shared library for Watchman and Eden projects"
   homepage "https://github.com/facebookexperimental/edencommon"
-  url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.11.30.00.tar.gz"
-  sha256 "92aa3168b95c4cdc588c22e5b37f5566e92c77616e38d5047d31b1ba5895c6a2"
+  url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "df6296a5fd381e1a7d308195403d298c9416d2d323b06d67116616a28a494075"
   license "MIT"
   compatibility_version 1
   head "https://github.com/facebookexperimental/edencommon.git", branch: "main"
@@ -67,10 +67,6 @@ class Edencommon < Formula
                     "-L#{formula_opt_lib("boost")}", "-L#{formula_opt_lib("glog")}", "-L#{formula_opt_lib("fmt")}",
                     "-ledencommon_utils", "-lfolly", "-lfmt", "-lboost_context", "-lglog", "-o", "test"
     assert_match "ruby", shell_output("./test #{Process.pid}")
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "de21a10cb7c99fc1dfc56312e0b0cf81a152780b8890a0c5d82c5a2003e9f955"
   end
 
 end

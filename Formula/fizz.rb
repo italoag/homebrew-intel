@@ -1,8 +1,8 @@
 class Fizz < Formula
   desc "C++14 implementation of the TLS-1.3 standard"
   homepage "https://github.com/facebookincubator/fizz"
-  url "https://github.com/facebookincubator/fizz/archive/refs/tags/v2026.11.30.00.tar.gz"
-  sha256 "b36429b5a8e7b6bc17b155c2b5edaf7fdebfb181199a670d7819a2aa214b6958"
+  url "https://github.com/facebookincubator/fizz/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "ea44831c58e569a04bb331e510846f91000537d3b52e175a8be21c6746ef4ca7"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/facebookincubator/fizz.git", branch: "main"
@@ -87,7 +87,7 @@ class Fizz < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "7d419ee84f4fa17c8f49232ce3f2f88683325094897839544694366d0dc4767a"
+    sha256 cellar: :any, tahoe: "52461b60449c8f6766bcce594590afc148524d27f2dc1863559c954fc32bf5cc"
   end
 
 end

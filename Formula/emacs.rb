@@ -78,7 +78,7 @@ class Emacs < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "eda085dfa4a662b431463e0dc696409c0a05d435bcd69ef84271836e211ba025"
+    sha256 tahoe: "9dd0b4d3ed29ba54326532aac5da45c8f1fb44b021bbb2798b60b284b135c24a"
   end
 
 end

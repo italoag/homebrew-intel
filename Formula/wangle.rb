@@ -1,8 +1,8 @@
 class Wangle < Formula
   desc "Modular, composable client/server abstractions framework"
   homepage "https://github.com/meta/wangle"
-  url "https://github.com/meta/wangle/archive/refs/tags/v2026.11.30.00.tar.gz"
-  sha256 "ff5bbf55038a84c276a9784bf93885b405fe57eccf006cc4d9a0e2ca6216056d"
+  url "https://github.com/meta/wangle/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "e9c639c3d63a4132a9757e416e2bf704f632d61f5573848b0ba42a3aa16c6355"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/wangle.git", branch: "main"
@@ -84,7 +84,7 @@ class Wangle < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "308e1d435a52013b09df0b50a3669a21efb39277b49170d1badbd4d81bc044fa"
+    sha256 cellar: :any, tahoe: "d9a55ce1176519d4486e08c07dc9888cfde4f296da6eda4cf9e0e423e70999a8"
   end
 
 end

@@ -3,8 +3,8 @@ class Watchman < Formula
 
   desc "Watch files and take action when they change"
   homepage "https://meta.github.io/watchman/"
-  url "https://github.com/meta/watchman/archive/refs/tags/v2026.11.30.00.tar.gz"
-  sha256 "d0be46e5ee247dffe69422cfa39dc0dd02302d99c0fcde844b5568886adfcf2e"
+  url "https://github.com/meta/watchman/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "db054110dfc52bad70f80dd4f34189d4492666be6a34316658f28002b94fa31d"
   license "MIT"
   head "https://github.com/meta/watchman.git", branch: "main"
 
@@ -80,10 +80,6 @@ class Watchman < Formula
 
   test do
     assert_equal(version.to_s, shell_output("#{bin}/watchman -v").chomp)
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "f09e5285a0751f37b3f490b063b1c2a39247b49036c5510f88a26d186d05a9e5"
   end
 
 end

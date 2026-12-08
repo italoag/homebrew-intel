@@ -40,7 +40,7 @@ class Helm < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "8c251a673722fbf09ceb6f8ccaa94c7b932878f74e5b9a5483c470bab0e7ae46"
+    sha256 cellar: :any_skip_relocation, tahoe: "7e06e009f029654cf9ca0d9990d0f118d0f3292631eea7e19fc41a925cdc7bae"
   end
 
 end

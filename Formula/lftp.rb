@@ -55,7 +55,7 @@ class Lftp < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "860308d39bbd07855e6b0494093cbbf3c90e3fdfc4f5296c335a1798dee87525"
+    sha256 tahoe: "cf60904e566893b3aed7eea1aaf5daff223c411aa34e0ddd14cb9ee969574a64"
   end
 
 end

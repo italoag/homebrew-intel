@@ -46,4 +46,9 @@ class Cryptography < Formula
       assert_match "b'homebrew'", shell_output("#{python3} test.py")
     end
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "8f3fd0da699f829b25cd37e2fdc683349e42179c8673da6287d72bcd12ee733b"
+  end
+
 end

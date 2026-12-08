@@ -1,8 +1,8 @@
 class Fbthrift < Formula
   desc "Facebook's branch of Apache Thrift, including a new C++ server"
   homepage "https://github.com/meta/fbthrift"
-  url "https://github.com/meta/fbthrift/archive/refs/tags/v2026.11.30.00.tar.gz"
-  sha256 "62c4c275bcc7b1794c4bb1b8b6e4d0a8a227ce603b9b454cfaba94acb80ef7ce"
+  url "https://github.com/meta/fbthrift/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "647afe910ea7f1b85ce93afd51829d9e767e81877ba512d4f792fbf7b763ce66"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/fbthrift.git", branch: "main"
@@ -88,10 +88,6 @@ class Fbthrift < Formula
     ENV.append_path "CMAKE_PREFIX_PATH", dep("openssl").opt_prefix
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c3dbc404272901caf6132ffd728729682e23ef7b4d6e9ee5a719ff6251c38e0d"
   end
 
 end
