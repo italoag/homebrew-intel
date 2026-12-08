@@ -1592,6 +1592,10 @@ def build_shard(idx, local=False):
     owner, repository, tap = repo_tap()
     WORK.mkdir(exist_ok=True)
     if local:
+        # Máquina do usuário: brew uninstall dispara autoremove por padrão e
+        # removeria dependências órfãs além do membro pedido. O modo local só
+        # pode mexer no keg explicitamente autorizado em PIPELINE_LOCAL_REBUILD.
+        os.environ.setdefault('HOMEBREW_NO_AUTOREMOVE', '1')
         recover_tap(owner, repository)
     brew_update()
     retry('brew', 'tap', '--force', 'homebrew/core')
