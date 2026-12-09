@@ -89,5 +89,9 @@ class Fbthrift < Formula
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "62311de10d67c9564811eed75989ccc73ec5d6bfe15e24a22cb4b237f74d8227"
+  end
 
 end

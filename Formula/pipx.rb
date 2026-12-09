@@ -62,5 +62,9 @@ class Pipx < Formula
     system bin/"pipx", "uninstall", "csvkit"
     refute_match "csvjoin", shell_output("#{bin}/pipx list")
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any_skip_relocation, tahoe: "0e8d2471acb25b92d93971a75e88074c931ffaf843936f455cd8043d9f171f1d"
+  end
 
 end

@@ -40,5 +40,9 @@ class Libgcrypt < Formula
     output = shell_output("#{bin}/hmac256 \"testing\" testing")
     assert_match "0e824ce7c056c82ba63cc40cffa60d3195b5bb5feccc999a47724cc19211aef6", output
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "79443aaf9add4b174718b4c7f666f041d84bf312a5df51006d02ab1331e349ae"
+  end
 
 end

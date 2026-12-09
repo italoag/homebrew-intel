@@ -34,7 +34,7 @@ class Kapp < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "71ce6a995bc33d89a59c15b332429e256a42151e767c677fee16ea342233e1b6"
+    sha256 cellar: :any_skip_relocation, tahoe: "385e68d4400782ebed0a8b713882ea966a09dcb393a08fa30ec2522cb0754580"
   end
 
 end

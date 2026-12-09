@@ -60,7 +60,7 @@ class Aria2 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "dc73cce03bb705f34bc9be91b6558ee14b13eb7cba838d373fd73dbd2e21c5bc"
+    sha256 tahoe: "0b95166d22e4a76c7b1aaef7e3194b78aee92aa0c5b373acdc4a4bc7a326536d"
   end
 
 end

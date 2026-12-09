@@ -1,9 +1,9 @@
 class Sqlite < Formula
   desc "Command-line interface for SQLite"
   homepage "https://sqlite.org/index.html"
-  url "https://www.sqlite.org/2026/sqlite-autoconf-3540100.tar.gz"
-  version "3.54.1"
-  sha256 "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e"
+  url "https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz"
+  version "3.55.0"
+  sha256 "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8"
   license "blessing"
   compatibility_version 1
 
@@ -81,7 +81,7 @@ class Sqlite < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "860265face7da8197e6c3b85c4b01330d2c2a2d2091f0b1f4b5b149dee3d42fe"
+    sha256 cellar: :any, tahoe: "9fe842a2ef83ee6a31d7f15012dfb11fa3f82602ae800dcbeb8d4d60c61ce110"
   end
 
 end

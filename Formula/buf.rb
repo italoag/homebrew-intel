@@ -67,7 +67,7 @@ class Buf < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "6ce76ebfda29120015eefde74e036193c54ccb3f6174c1cf9ec2ebc36c8c3f20"
+    sha256 cellar: :any_skip_relocation, tahoe: "c85f3f1979d36d11310e27e6f22a41e614bc8290f9f8caf90367b01e7d46fc33"
   end
 
 end

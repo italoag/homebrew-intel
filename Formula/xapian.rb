@@ -60,5 +60,9 @@ class Xapian < Formula
     system bin/"xapian-config", "--libs"
     system python3, "-c", "import xapian"
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "85c3a184ff4b91b739a21e0af446519fc9e02fd974aca983c206e62163510bd7"
+  end
 
 end

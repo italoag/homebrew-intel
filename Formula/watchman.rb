@@ -81,5 +81,4 @@ class Watchman < Formula
   test do
     assert_equal(version.to_s, shell_output("#{bin}/watchman -v").chomp)
   end
-
 end

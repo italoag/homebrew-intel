@@ -1,10 +1,9 @@
 class Merve < Formula
   desc "C++ lexer for extracting named exports from CommonJS modules"
   homepage "https://github.com/nodejs/merve"
-  url "https://github.com/nodejs/merve/archive/refs/tags/v1.2.2.tar.gz"
-  sha256 "8f19c2132447b9113545ffd399cb2bc1e61c6166743921b04883f8e1d778d69e"
+  url "https://github.com/nodejs/merve/archive/refs/tags/v1.2.3.tar.gz"
+  sha256 "22d237880c3037dae1373a940a5f2b31624aca58afad7efc3fd64232149264a7"
   license "Apache-2.0"
-  revision 6
   compatibility_version 1
 
 
@@ -52,7 +51,7 @@ class Merve < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "b186c8077341eb4b1dae413913d7ed1f5c0bb64e79fa9082c4ac72b952e8f8c9"
+    sha256 cellar: :any, tahoe: "96213a4f186139c4be00f3c9dfd871707f84a22dc7ae85017f3ad29f76ffb6ac"
   end
 
 end

@@ -1,8 +1,8 @@
 class Minisign < Formula
   desc "Sign files & verify signatures. Works with signify in OpenBSD"
   homepage "https://jedisct1.github.io/minisign/"
-  url "https://github.com/jedisct1/minisign/archive/refs/tags/2.0.0.tar.gz"
-  sha256 "32d44d4b093a10ee428e2fe2180e01368cb4cf23e287651c2995ecc12706cdfb"
+  url "https://github.com/jedisct1/minisign/archive/refs/tags/2.0.1.tar.gz"
+  sha256 "7e3667e239d991f4741e2ad5471e789007fdd76bc753a20e9147c942ff47a6fb"
   license "ISC"
 
 
@@ -55,7 +55,7 @@ class Minisign < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "4edab632def05dd062b29bef1924dbbdc8c54271c40798f9103c508f5ced4de3"
+    sha256 cellar: :any, tahoe: "f75c68836bd67e9c37375c061ad423d3560900d9cc82cc44db98d3a54922cfd8"
   end
 
 end

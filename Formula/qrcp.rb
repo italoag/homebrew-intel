@@ -54,7 +54,7 @@ class Qrcp < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "8c44430b999b0467ae5d7de77c877b8d79a5459791db4ea8f76e26e3e5908cbc"
+    sha256 cellar: :any_skip_relocation, tahoe: "34a1760858bc2d49e2a12b4c846559a922238bcfd1c599b85babb91843495a79"
   end
 
 end

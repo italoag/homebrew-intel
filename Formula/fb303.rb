@@ -68,5 +68,9 @@ class Fb303 < Formula
     system "cmake", "--build", "."
     assert_equal "BaseService", shell_output("./test").strip
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "b3765e239abe2268f4a9aa9948696d27f4a4f6f3ca1a8efc9f3fde9cab595fdb"
+  end
 
 end

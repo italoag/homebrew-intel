@@ -81,7 +81,7 @@ class Nmap < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "2c4b13b77a696868ce8effdc4273694afc6591d48564a9a2deecc98097bce7b5"
+    sha256 tahoe: "a18253f39530192256a8bba4141bbd73eff877cf3582016c1260f56b6d6d38f8"
   end
 
 end

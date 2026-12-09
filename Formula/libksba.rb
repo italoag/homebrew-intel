@@ -43,5 +43,9 @@ class Libksba < Formula
     system "make", "ksba-test"
     assert_equal version.to_s, shell_output("./ksba-test")
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "8d944b33dacf058cee49a17e4562a9b01be558dc1c06f44e7843840fc6cfff9c"
+  end
 
 end
