@@ -859,10 +859,12 @@ class SingleOwnerBuildTests(unittest.TestCase):
                  patch.object(p, 'release_assets', return_value=assets), \
                  patch.object(p, 'combined_manifest',
                               return_value={'z3': {'asset': 'z3-5.4.1.tahoe.bottle.tar.gz',
-                                                   'fp': 'fp-atual'}}), \
+                                                   'fp': 'fp-atual'}}) as combined, \
                  patch.object(p, 'fetch_if_present', return_value=Z3_SOURCE.encode()):
                 p.adopt_bottles(release, 'u/intel/target', formula_dir,
                                 {'z3': 'fp-atual'})
+            combined.assert_called_once_with(release, assets,
+                                             fps={'z3': 'fp-atual'})
             self.assertIn('bottle do', (formula_dir / 'z3.rb').read_text())
 
 class CombinedManifestTests(unittest.TestCase):

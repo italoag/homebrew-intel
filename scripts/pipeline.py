@@ -1323,7 +1323,7 @@ def adopt_bottles(release, full, formula_dir, fps=None):
     # não publicado pelo dono — adotar sem checar vira 404 na hora do install.
     assets = release_assets(release['id'])
     asset_map = {asset['name']: asset['browser_download_url'] for asset in assets}
-    manifest = combined_manifest(release, assets)
+    manifest = combined_manifest(release, assets, fps=fps)
     fp_by_short = {short_name(name): fp for name, fp in (fps or {}).items()}
     for dep in run('brew', 'deps', '--formula', '--full-name', '--include-build',
                    '--include-test', full, capture=True).split():
