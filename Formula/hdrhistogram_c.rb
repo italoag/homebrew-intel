@@ -13,6 +13,8 @@ class HdrhistogramC < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", "-DHDR_HISTOGRAM_BUILD_PROGRAMS=OFF", *std_cmake_args
     system "cmake", "--build", "build"
@@ -46,7 +48,7 @@ class HdrhistogramC < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "025934c365e3e67360dd3dd15931a53a44fb96708b58cd72ad5055dc3417474e"
+    sha256 cellar: :any, tahoe: "ef5ed71e8b68662c1ed853f1dd644e7171c8f21f3b9bddab25f531ee1333afee"
   end
 
 end

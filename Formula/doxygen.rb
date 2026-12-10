@@ -33,6 +33,8 @@ class Doxygen < Formula
   uses_from_macos "italoag/intel/python@3.15" => :build
   uses_from_macos "italoag/intel/sqlite"
 
+  deny_network_access!
+
   def install
     # Remove bundled dependencies
     rm_r(%w[

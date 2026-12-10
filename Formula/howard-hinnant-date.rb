@@ -9,6 +9,8 @@ class HowardHinnantDate < Formula
 
   depends_on "italoag/intel/cmake" => :build
 
+  deny_network_access!
+
   def install
     args = %w[
       -DENABLE_DATE_TESTING=OFF
@@ -37,7 +39,7 @@ class HowardHinnantDate < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "abe24a6644607476e3cd3a9b4a03719c85791f7a53a4e5446deb72b31f1d1b42"
+    sha256 cellar: :any, tahoe: "470e359d10498b4a30bbfcd14a4bf2d3d4e4b28e4203b1b3b60b42233ecf69ce"
   end
 
 end

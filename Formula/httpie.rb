@@ -81,6 +81,8 @@ class Httpie < Formula
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     # We use a special file called __build_channel__.py to denote which source
     # was used to install httpie.
@@ -102,7 +104,7 @@ class Httpie < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "0c1a1f2f25506d995e8b3228fc26bdfa99b17107b373629875178b034a000209"
+    sha256 cellar: :any_skip_relocation, tahoe: "b24eec663621492af2c17971c6b5213de44ef6613151ff5fe34d2accdc85698a"
   end
 
 end

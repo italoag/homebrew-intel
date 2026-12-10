@@ -9,6 +9,8 @@ class Llhttp < Formula
 
   depends_on "italoag/intel/cmake" => :build
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
@@ -51,7 +53,7 @@ class Llhttp < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c7d4bf0fe42afb480742b6d61c33d467186cdd8986ee8a9f12385ac94db91c2d"
+    sha256 cellar: :any, tahoe: "d0a2375fa7393d4cc0ac75a313c7685abe77b12b1e41a3c1771c084a8e1006a0"
   end
 
 end

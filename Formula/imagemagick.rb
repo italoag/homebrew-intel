@@ -1,8 +1,8 @@
 class Imagemagick < Formula
   desc "Tools and libraries to manipulate images in select formats"
   homepage "https://imagemagick.org"
-  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-36/ImageMagick-7.1.2-36.tar.xz"
-  sha256 "410cab5ed416329290e77cbd7833a76502671ea25a42d1cfe010f9067b27c2d6"
+  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-37/ImageMagick-7.1.2-37.tar.xz"
+  sha256 "c90991757eaff744e6a03be56a6ecbce5d72447f009b1e2e742edaabfab4137f"
   license "ImageMagick"
   compatibility_version 3
   head "https://github.com/ImageMagick/ImageMagick.git", branch: "main"
@@ -29,6 +29,7 @@ class Imagemagick < Formula
   depends_on "italoag/intel/little-cms2"
   depends_on "italoag/intel/webp"
   depends_on "italoag/intel/xz"
+  depends_on "italoag/intel/zstd"
 
   uses_from_macos "bzip2"
   uses_from_macos "libxml2"
@@ -87,10 +88,6 @@ class Imagemagick < Formula
     %w[Modules heic jpeg png tiff].each do |feature|
       assert_match feature, features
     end
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "d428e8914f3e441bdbdf4dcedec33ba51474536be6277b68b228fc733e9215c0"
   end
 
 end

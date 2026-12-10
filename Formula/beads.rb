@@ -51,7 +51,7 @@ class Beads < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "2024aa51904deb2cc7cbd10bb40117af01aabf16e12f23725efc6d005d3bf727"
+    sha256 cellar: :any, tahoe: "52afdef8a624d11dfb9de964674ed830e5c756234a51a4109bc24d2a997fded2"
   end
 
 end

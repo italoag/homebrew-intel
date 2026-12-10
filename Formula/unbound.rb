@@ -1,8 +1,8 @@
 class Unbound < Formula
   desc "Validating, recursive, caching DNS resolver"
   homepage "https://www.unbound.net"
-  url "https://nlnetlabs.nl/downloads/unbound/unbound-1.26.2.tar.gz"
-  sha256 "d8ee7aa6bbb3ff1be7d9e57637d0d0ec2f18273a8efff1a0afe2c665858b96f7"
+  url "https://nlnetlabs.nl/downloads/unbound/unbound-1.26.3.tar.gz"
+  sha256 "9a5d920d9bfbfda561a9e14fad286f3d76906d037c5a152c75c895539da5df04"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/NLnetLabs/unbound.git", branch: "master"
@@ -66,10 +66,6 @@ class Unbound < Formula
 
   test do
     system sbin/"unbound-control-setup", "-d", testpath
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "e659c45d62a7881c4af9f1a3e2de26f9a0989ae50d0047cee5e8f3deaea3d2b3"
   end
 
 end

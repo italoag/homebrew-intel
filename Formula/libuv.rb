@@ -63,7 +63,7 @@ class Libuv < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "012fe443c5502009d4c5c68cbe86a07cdb55c9403e3880fa8cace0c15a4e5a0f"
+    sha256 cellar: :any, tahoe: "787e445f339e715db9012ccfc8d5658654fdb593ca9c8accb7280b0978fca09a"
   end
 
 end

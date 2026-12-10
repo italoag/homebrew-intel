@@ -55,7 +55,7 @@ class Pygobject3 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "051d66dda4c81ffdc2f9422d1e2c6a924c8fab05e58499b049fd65a66e7bd9dd"
+    sha256 cellar: :any, tahoe: "fc110cbe21d08c7e6a3c5f52922d14d68407eb55e19352bc8c2a75317155bf16"
   end
 
 end
