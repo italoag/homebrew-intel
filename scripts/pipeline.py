@@ -1597,7 +1597,11 @@ def build_shard(idx, local=False):
         # pode mexer no keg explicitamente autorizado em PIPELINE_LOCAL_REBUILD.
         os.environ.setdefault('HOMEBREW_NO_AUTOREMOVE', '1')
         recover_tap(owner, repository)
-    brew_update()
+    if not local:
+        # A máquina local usa o plan.json já publicado; brew update explícito
+        # ignora HOMEBREW_NO_AUTO_UPDATE e pode migrar fórmulas do usuário
+        # para casks/instalar dependências fora do escopo autorizado.
+        brew_update()
     retry('brew', 'tap', '--force', 'homebrew/core')
     release, plan_data = load_plan()
     if local:
@@ -1824,7 +1828,13 @@ def process_member(name, idx, tap, full, short, build_set, reusable, release,
         # superenv fica sem os opt_bin/pkgconfig das deps e compilações morrem
         # na hora (cmake ENOENT, configure não acha .pc). As deps já foram
         # pré-instaladas em ordem, então a resolução aqui só valida o grafo.
-        brew_install('--build-bottle', '--include-test', full)
+        install_args = ['--build-bottle', '--include-test']
+        if local:
+            # Uma compilação local pode levar dias (llvm); sem --keep-tmp uma
+            # falha na reta final apaga o único artefato que permitiria
+            # diagnosticar/retomar sem recomeçar do zero.
+            install_args.append('--keep-tmp')
+        brew_install(*install_args, full)
         # O brew não roda post_install quando o install é --build-bottle
         # (formula_installer.rb: "Not running 'post_install' as we're building
         # a bottle") — ele fica para o despejo na máquina final. Mas o teste e
