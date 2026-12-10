@@ -1452,7 +1452,8 @@ def wait_for_publish(release, dep_short, timeout=0, interval=120,
         assets = release_assets(release['id'])
         asset_map = {asset['name']: asset['browser_download_url']
                      for asset in assets}
-        entry = (combined_manifest(release, assets, ttl=110)
+        manifest_fps = ({dep_short: expected_fp} if expected_fp else None)
+        entry = (combined_manifest(release, assets, ttl=110, fps=manifest_fps)
                  .get(dep_short) or {})
         rb = TAP_ROOT / 'Formula' / (dep_short + '.rb')
         current = rb.read_text() if rb.exists() else ''
@@ -1495,7 +1496,8 @@ def wait_for_publish(release, dep_short, timeout=0, interval=120,
 
 
 def install_missing_deps(full, tap, order_index, release=None,
-                         build_set_shorts=(), wait_deadline=None, fps=None):
+                         build_set_shorts=(), wait_deadline=None, fps=None,
+                         upgrade_outdated=False):
     # --build-bottle exige bottle em toda dep instalável: pré-instala as
     # ausentes sempre com --force-bottle (despeja bottle adotado/publicado e
     # nunca compila dependência), deixando o install final tratar só do alvo.
@@ -1510,8 +1512,15 @@ def install_missing_deps(full, tap, order_index, release=None,
     fp_by_short = {short_name(name): fp for name, fp in (fps or {}).items()}
     for dep_short in sorted({dep.split('/')[-1] for dep in all_deps},
                             key=lambda d: order_index.get(d, 0)):
+        dep_full = tap + '/' + dep_short
+        outdated = False
         if dep_short in installed:
-            continue
+            if not upgrade_outdated or stable_version_installed(dep_full):
+                continue
+            # No modo local a máquina já tem kegs antigos. --build-bottle
+            # exige a versão da fórmula; upgrade --force-bottle atualiza sem
+            # remover dependentes nem compilar a dependência da fonte.
+            outdated = True
         if dep_short in build_set_shorts:
             # Toda fórmula do build_set tem UM dono, e só ele compila. Fora do
             # dono — ou no próprio dono quando o build dela falhou/foi adiado —
@@ -1528,8 +1537,10 @@ def install_missing_deps(full, tap, order_index, release=None,
                                     expected_fp=fp_by_short.get(dep_short)):
                 raise Deferred(f'{dep_short} ainda não publicada')
         try:
-            brew_install('--force-bottle', '--ignore-dependencies',
-                         tap + '/' + dep_short)
+            if outdated:
+                brew_install('--force-bottle', dep_full, cmd='upgrade')
+            else:
+                brew_install('--force-bottle', '--ignore-dependencies', dep_full)
         except subprocess.CalledProcessError as err:
             # Dependência nunca é compilada aqui: compilação pertence ao membro
             # dono no shard dele. Se o bottle não despejou, o membro fica
@@ -1806,7 +1817,7 @@ def process_member(name, idx, tap, full, short, build_set, reusable, release,
         adopt_bottles(release, full, TAP_ROOT / 'Formula', fps)
         install_missing_deps(full, tap, order_index, release,
                              {short_name(n) for n in build_set}, wait_deadline,
-                             fps=fps)
+                             fps=fps, upgrade_outdated=local)
         tab = formula_info(full).get('installed') or []
         if not local and tab and not all(item.get('poured_from_bottle')
                                         for item in tab):
@@ -1888,7 +1899,7 @@ def process_member(name, idx, tap, full, short, build_set, reusable, release,
         adopt_bottles(release, full, TAP_ROOT / 'Formula', fps)
         install_missing_deps(full, tap, order_index, release,
                              {short_name(n) for n in build_set}, wait_deadline,
-                             fps=fps)
+                             fps=fps, upgrade_outdated=local)
         # --include-test traz as test deps que brew test exige instaladas.
         brew_install('--force-bottle', '--include-test',
                      '--ignore-dependencies', full)

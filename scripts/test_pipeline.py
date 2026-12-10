@@ -581,15 +581,18 @@ class BottleReferenceTests(unittest.TestCase):
 class SingleOwnerBuildTests(unittest.TestCase):
     """Cada fórmula do build_set é compilada por um único shard."""
 
-    def run_install(self, published, build_set=('z3',), installed=''):
+    def run_install(self, published, build_set=('z3',), installed='',
+                    upgrade_outdated=False, stable=True):
         def fake_run(*args, **kwargs):
             return installed if args[1] == 'list' else 'u/intel/z3\n'
         with patch.object(p, 'run', side_effect=fake_run), \
+             patch.object(p, 'stable_version_installed', return_value=stable), \
              patch.object(p, 'brew_install') as install, \
              patch.object(p, 'wait_for_publish', return_value=published) as wait:
             try:
                 p.install_missing_deps('u/intel/target', 'u/intel', {},
-                                       {'id': 1}, set(build_set))
+                                       {'id': 1}, set(build_set),
+                                       upgrade_outdated=upgrade_outdated)
             except p.Deferred as dep:
                 return ('deferred', str(dep)), install, wait
         return 'ok', install, wait
@@ -630,6 +633,17 @@ class SingleOwnerBuildTests(unittest.TestCase):
         self.assertEqual(outcome, 'ok')
         install.assert_not_called()
         wait.assert_not_called()
+
+    def test_outdated_local_dependency_is_upgraded_from_bottle(self):
+        # A máquina local pode ter python@3.15 3.15.2 quando a fórmula já está
+        # em 3.15.3: pular como "instalado" deixaria o llvm adiado para sempre.
+        outcome, install, wait = self.run_install(
+            published=True, installed='z3\n', upgrade_outdated=True,
+            stable=False)
+        self.assertEqual(outcome, 'ok')
+        wait.assert_called_once()
+        install.assert_called_once_with('--force-bottle', 'u/intel/z3',
+                                        cmd='upgrade')
 
     def test_dependency_outside_the_build_set_is_installed(self):
         outcome, install, wait = self.run_install(published=False, build_set=())
@@ -788,6 +802,29 @@ class SingleOwnerBuildTests(unittest.TestCase):
                 self.assertFalse(p.wait_for_publish({'id': 1}, 'llvm',
                                                     expected_fp='fp-atual'))
             fetch.assert_not_called()
+
+    def test_wait_for_publish_uses_expected_fp_when_merging_manifests(self):
+        # Fragmentos antigos de outros shards não podem sombrear a entrada boa
+        # do manifesto principal; sem passar o fp ao merge, deps atuais eram
+        # tratadas como "versão anterior" e o llvm ficava adiado para sempre.
+        asset = 'z3-5.4.1.tahoe.bottle.tar.gz'
+        assets = [{'name': asset, 'browser_download_url': 'asset'},
+                  {'name': 'Formula-z3.rb', 'browser_download_url': 'rb'}]
+        with tempfile.TemporaryDirectory() as tmp:
+            tap = Path(tmp)
+            (tap / 'Formula').mkdir()
+            (tap / 'Formula' / 'z3.rb').write_text(
+                'class Z3 < Formula\n  url "https://e.org/z3-5.4.1.tar.gz"\nend\n')
+            with patch.object(p, 'TAP_ROOT', tap), \
+                 patch.object(p, 'release_assets', return_value=assets), \
+                 patch.object(p, 'combined_manifest',
+                              return_value={'z3': {'asset': asset,
+                                                   'fp': 'fp-atual'}}) as combined, \
+                 patch.object(p, 'fetch_if_present', return_value=Z3_SOURCE.encode()):
+                self.assertTrue(p.wait_for_publish({'id': 1}, 'z3',
+                                                   expected_fp='fp-atual'))
+            self.assertEqual(combined.call_args.kwargs['fps'],
+                             {'z3': 'fp-atual'})
 
     def test_wait_for_publish_rejects_formula_without_bottle_block(self):
         # Um Formula-*.rb sem bloco bottle fazia o brew compilar a dependência;
