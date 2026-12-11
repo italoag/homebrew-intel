@@ -45,7 +45,7 @@ class Yamllint < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "7af942b8293f5b7845d897e537693fcbe00a602ea7783292925305a5d214872d"
+    sha256 cellar: :any, tahoe: "888daf3078409592884590197388690cad9a183f772a2aebfefbf13cb1e16029"
   end
 
 end

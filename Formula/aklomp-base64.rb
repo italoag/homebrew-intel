@@ -27,7 +27,7 @@ class AklompBase64 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "ba42783140099016b829e9c2023081db32851358f87ce26d21ce9efb743fe358"
+    sha256 cellar: :any, tahoe: "2d71edb7b53d572a7280cf461b7ac37755657e5abb20e96876a9c805e5eea21f"
   end
 
 end

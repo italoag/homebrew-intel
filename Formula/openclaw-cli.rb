@@ -1,11 +1,12 @@
 class OpenclawCli < Formula
   desc "Your own personal AI assistant"
   homepage "https://openclaw.ai/"
-  url "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.5.tgz"
-  sha256 "c993b480402ee25ce5cb0e6a9a426216b4f13f98ee90faf8a6b35bf984ecf5c3"
+  url "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.7.tgz"
+  sha256 "5fd2b33b080d8dcc62c8ea2ede3937becff02390e1e4eb8d2da33ae20d3c2cdc"
   license "MIT"
 
 
+  depends_on "italoag/intel/esbuild"
   depends_on "italoag/intel/node"
 
   on_linux do
@@ -60,6 +61,16 @@ class OpenclawCli < Formula
 
     # Unusable prebuilt: patching it for X11 rpaths or thinning the fat Mach-O breaks its pinned digest
     node_modules.glob("@trycua/cua-driver-*").each { |dir| rm_r(dir) }
+
+    # Remove prebuilt executables
+    rm_r node_modules/"@esbuild"
+
+    os = OS.mac? ? "darwin" : "linux"
+
+    libexec.glob("lib/node_modules/openclaw/dist/extensions/beam/native/*") do |dir|
+      basename = dir.basename.to_s
+      rm_r(dir) if basename != "#{os}-#{arch}"
+    end
   end
 
   test do

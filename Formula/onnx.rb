@@ -13,6 +13,8 @@ class Onnx < Formula
 
   uses_from_macos "italoag/intel/python@3.15" => :build
 
+  deny_network_access!
+
   def install
     # FIXME: From v1.22+, onnx internals are hidden by default, which breaks
     # onnxruntime's usage of onnx as a dependency. We need to make them visible again.
@@ -105,7 +107,7 @@ class Onnx < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "2d07a268af1f4eb2e0446839c5b479a5225d8d3acdcc37719d4dcdbf3a610af4"
+    sha256 cellar: :any, tahoe: "5a594e5bd978333d57365dfa51b6b4b676e68d7dbaf2f4d01a0b9c16db29085f"
   end
 
 end

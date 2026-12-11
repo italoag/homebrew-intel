@@ -43,7 +43,7 @@ class Simdutf < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "379e26a879a758139720b2b121bdd1379bb27745d12eede1a437b598dc5f053e"
+    sha256 cellar: :any, tahoe: "496c71d3c6bf64dd514e582506e621e7986563949fd19a1008627a8cc93d6f26"
   end
 
 end

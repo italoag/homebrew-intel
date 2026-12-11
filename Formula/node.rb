@@ -328,5 +328,4 @@ class Node < Formula
 
     system bin/"node", "wasi-smoke-test.mjs"
   end
-
 end

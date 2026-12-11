@@ -18,6 +18,8 @@ class Libheif < Formula
   depends_on "italoag/intel/webp"
   depends_on "italoag/intel/x265"
 
+  deny_network_access!
+
   def install
     args = %W[
       -DCMAKE_INSTALL_RPATH=#{rpath}

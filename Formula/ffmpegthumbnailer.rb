@@ -38,7 +38,7 @@ class Ffmpegthumbnailer < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "b1b471889d2f75fdda2d3a614adf25e8bf5656dfc2d2c72abd9188d80113f278"
+    sha256 cellar: :any, tahoe: "e7425c00f81584bf771118ede4645ebac20f66fd28d36b0559db7e2fe63e71f5"
   end
 
 end

@@ -72,7 +72,7 @@ class Bpytop < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "65469c01ac4cf5c50efe5051b9cef20b4cbee2d2ca937a3d0766c64fe23fe57c"
+    sha256 cellar: :any_skip_relocation, tahoe: "a66071daa3d7bb128a0a356a473bc09370fa71faad3fdf3570802a5903cd2172"
   end
 
 end

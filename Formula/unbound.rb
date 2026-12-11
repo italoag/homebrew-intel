@@ -67,5 +67,9 @@ class Unbound < Formula
   test do
     system sbin/"unbound-control-setup", "-d", testpath
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 tahoe: "ab24ad1162676473edd41d0a19b6553921a2f42699c910f86f3aaf54881bf3b5"
+  end
 
 end

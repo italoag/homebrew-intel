@@ -16,6 +16,8 @@ class Meson < Formula
   depends_on "italoag/intel/ninja"
   depends_on "italoag/intel/python@3.15"
 
+  allow_network_access! :build
+
   def install
     system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
 
