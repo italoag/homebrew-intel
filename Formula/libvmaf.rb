@@ -42,7 +42,7 @@ class Libvmaf < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "564fba5d4b09e2cfded7c8230de632a088b6d6e95245ba32c1ef8da08785c281"
+    sha256 cellar: :any, tahoe: "cddd5e9526cde2919a826a95bad05ccdf7fe21ed616a700718afafca1b6552b4"
   end
 
 end

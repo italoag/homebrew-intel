@@ -74,4 +74,9 @@ class DartSass < Formula
     assert_equal "div img{border:0px}",
     shell_output("#{bin}/sass --style compressed input.scss").strip
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "a59bbf461c6f78e5747b4ab7e80d5f7d561e17bc0776e9856bced6b36190d967"
+  end
+
 end

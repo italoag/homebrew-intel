@@ -49,7 +49,7 @@ class Libvpx < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "b9bf9c8c908f36334499628fa756bf1ab07dc1489c9332b4fc630aafa6959212"
+    sha256 cellar: :any, tahoe: "7d3cba344d82a134dfb694223ed507f81ae66d0aa486b0fea442653c9d778d88"
   end
 
 end

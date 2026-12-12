@@ -44,7 +44,7 @@ class SvtAv1 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "6ba4b0e9acb22c1d1a98ff7ac9c72a3121876ca6974e7a28e8a62179feab507a"
+    sha256 cellar: :any, tahoe: "e90ef95bc779f8b388d81c0df24c593fbef973f74c8a31c9d5b4999f7af61f15"
   end
 
 end

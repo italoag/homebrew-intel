@@ -74,7 +74,7 @@ class Cmake < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "74a60887521f505f55e511a58494e01518b5607fb883ea40caed61b4cf9cb216"
+    sha256 cellar: :any_skip_relocation, tahoe: "3b99195c174c9ba1c4f28f441570bb49ce71544e21741440d41c2aa9ab7054b5"
   end
 
 end

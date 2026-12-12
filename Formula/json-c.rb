@@ -44,7 +44,7 @@ class JsonC < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "04c11457059c099f736dcf00ac0b943dc537326bf853a15aace0d2cf2a439826"
+    sha256 cellar: :any, tahoe: "b137d1df3e3cdee66eaeda941fe7e76952d1b04c40d14f5cd9d5e184f19eb59f"
   end
 
 end

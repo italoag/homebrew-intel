@@ -51,7 +51,7 @@ class Icu4cAT79 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "db0cef8a19e9cc2c88cd0ac0a6ebbdd9c8acebbca37e38c55c5d54f4b5a4c1ef"
+    sha256 cellar: :any, tahoe: "b4a4ffed4b1e7f9b65eb7904f5b9c3a8d804a4506684230383e31144de8b961c"
   end
 
 end

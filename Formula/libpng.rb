@@ -61,7 +61,7 @@ class Libpng < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "ca09a5a308b4cdd8e67c1b1bbc36c3bff5c4262443d28622b2c53b578b493b42"
+    sha256 cellar: :any, tahoe: "543631f3460510ad6d07fc27d9f70966db818650ffc867069d06a5cd262190df"
   end
 
 end

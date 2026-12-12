@@ -97,5 +97,9 @@ class Ghostscript < Formula
     ps = test_fixtures("test.ps")
     assert_match "Hello World!", shell_output("#{bin}/ps2ascii #{ps}")
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 tahoe: "7eec23faf5e4259cf652d40b15b8d403a37c0170edd81c014ede92f5ba28e67d"
+  end
 
 end

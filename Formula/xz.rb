@@ -36,7 +36,7 @@ class Xz < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "d7dd035085831bf8f7b80da3a6f4a816592f3cd2119b7936a1acbc7ea368532d"
+    sha256 cellar: :any, tahoe: "c1e2b96163a1d47eb516c57f2b37ca5903ba87c2412a3b6f0870118c22cd9346"
   end
 
 end

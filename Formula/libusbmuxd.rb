@@ -45,7 +45,7 @@ class Libusbmuxd < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "e37d03d0ade443c6c3d1510e7b1c7526abccee13e6c1ce411fc9574b70b1e9b2"
+    sha256 cellar: :any, tahoe: "8eecd1405d9df698dc37d2e2abf940171d66afdc56240fcefb42b83924cce5c2"
   end
 
 end

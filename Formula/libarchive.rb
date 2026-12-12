@@ -59,7 +59,7 @@ class Libarchive < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c221daa648ad57f11d0f0ba33234f61b6ab092deb27d664cbe9700bc0c4a461a"
+    sha256 cellar: :any, tahoe: "94a3c2954adf459a72f0ab933931d1a3149a56f422b48ec000eaf93dc54b28dc"
   end
 
 end

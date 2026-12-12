@@ -81,7 +81,7 @@ class AdaUrl < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "107a0a33c4952acfc725ed785954e2b96cce1b3fe40f4f1ea4686ad30557f65e"
+    sha256 cellar: :any, tahoe: "8ca20eebbec3856a6d6e523c8b7a1e9b7decb6b7c1e8ee0ec135c81a34bff400"
   end
 
 end

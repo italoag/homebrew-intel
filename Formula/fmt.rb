@@ -43,7 +43,7 @@ class Fmt < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "eff86ed60e10846f8c6057baec6714c7b31a94e0b917f6a64eb1140027c866f2"
+    sha256 cellar: :any, tahoe: "385623b81a42f07998d466626ba2b2e3efbd217515cda8133ac6c2cfa66409bb"
   end
 
 end

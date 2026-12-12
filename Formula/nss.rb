@@ -121,7 +121,7 @@ class Nss < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "203762d81e8538f6d5db3f264505591febf3ef00db2bd11da8be6c09d3206f86"
+    sha256 cellar: :any, tahoe: "7c8a66886c0bd35b18db4968098eeaf5bdcf34fb7a65c28fd2b5312285334b3c"
   end
 
 end

@@ -34,7 +34,7 @@ class Xorgproto < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "069729caf931fe82eee1cce5a6c637df52b4b42423ca2e1073930c11e3c96a58"
+    sha256 cellar: :any_skip_relocation, tahoe: "eacfb500de4ef0ec145e1ca2d020de9e05f09e69a9ed41aa10484ab7d83b4a0c"
   end
 
 end

@@ -59,7 +59,7 @@ class Mpdecimal < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "0f25399e6027f6d33c3e8bd5ee1ef7a2fa918402bd5cb2dbfa5c15ba80f52763"
+    sha256 cellar: :any, tahoe: "d24423dcf8c20c6b8d4f4eeff26b541c97df33b693def01d9d3c741ad0b99353"
   end
 
 end

@@ -84,7 +84,7 @@ class Libffi < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "ac974fabdf3627d24a7d1a6946525c9e560def07b0e3ca9346a0a321a61c77ed"
+    sha256 cellar: :any, tahoe: "7604085f8bd138bf366bc20f7ef1c49e165df9241da9796cb53cf4d999f3153a"
   end
 
 end

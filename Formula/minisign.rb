@@ -55,7 +55,7 @@ class Minisign < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "f75c68836bd67e9c37375c061ad423d3560900d9cc82cc44db98d3a54922cfd8"
+    sha256 cellar: :any, tahoe: "68665a4a1310f9d61e873ab68c35d7a1f919ac75b6045bbf9098503281bc1308"
   end
 
 end

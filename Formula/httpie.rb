@@ -104,7 +104,7 @@ class Httpie < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "b24eec663621492af2c17971c6b5213de44ef6613151ff5fe34d2accdc85698a"
+    sha256 cellar: :any_skip_relocation, tahoe: "cdb6ed21b0f8b6168aeef6ffb1db16b95bc57f22e0e5109256be91f123550ef5"
   end
 
 end

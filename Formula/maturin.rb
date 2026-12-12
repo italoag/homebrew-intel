@@ -46,7 +46,7 @@ class Maturin < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "64032b8d2e13b3649cc4ce46b2e71e953835ec06d311d1e7aa8581a59eb30093"
+    sha256 cellar: :any, tahoe: "1fe152ef15c689d9a74f59d666d927dc941578bfaa97c14ad9702ae69378e706"
   end
 
 end

@@ -55,7 +55,7 @@ class Liblinear < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "f08f462ac091b941403a09d567e5cc24cfe881e0485ddc673f92edab2b2a7d56"
+    sha256 cellar: :any, tahoe: "0dd50a7688018ca347b2de4dd166abcc3fb072aec872eea9f53a5c016f610bd6"
   end
 
 end

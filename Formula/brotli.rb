@@ -37,7 +37,7 @@ class Brotli < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "8e49b4b8d771b844b893600b51d8aca968ae693979f09e5b888aaeac5e9abbce"
+    sha256 cellar: :any, tahoe: "6e3e17c7c144d6bfae4e535a826ddf2b6bb4ab51e99697e5f41290bd5a261954"
   end
 
 end

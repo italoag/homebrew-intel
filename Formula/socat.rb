@@ -39,7 +39,7 @@ class Socat < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "538b16f6f5bb75ce197bc8793252640285986f7894600f5ba61b1d621865fbb4"
+    sha256 cellar: :any, tahoe: "85c4398f6ab9233410fa5bc033e015c4674e53dd2d13bc0affaff6c6826f6437"
   end
 
 end

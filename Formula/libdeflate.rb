@@ -25,7 +25,7 @@ class Libdeflate < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "5a0894b7eace09617dc34e802e7278126ba5a9cabc78ffd509bc1e68f692e155"
+    sha256 cellar: :any, tahoe: "83def5aa1c47b09398c9e83cccd986d11bfbdfe24b12272b00d2c8ab6673f219"
   end
 
 end
