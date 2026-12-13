@@ -1,22 +1,11 @@
 class Node < Formula
   desc "Open-source, cross-platform JavaScript runtime environment"
   homepage "https://nodejs.org/"
+  url "https://nodejs.org/dist/v26.15.0/node-v26.15.0.tar.xz"
+  sha256 "b41e7fba2d7ecb25d3a6155bb6a4308023ac1df783e05ae078d3e24340235f4b"
   license "MIT"
-  revision 4
   compatibility_version 1
   head "https://github.com/nodejs/node.git", branch: "main"
-
-  stable do
-    url "https://nodejs.org/dist/v26.13.1/node-v26.13.1.tar.xz"
-    sha256 "a7f6204ff63b6a2cd274d48903285abb86ed53a99070e532d4c2fd787457d9e6"
-
-    # https://github.com/v8/v8/commit/f607706154eabc4a949628a88b38dbe95cd2274c
-    patch do
-      file "Patches/node/icu4c-79.patch"
-      directory "deps/v8"
-      type :unofficial # cherry-picked from V8 but not in node yet
-    end
-  end
 
   livecheck do
     url "https://nodejs.org/dist/"
@@ -24,6 +13,7 @@ class Node < Formula
   end
 
 
+  depends_on "italoag/intel/highway" => :build
   depends_on "italoag/intel/pkgconf" => :build
   depends_on "italoag/intel/python@3.15" => :build
   depends_on "italoag/intel/rust" => :build
@@ -50,11 +40,9 @@ class Node < Formula
 
   on_macos do
     depends_on "italoag/intel/llvm" => :build if DevelopmentTools.clang_build_version <= 1699
-    depends_on "italoag/intel/highway"
   end
 
   on_linux do
-    depends_on "italoag/intel/highway" => :build
     depends_on "zlib-ng-compat"
   end
 
@@ -76,8 +64,8 @@ class Node < Formula
   # We track major/minor from upstream Node releases.
   # We will accept *important* npm patch releases when necessary.
   resource "npm" do
-    url "https://registry.npmjs.org/npm/-/npm-11.20.0.tgz"
-    sha256 "d1a92f40e6c407b84c3a00c3cf978a10b24fd42f153c527e2016cef7bb34a483"
+    url "https://registry.npmjs.org/npm/-/npm-11.21.3.tgz"
+    sha256 "ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514"
 
     livecheck do
       url "https://raw.githubusercontent.com/nodejs/node/refs/tags/v#{LATEST_VERSION}/deps/npm/package.json"
@@ -98,6 +86,9 @@ class Node < Formula
     if OS.linux? && Hardware::CPU.arm?
       ENV["HOMEBREW_OPTFLAGS"] = Hardware::CPU.optimization_flags.fetch(Hardware.oldest_cpu)
     end
+    # Reduce overlinking to abseil to improve load performance
+    # Remove linkage to highway
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac?
 
     # Ensure Homebrew deps are used
     rm_r(["deps/icu-small", "deps/npm"])
@@ -336,10 +327,6 @@ class Node < Formula
     JAVASCRIPT
 
     system bin/"node", "wasi-smoke-test.mjs"
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "4fc3fb652cf19be2796e00b546bf29b834d75dbeebf6262092d0d80c236ea02f"
   end
 
 end

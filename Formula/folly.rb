@@ -1,8 +1,8 @@
 class Folly < Formula
   desc "Collection of reusable C++ library artifacts developed at Facebook"
   homepage "https://github.com/meta/folly"
-  url "https://github.com/meta/folly/archive/refs/tags/v2026.11.23.00.tar.gz"
-  sha256 "44946e05dbeb6cf1d74ff590c76586e87de54fdf7e045388341b5755af8edb0b"
+  url "https://github.com/meta/folly/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "c34623572c60801282a6fd5ef46c5915e6680ed6ec3677fce356dcd71052126e"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/folly.git", branch: "main"
@@ -74,7 +74,7 @@ class Folly < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "d144f150d6acbec6e27cdd47c228a398dec31f1a476c3414c24f60a814d7f3b5"
+    sha256 cellar: :any, tahoe: "22cb9284e7b664c26c2cff085faea5a7082f5e51ec8dd54fb010c432918824c1"
   end
 
 end

@@ -46,7 +46,7 @@ class Openexr < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "2e49b72bc05c3937fca327ba86c6934c5dce2622675cbadc276e7746e6080470"
+    sha256 cellar: :any, tahoe: "2cb8f01ca7591d89c23e0e109bea47e06813cf0993303720f5ef0b0f633be66d"
   end
 
 end

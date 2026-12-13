@@ -1,8 +1,8 @@
 class Edencommon < Formula
   desc "Shared library for Watchman and Eden projects"
   homepage "https://github.com/facebookexperimental/edencommon"
-  url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.11.23.00.tar.gz"
-  sha256 "14bff4499e31970485524134961c0b6199ddcd4317f678320743e786df508506"
+  url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "df6296a5fd381e1a7d308195403d298c9416d2d323b06d67116616a28a494075"
   license "MIT"
   compatibility_version 1
   head "https://github.com/facebookexperimental/edencommon.git", branch: "main"
@@ -70,7 +70,7 @@ class Edencommon < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "06bd7a8931d7e39387b5fb67ee29dbdc9c8ec04e2847e656e4c51232e0e0d75f"
+    sha256 cellar: :any, tahoe: "479275cbc992800877a7d676140797e8a4638a91739fc0b9ba7a6de464da3dba"
   end
 
 end

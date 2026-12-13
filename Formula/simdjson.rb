@@ -1,10 +1,10 @@
 class Simdjson < Formula
   desc "SIMD-accelerated C++ JSON parser"
   homepage "https://simdjson.org"
-  url "https://github.com/simdjson/simdjson/archive/refs/tags/v5.3.0.tar.gz"
-  sha256 "5e59df8bd3fa760937e6a2ca68193399c85b52b5042716700b149a734737dced"
+  url "https://github.com/simdjson/simdjson/archive/refs/tags/v5.4.1.tar.gz"
+  sha256 "69441a278d01f834d3af21b6298ed7943afebfd04053b3830d584b2c4149f646"
   license "Apache-2.0"
-  compatibility_version 4
+  compatibility_version 5
   head "https://github.com/simdjson/simdjson.git", branch: "master"
 
 
@@ -39,7 +39,7 @@ class Simdjson < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "0eda52c1d69cc4618daa4cf6166a034b31da40c5ba4acd18acb32dcb1e8e4742"
+    sha256 cellar: :any, tahoe: "fc6253ca89606669bd76291d67c33cd27d55d062418c0407f5e4cfb139cab4d5"
   end
 
 end

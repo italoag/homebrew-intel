@@ -60,7 +60,7 @@ class Libraw < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "0671519cefa76e5a1a01a92179234eb0e1fa6fff37b97eb28b9bde9acb29f3fd"
+    sha256 cellar: :any, tahoe: "a573076d6032b3eec4180dd779459157367e2c5962b932cb38e0c3b131f99e2c"
   end
 
 end

@@ -1,8 +1,8 @@
 class Libffi < Formula
   desc "Portable Foreign Function Interface library"
   homepage "https://sourceware.org/libffi/"
-  url "https://github.com/libffi/libffi/releases/download/v3.8.2/libffi-3.8.2.tar.gz"
-  sha256 "a699fda2b090c4b46cb79cf60c4dacfce480eb05742c0de66acf3af174a47f92"
+  url "https://github.com/libffi/libffi/releases/download/v3.8.3/libffi-3.8.3.tar.gz"
+  sha256 "ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2"
   license "MIT"
   compatibility_version 1
 
@@ -84,7 +84,7 @@ class Libffi < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "b6373d2a443bf0767bc733d758ce29cda5ad05095d916f282d23deac6fb75acf"
+    sha256 cellar: :any, tahoe: "ac974fabdf3627d24a7d1a6946525c9e560def07b0e3ca9346a0a321a61c77ed"
   end
 
 end

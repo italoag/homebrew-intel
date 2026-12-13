@@ -1,8 +1,8 @@
 class Localai < Formula
   desc "OpenAI alternative"
   homepage "https://localai.io"
-  url "https://github.com/mudler/LocalAI/releases/download/v5.1.0/LocalAI-v5.1.0-source.tar.gz"
-  sha256 "fa42340a76dc1cbbfdacf2779f21c7b4858221237a7a94e9fe695ec6f9166164"
+  url "https://github.com/mudler/LocalAI/releases/download/v5.2.0/LocalAI-v5.2.0-source.tar.gz"
+  sha256 "70a69b7b03bb3176bff1e763363215905f0272a9ad762e2b0bc8280164add0f8"
   license "MIT"
   head "https://github.com/mudler/LocalAI.git", branch: "master"
 
@@ -31,9 +31,4 @@ class Localai < Formula
       assert_match "HTTP/1.1 200 OK", response
     end
   end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "06aaca533b4de91f0ed3d1e32857ad6371080892092b4678e7b64fff03ab805d"
-  end
-
 end

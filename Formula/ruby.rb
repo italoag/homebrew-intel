@@ -283,7 +283,7 @@ class Ruby < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "e6de766051d97d8b2ac1ddd47ed895198b2c8c06ce2759c54e55a9ab002fb213"
+    sha256 tahoe: "7b385c7160d69dabe5d4a17d76483ee83b420d468d60bcfe99b1f788b4fbca1f"
   end
 
 end

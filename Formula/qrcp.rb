@@ -45,15 +45,16 @@ class Qrcp < Formula
       }
     JSON
 
-    spawn bin/"qrcp", "-c", testpath/"config.json", "--path", "testing", testpath/"test_data.txt"
-    sleep 1
+    with_test_process(bin/"qrcp", "-c", testpath/"config.json", "--path", "testing", testpath/"test_data.txt") do
+      sleep 1
 
-    # User-Agent header needed in order for curl to be able to receive file
-    assert_equal data, shell_output("curl -H \"User-Agent: Mozilla\" #{server_url}")
+      # User-Agent header needed in order for curl to be able to receive file
+      assert_equal data, shell_output("curl -H \"User-Agent: Mozilla\" #{server_url}")
+    end
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "3d0a1b24afb9da21a948b5e07b3c999ea8e62900fb5ed41c2fd8ad6a6311fbef"
+    sha256 cellar: :any_skip_relocation, tahoe: "34a1760858bc2d49e2a12b4c846559a922238bcfd1c599b85babb91843495a79"
   end
 
 end

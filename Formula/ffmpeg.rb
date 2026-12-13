@@ -110,7 +110,7 @@ class Ffmpeg < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "b4095edb109598c5892a0049546c7ab01994839564576403c51b7dcace702055"
+    sha256 tahoe: "7ecdf90989b99894cff9f2900e4722beaf7107ca3d0fbc08227d055d77ab9fc1"
   end
 
 end

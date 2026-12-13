@@ -43,7 +43,7 @@ class Kbld < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "c173cdbe9174c024271e07839f36a64f646d8649257c9f60783989b90ba31fde"
+    sha256 cellar: :any_skip_relocation, tahoe: "7d1fc63284c6eac2337928368a5b6436eb764b91b6cdd2ea2a1c983c5bf3bbf2"
   end
 
 end

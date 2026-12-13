@@ -31,6 +31,7 @@ class ChartTesting < Formula
     ]
     system "go", "build", *std_go_args(ldflags:, output: bin/"ct"), "./ct"
     etc.install "etc" => "ct"
+    generate_completions_from_executable(bin/"ct", shell_parameter_format: :cobra)
   end
 
   test do
@@ -45,7 +46,7 @@ class ChartTesting < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "1fca42689fd601cfc2040e54c9f8ae116c7055f3c77ecf4ac1baaf46ff0b9e7f"
+    sha256 cellar: :any_skip_relocation, tahoe: "de8c0c0168bde30fcf7520e94487faf9967122a30738e2c88493307df70695f3"
   end
 
 end

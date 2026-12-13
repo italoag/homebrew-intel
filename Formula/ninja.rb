@@ -39,12 +39,14 @@ class Ninja < Formula
     NINJA
     system bin/"ninja", "-t", "targets"
     port = free_port
-    spawn bin/"ninja", "-t", "browse", "--port=#{port}", "--hostname=127.0.0.1", "--no-browser", "foo.o"
-    assert_match "foo.c", shell_output("curl --silent --retry 5 --retry-connrefused http://127.0.0.1:#{port}?foo.o")
+    with_test_process(bin/"ninja", "-t", "browse", "--port=#{port}", "--hostname=127.0.0.1",
+                      "--no-browser", "foo.o") do
+      assert_match "foo.c", shell_output("curl --silent --retry 5 --retry-connrefused http://127.0.0.1:#{port}?foo.o")
+    end
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "90eb941b45f47ec13f894c31e760a3987ca932397d9aa8aa75360a4673514fc0"
+    sha256 cellar: :any_skip_relocation, tahoe: "e43348de3c87e08aef95bdc5cc5a5e5b146b5450a53dd72ba5e68e931db0a1a7"
   end
 
 end

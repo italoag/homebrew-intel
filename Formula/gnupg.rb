@@ -118,7 +118,7 @@ class Gnupg < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "9ce27526bd8d4ddd13d13a21c051f65b1d5b5fd123912805ef1533a7f22b8405"
+    sha256 tahoe: "da27bf56930219cc26b91c41f15421124072d6d0b3fd08521c3117a25c98490d"
   end
 
 end

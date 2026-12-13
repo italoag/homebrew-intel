@@ -1,23 +1,23 @@
 class Kctrl < Formula
   desc "Kctrl"
   homepage "https://carvel.dev/kapp-controller/"
-  version "v0.61.0"
+  version "v0.61.2"
 
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/carvel-dev/kapp-controller/releases/download/v0.61.0/kctrl-darwin-arm64"
-      sha256 "3d36711165909295630d6fe2a0bf6222eed95ebe661fbb651b4fab317e1e5000"
+      url "https://github.com/carvel-dev/kapp-controller/releases/download/v0.61.2/kctrl-darwin-arm64"
+      sha256 "0d69a3b006df103a8015800894f4a5d248d1e022df393cb4450cc6ca7972e3f0"
     else
-      url "https://github.com/carvel-dev/kapp-controller/releases/download/v0.61.0/kctrl-darwin-amd64"
-      sha256 "57acd694e2342e17868a175e898eaad2ec06cadcd0a2c6872d36321eb73f4d5c"
+      url "https://github.com/carvel-dev/kapp-controller/releases/download/v0.61.2/kctrl-darwin-amd64"
+      sha256 "4d2dcef3b58f2110ca2dc57263531a48066f2896fe6d18cbfd0ad7d645b20141"
     end
   elsif OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/carvel-dev/kapp-controller/releases/download/v0.61.0/kctrl-linux-arm64"
-      sha256 "31f0eedb115b30222f9fd285a6352183be98815942445e26b9bb79df7cdca2f7"
+      url "https://github.com/carvel-dev/kapp-controller/releases/download/v0.61.2/kctrl-linux-arm64"
+      sha256 "b209ebb2da79e6fe6ab8ed07b35745c80d9e0c9c9fc1ca494f2ff72ccb348b84"
     else
-      url "https://github.com/carvel-dev/kapp-controller/releases/download/v0.61.0/kctrl-linux-amd64"
-      sha256 "5ed3e71841c2806f0f1f46059a32eceed05318c09831ed79aabfbcf94f1d2624"
+      url "https://github.com/carvel-dev/kapp-controller/releases/download/v0.61.2/kctrl-linux-amd64"
+      sha256 "cd04c0bb61e227dca7689640d7b2462b78967fd293d421d750a6581a4d081684"
     end
   end
 
@@ -31,7 +31,7 @@ class Kctrl < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "a552d6f72976fd43392d2714e581855fdbbc120ba736604298e9565bde34d6c2"
+    sha256 cellar: :any_skip_relocation, tahoe: "f740676cba9f4965b060d8154fedd4a78b3be5530019075ca3aec7deaf172eec"
   end
 
 end

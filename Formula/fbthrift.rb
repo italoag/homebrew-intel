@@ -1,8 +1,8 @@
 class Fbthrift < Formula
   desc "Facebook's branch of Apache Thrift, including a new C++ server"
   homepage "https://github.com/meta/fbthrift"
-  url "https://github.com/meta/fbthrift/archive/refs/tags/v2026.11.23.00.tar.gz"
-  sha256 "83255fcddbab9165590d272685695dd3c07a3cefcc3ac4bf69142eaa1e089063"
+  url "https://github.com/meta/fbthrift/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "647afe910ea7f1b85ce93afd51829d9e767e81877ba512d4f792fbf7b763ce66"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/fbthrift.git", branch: "main"
@@ -91,7 +91,7 @@ class Fbthrift < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "2a96bfd1f814e7d7c186dd0beae7c0314e17341061c1243a091251c05573dacd"
+    sha256 cellar: :any, tahoe: "62311de10d67c9564811eed75989ccc73ec5d6bfe15e24a22cb4b237f74d8227"
   end
 
 end

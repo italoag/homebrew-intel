@@ -28,7 +28,7 @@ class Tuios < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "777d4e305e793e659a4fb9beabd7b4ad82ba986c3d909c4348f2eb6c04a6bbf2"
+    sha256 cellar: :any_skip_relocation, tahoe: "5dc1341d65cb5b81a13aa6cac2b5b9d3f231ccc96647b4fcc4633cc19ea4b2e8"
   end
 
 end

@@ -39,7 +39,7 @@ class Libxrender < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "d6bb4412e427bf87718cfb94344f7dd70675fa3a1880f737a64c5c89338faaaf"
+    sha256 cellar: :any, tahoe: "e33dff946dfc27b317ec013cc42cc99e04622c903bcdf56bca5dbb14af748d22"
   end
 
 end
