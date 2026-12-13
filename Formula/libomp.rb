@@ -68,7 +68,7 @@ class Libomp < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "d220131f194c058d85c12bc3f9e93001d3bd236b41b209451c7619883637d109"
+    sha256 cellar: :any, tahoe: "41efa586abd3ea3208123918ebb353dc10d33d3b7afef9961f1bd3791cad9efa"
   end
 
 end

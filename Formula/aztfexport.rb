@@ -32,7 +32,7 @@ class Aztfexport < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "7d3bc535f7f5aa76e4efcf7e1d593004c6bf03d38b376559b1a899f2c2e84cea"
+    sha256 cellar: :any_skip_relocation, tahoe: "acdea8985765bc84bbf49d16a5c664abb2d48a93d6051a310e205b7a3c678ca5"
   end
 
 end

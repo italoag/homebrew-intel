@@ -68,7 +68,7 @@ class Dartaotruntime < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "c8f66908e77ac10a443aa3f779d87f97c98004c16c37f68135e63122541c9bd6"
+    sha256 cellar: :any_skip_relocation, tahoe: "5eb69dc6c242de3b83b6ec58f60ff20ea6f5b8afd2d81d9e518ccdaa532e8520"
   end
 
 end

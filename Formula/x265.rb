@@ -85,7 +85,7 @@ class X265 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "bb85395eed0a280db2c9c37b2788cf404e5369875b0e4fdb87d2f54b28dc17aa"
+    sha256 cellar: :any, tahoe: "c337fc622ec3cfd318d23fd2f17a17b6f1072b3ead78d84d2cbfe6f8539f607f"
   end
 
 end

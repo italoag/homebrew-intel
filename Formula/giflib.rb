@@ -31,7 +31,7 @@ class Giflib < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "99352b77f976fe56c41c1f101e7fee02facea1e25e164866e794a29c3d083908"
+    sha256 cellar: :any, tahoe: "b7f7770b97de2fa983ca34bf14327a5a58633dbe0100213331cae2df348a6544"
   end
 
 end

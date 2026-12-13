@@ -38,7 +38,7 @@ class Mpg123 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "28c280acc80239daf4af9bd5bb55d1d61e064d201a0ec18050e54b0d74c6ee09"
+    sha256 tahoe: "84e3ded2c96d6bacfd7d5e43bcc0bc303dcede0cc406e5e89563db825d82ee0e"
   end
 
 end

@@ -42,7 +42,7 @@ class Nbytes < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "053630015607ef610534aa2781d961b221371df07d80c345da5b96bd267b9b75"
+    sha256 cellar: :any, tahoe: "d5092b108ecd19dda109e8167edf2715f5a528a13e3a2287399a4967be9c264a"
   end
 
 end

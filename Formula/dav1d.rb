@@ -36,7 +36,7 @@ class Dav1d < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "0b39f468feb21e83523dade6d7cc1371cc21fec74c13bd31cafa499e688947b6"
+    sha256 cellar: :any, tahoe: "07406d31d838fa933f9cbb3770a18d2b830da1144fdc965b534552dd2bdb08a3"
   end
 
 end

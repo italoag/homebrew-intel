@@ -69,7 +69,7 @@ class Gettext < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "e4a657b59ab6fefc9a03ea921365830b938202570c4dbba1671f7a309285ea01"
+    sha256 tahoe: "82ccbe26db363319eefff984c1c0571d8e0f484108367406c056212731f58571"
   end
 
 end

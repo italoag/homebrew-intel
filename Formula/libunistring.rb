@@ -45,7 +45,7 @@ class Libunistring < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "8af207d763351534d848bfc8559ab235ffeb521aa2c98c0ff41813a9cc94bcba"
+    sha256 cellar: :any, tahoe: "e277eb3a2d624fce63c7704652427987d8ed60174f6b241f5f04a2b9639fed1c"
   end
 
 end

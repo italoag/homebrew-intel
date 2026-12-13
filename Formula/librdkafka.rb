@@ -52,7 +52,7 @@ class Librdkafka < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "93482cd2b243ec6a1b8f115ad5b0111f9ef5c99efdd47788da704d05c9ea3644"
+    sha256 cellar: :any, tahoe: "f421cb6013eae184ebdcf083153ef5622579a9007622f6c4128b7e972374da0d"
   end
 
 end

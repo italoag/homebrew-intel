@@ -48,7 +48,7 @@ class CAres < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "12597c14f5963e2892f02888e05aecc875095a6f4240ce77f13c3d7180314abe"
+    sha256 cellar: :any, tahoe: "05d4efba73b72b7a239b2ed2b68bb096c69ffd7d55fdc28d07f736e1c2f90ca5"
   end
 
 end

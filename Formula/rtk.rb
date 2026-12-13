@@ -29,7 +29,7 @@ class Rtk < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "0b730395702237cb5429fa91b41cb61adf6d4f77a0a5c5612ceb778580ecfc13"
+    sha256 cellar: :any_skip_relocation, tahoe: "4d72ea4615edc8ffc7f596ce46f0a2104c47d5591a502f3a74d48e601510f9e3"
   end
 
 end

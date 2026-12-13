@@ -51,7 +51,7 @@ class Pcre2 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c7ab09be3cb79ae7b38d8c4b36146e86212b15d44a81b2135a11a792ae6e409e"
+    sha256 cellar: :any, tahoe: "e7c39d9d4dee29e7e4d7321569563fde880d7f16c9316acb4d7972167947aed2"
   end
 
 end

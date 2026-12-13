@@ -30,7 +30,7 @@ class Fribidi < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "8d8b009d981034bafb72f2666ff2710b8c00f64298a45948147aea1db4347bb4"
+    sha256 cellar: :any, tahoe: "a00cbe855e4b8f4d1b24f833420721f45a8acebf74f55f8e5de6d392173fcdac"
   end
 
 end

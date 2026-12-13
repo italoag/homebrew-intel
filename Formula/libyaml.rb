@@ -41,7 +41,7 @@ class Libyaml < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "a7b2970af2dddf3a96350f45f553f4c540179291db933abbfe8031bdbdcb9c02"
+    sha256 cellar: :any, tahoe: "6421cc70d81486577b43b793599514cec174ef495a40ee4a57a1c7ecba18eda4"
   end
 
 end

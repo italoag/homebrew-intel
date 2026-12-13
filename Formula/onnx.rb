@@ -4,7 +4,7 @@ class Onnx < Formula
   url "https://github.com/onnx/onnx/archive/refs/tags/v1.23.2.tar.gz"
   sha256 "2f23784e27d210a23b059a847c305e305034fb4a842fface3ff37283f85a2b40"
   license "Apache-2.0"
-  revision 1
+  revision 2
   compatibility_version 1
 
 
@@ -12,6 +12,8 @@ class Onnx < Formula
   depends_on "italoag/intel/protobuf"
 
   uses_from_macos "italoag/intel/python@3.15" => :build
+
+  deny_network_access!
 
   def install
     # FIXME: From v1.22+, onnx internals are hidden by default, which breaks
@@ -105,7 +107,7 @@ class Onnx < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "2d07a268af1f4eb2e0446839c5b479a5225d8d3acdcc37719d4dcdbf3a610af4"
+    sha256 cellar: :any, tahoe: "147634a19ff3cdc99f88a1920a7409a5722a5a18c8875ed697617018f2efa24d"
   end
 
 end

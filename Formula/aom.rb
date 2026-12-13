@@ -64,7 +64,7 @@ class Aom < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "661bdde8d59a7562c27f8ab1fa0a1fc072b1e33e43cee1084893854d1b231635"
+    sha256 cellar: :any, tahoe: "1921358ab4df8eb64b53f5babcb025a1016840e98613c6a558f00b0a1d6b2a4c"
   end
 
 end

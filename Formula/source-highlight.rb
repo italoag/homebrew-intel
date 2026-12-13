@@ -39,7 +39,7 @@ class SourceHighlight < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "ebec05f4071c2f3b89352a794e8df61a7f5f8cd7df12261a3a277890ffd8eb7a"
+    sha256 tahoe: "c60ba8bc434e9c402155d0cf67c866dda8f84ebba69b2a6e9cb6c259d5ae6300"
   end
 
 end

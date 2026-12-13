@@ -26,6 +26,8 @@ class Nss < Formula
   conflicts_with "arabica", because: "both install `mangle` binaries"
   conflicts_with "resty", because: "both install `pp` binaries"
 
+  deny_network_access!
+
   def install
     # Fails on arm64 macOS for some reason with:
     #   aes-armv8.c:14:2: error: "Compiler option is invalid"
@@ -119,7 +121,7 @@ class Nss < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "140b057ba69ee13fdce0c90718c7804d684f24bc8ee7453045fb6ed478a56365"
+    sha256 cellar: :any, tahoe: "7c8a66886c0bd35b18db4968098eeaf5bdcf34fb7a65c28fd2b5312285334b3c"
   end
 
 end

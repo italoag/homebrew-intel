@@ -36,7 +36,7 @@ class LibgpgError < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "20a5899b982d501e35a98365c20cfa3c413a2137569f2db505b485f85ea95339"
+    sha256 tahoe: "e445f5e2a2e29ece808e1dc53e65c194f1c992b96f345548c128b6e557703621"
   end
 
 end

@@ -67,7 +67,7 @@ class JpegTurbo < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "0f27ab98816f30c9698ba1faf8e3dc3c5ec76b2e22cb28c5f868fa66ec19db6e"
+    sha256 cellar: :any, tahoe: "10b755d010d488bf8405ad6d34eeb1021da63d14a7eb2753c6a4f144bd455716"
   end
 
 end

@@ -46,7 +46,7 @@ class Ninja < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "e43348de3c87e08aef95bdc5cc5a5e5b146b5450a53dd72ba5e68e931db0a1a7"
+    sha256 cellar: :any_skip_relocation, tahoe: "0f4d13bd831123af48d8fc3e7b7d304cf73d783f3d33ff17fe29a0acf9ce1ef3"
   end
 
 end

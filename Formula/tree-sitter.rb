@@ -60,7 +60,7 @@ class TreeSitter < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "9483bd6adf0b24bf337dabbf31be9c425faa5360217aa6d85fbcb36df48b20a0"
+    sha256 cellar: :any, tahoe: "cbeb4ddb7262c3c5efc26c3a80a1511eea8c0e7ca056607cc7f9819eccb499ff"
   end
 
 end

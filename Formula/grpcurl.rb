@@ -41,7 +41,7 @@ class Grpcurl < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "6a4a9bc25addcc29fa622edd9bb0edb4610a78a7344867c12ef7de04c8475d13"
+    sha256 cellar: :any_skip_relocation, tahoe: "efda43b12efbb51de742e84b0fc021100114272b83cca237b4bb38710f9d3c61"
   end
 
 end

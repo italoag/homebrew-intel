@@ -50,7 +50,7 @@ class Freetype < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c10f6d7d0f2b990ec26588d95b9a5197348aa8108cd4bb762a3f528b57b4fc81"
+    sha256 cellar: :any, tahoe: "487798e09b6287e98598a92ac941351cc17b4b2ede8a2ba600c254b555be646a"
   end
 
 end

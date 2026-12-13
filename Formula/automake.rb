@@ -7,13 +7,21 @@ class Automake < Formula
   license "GPL-3.0-or-later"
   compatibility_version 1
 
+  bottle do
+    rebuild 1
+    manifest_sha256 "c5694546c8b519327769c3d3d20182b76aa32edda5f597cf309869c3757e8796"
+    sha256 cellar: :any_skip_relocation, all: "1636f55e252110709cdfae205bc45824a69471146dc1984b93f255db795a74a3"
+  end
 
   depends_on "italoag/intel/autoconf"
 
   deny_network_access!
 
   def install
-    ENV["PERL"] = "/usr/bin/perl" if OS.mac?
+    # Use a versioned perl so the shebang is relocated to `@@HOMEBREW_PERL@@`
+    # like on Linux, and match Linux's configure shell, for an `:all` bottle.
+    ENV["PERL"] = "/usr/bin/perl#{MacOS.preferred_perl_version}" if OS.mac?
+    ENV["CONFIG_SHELL"] = "/bin/bash"
 
     # We specify `HOMEBREW_PREFIX` so that aclocal is compiled with the
     # correct system value for acdir (`HOMEBREW_PREFIX/share/aclocal`)
@@ -58,9 +66,4 @@ class Automake < Formula
     system "make"
     system "./test"
   end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "50588d9092874e7e0bd7090f463f1787002f2c73fb70e63c03484cf3a6a5bac4"
-  end
-
 end

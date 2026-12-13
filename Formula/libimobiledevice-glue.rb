@@ -36,7 +36,7 @@ class LibimobiledeviceGlue < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "d063c5b86722831b1fa7768781d41d2cb70290bc9006c1e8f96f4be240cef22b"
+    sha256 cellar: :any, tahoe: "d46563c7c942efab09cde4abca2f29b7556b34e43cf910af0d578de3c9c99e44"
   end
 
 end

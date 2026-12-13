@@ -38,7 +38,7 @@ class Libtatsu < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c115fff3acc23f303933a1a5a0a9dd0cd596fe805b380d12fa3088da21ee846e"
+    sha256 cellar: :any, tahoe: "6f22ec253406ae5ad5a1329edd5b48161d70b19bb920f240e0c2ecda19592a87"
   end
 
 end

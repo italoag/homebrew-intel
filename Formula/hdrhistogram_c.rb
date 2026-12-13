@@ -48,7 +48,7 @@ class HdrhistogramC < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "ef5ed71e8b68662c1ed853f1dd644e7171c8f21f3b9bddab25f531ee1333afee"
+    sha256 cellar: :any, tahoe: "9578f28cb397603f907b6f08477058ac1b8ab51b728a64bb5faa7afce71891b1"
   end
 
 end

@@ -50,7 +50,7 @@ class Libserdes < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "53d42f31992860e0a5eb1204d0a9826c98d6df68a78fef041086d7a636c172a5"
+    sha256 cellar: :any, tahoe: "f32c191ea12b98553f822d06c100f365465bacf0d9f132499fdc19b919ac4ea7"
   end
 
 end

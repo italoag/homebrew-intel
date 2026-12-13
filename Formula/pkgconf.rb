@@ -133,7 +133,7 @@ class Pkgconf < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "b9af660d16af05e2c00706164ce1d3474406367a08ada71c97ac2690ad27104e"
+    sha256 tahoe: "ff2a4f9dbac57b44e2459fcb88dbf0f7dd92e31331de10ab949c454d4a8e43b8"
   end
 
 end

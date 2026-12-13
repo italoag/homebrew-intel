@@ -81,7 +81,7 @@ class Sqlite < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "9fe842a2ef83ee6a31d7f15012dfb11fa3f82602ae800dcbeb8d4d60c61ce110"
+    sha256 cellar: :any, tahoe: "926dfa7a9397a2d78b9def2a13d6068be93caf174f4ef006411956bf3efa055e"
   end
 
 end

@@ -81,4 +81,9 @@ class Watchman < Formula
   test do
     assert_equal(version.to_s, shell_output("#{bin}/watchman -v").chomp)
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "2c0cd8f28c062991bcbbcddb78215e6814f1c95ce6c7f6411591e147d6cfc78c"
+  end
+
 end

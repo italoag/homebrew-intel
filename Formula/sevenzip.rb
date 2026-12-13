@@ -122,7 +122,7 @@ class Sevenzip < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "8e841d4de272fc69de471d4819a5b2c49ad8a588c048a670e49707b8771cc806"
+    sha256 cellar: :any, tahoe: "1d5a1867d75d925bb5ce8c8c634cd83fb0a03bd63e54e504a861799f6584a456"
   end
 
 end

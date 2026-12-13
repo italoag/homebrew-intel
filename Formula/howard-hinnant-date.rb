@@ -39,7 +39,7 @@ class HowardHinnantDate < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "470e359d10498b4a30bbfcd14a4bf2d3d4e4b28e4203b1b3b60b42233ecf69ce"
+    sha256 cellar: :any, tahoe: "cdb69555b5c618a1f5c1a19a00ff1c6be7113b38c0225c3ed4965a9d71279bba"
   end
 
 end

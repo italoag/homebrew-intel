@@ -134,7 +134,7 @@ class Boost < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "0c4ae76adcd28f029c1a10621053874a9a755eed249ae3046a3fad37104ff9d3"
+    sha256 cellar: :any, tahoe: "fac4cfcd6365f6dd2fe81d8ebbf31bc26b7356a1343e345d06e9c3fd05499dfe"
   end
 
 end

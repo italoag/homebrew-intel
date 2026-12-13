@@ -22,6 +22,8 @@ class Fizz < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       -DBUILD_EXAMPLES=OFF
@@ -87,7 +89,7 @@ class Fizz < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "52461b60449c8f6766bcce594590afc148524d27f2dc1863559c954fc32bf5cc"
+    sha256 cellar: :any, tahoe: "7cd32d887c8b6422814d708829e12eb95a790da300988bb0d7bf594771b74794"
   end
 
 end

@@ -15,6 +15,8 @@ class Libvmaf < Formula
     depends_on "italoag/intel/nasm" => :build
   end
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "libvmaf", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
@@ -40,7 +42,7 @@ class Libvmaf < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "0d30cb59a097810ca8843b1b9a447b25630fbdb285327e2c16fde1c4adf0a54f"
+    sha256 cellar: :any, tahoe: "cddd5e9526cde2919a826a95bad05ccdf7fe21ed616a700718afafca1b6552b4"
   end
 
 end
