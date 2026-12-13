@@ -60,7 +60,7 @@ class Libnghttp2 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "4bb6dc20ee142e06a169429f927acf70eddccec82e544eb4f49615789aaa1417"
+    sha256 cellar: :any, tahoe: "778f4a28acb1d672c0b95f325979463cf171cd8b6a1dca6221452beb0207cb6f"
   end
 
 end

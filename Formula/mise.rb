@@ -57,4 +57,9 @@ class Mise < Formula
     system bin/"mise", "use", "go@1.23"
     assert_match "1.23", shell_output("#{bin}/mise exec -- go version")
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any_skip_relocation, tahoe: "bc2110ec249f0d38a64507162218296c23580b8ca12733e09d9070251fe6fb54"
+  end
+
 end

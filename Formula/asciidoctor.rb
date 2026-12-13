@@ -195,7 +195,7 @@ class Asciidoctor < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "f34c3191b1dd43e85a2efa086844619a5da0afbe766bf012e5863d321c8c6cf7"
+    sha256 cellar: :any_skip_relocation, tahoe: "635dfd1b2684892b792f6cb0343799a1c8734d90809edc5a8e73e9f6ad01beaf"
   end
 
 end

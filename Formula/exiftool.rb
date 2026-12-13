@@ -105,4 +105,9 @@ class Exiftool < Formula
       assert_match "BrotliEXIF", shell_output("#{bin}/exiftool -verbose input.jxl")
     end
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "32adfee8fd6ed5ab86ba9e39af27522e6c03763cf0cc03931186c7613eb9b368"
+  end
+
 end

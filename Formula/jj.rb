@@ -30,4 +30,9 @@ class Jj < Formula
     assert_match "README.md", shell_output("#{bin}/jj file list")
     assert_match "initial commit", shell_output("#{bin}/jj log")
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any_skip_relocation, tahoe: "be6a2040223fecb6f7e4e83f0cb22f7ee82055763a5766df07e02b8ecf80e7ad"
+  end
+
 end

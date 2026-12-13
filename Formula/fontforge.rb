@@ -91,7 +91,7 @@ class Fontforge < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "848ab1c38a4d07c8debe38bd1ecacc94965806796f48e925579310b500440139"
+    sha256 tahoe: "8e40c4dcc5b6f7254f3ea85a88e4bb1e07fb75ebff2bd4e3720ec1c4249e0a2d"
   end
 
 end

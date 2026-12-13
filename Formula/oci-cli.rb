@@ -182,4 +182,9 @@ class OciCli < Formula
 
     assert_match "Could not find config file", shell_output("#{bin}/oci session validate 2>&1", 1)
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "6b923f3a0f27c8d6a1fd9651132f4f819c690d39486fe88e2bd9e9ca29309fcd"
+  end
+
 end

@@ -53,7 +53,7 @@ class Woff2 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "3784e921c67a361280e57d234c4eb8e46e4702c1345da77223dfaadcb7fd5f9d"
+    sha256 cellar: :any, tahoe: "95e2fab9a998c0a71a41c66b6d1ba05e1b261797b3635c11e733b292bd79cab7"
   end
 
 end

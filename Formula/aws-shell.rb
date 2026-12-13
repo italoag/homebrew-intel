@@ -108,7 +108,7 @@ class AwsShell < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "e63f653e74bc859d171a340f39a0f19c3689f5971afd3dd5f11dca6695a7068a"
+    sha256 cellar: :any, tahoe: "b30892d739c8c8898626df49763964e912d2166c0bce45f7841d956b37bfc42e"
   end
 
 end
