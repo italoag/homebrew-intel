@@ -46,7 +46,7 @@ class Bmake < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "82bb8e6ac279e74f08c9c9f45b2db4be070b5291588fb027525abf04077e2099"
+    sha256 tahoe: "f2f011c3e5efc4390c23eb7b21bdc969b8be9517582e9e99a0d9d3f38c7ed3c7"
   end
 
 end

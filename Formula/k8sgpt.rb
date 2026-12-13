@@ -29,7 +29,7 @@ class K8sgpt < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "3f4f6738bfde209f2aa19772bc4d888cae410ee62c44f5704fca615993adc72e"
+    sha256 cellar: :any_skip_relocation, tahoe: "8c2f488ef26294f5698cda9aaa05eae510ced4f865bceb403225d6748525139c"
   end
 
 end

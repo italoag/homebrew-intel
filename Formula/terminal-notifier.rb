@@ -37,7 +37,7 @@ class TerminalNotifier < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "7b18c53fae7ec80e4847b281517b79eb4360ef07d71ee546cb351d9374f517c4"
+    sha256 cellar: :any_skip_relocation, tahoe: "9c1e12d47665721c5e014ef77d8dd2616136bf2f0532e7a2cea21a28d2535af9"
   end
 
 end

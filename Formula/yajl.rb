@@ -42,7 +42,7 @@ class Yajl < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "2c8fdb9a6fdf77e363f39e9ac6182339c73fdb63a081799ddbf317097e9dfea9"
+    sha256 cellar: :any, tahoe: "048d5f3e7b6986c4e253376c73b4dab2d134a15239eac27ae68bd56aec05d686"
   end
 
 end

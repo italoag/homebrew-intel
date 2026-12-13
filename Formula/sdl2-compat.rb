@@ -47,5 +47,9 @@ class Sdl2Compat < Formula
     ENV["SDL_VIDEODRIVER"] = "dummy"
     system "./test"
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "04b80345eaf7870ab256b2e35bed488d1605a65664555c7b66c21b9bb257c610"
+  end
 
 end

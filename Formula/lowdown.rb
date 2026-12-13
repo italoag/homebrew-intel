@@ -56,7 +56,7 @@ class Lowdown < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "fdc6500a0f67ab4e0da31e9c0a1fdff150c6a6ee2e21fbb6923d0323f06e67b8"
+    sha256 cellar: :any, tahoe: "62e5f1168396a09b820bcc8060974d09a7f2f1f0d0f4e6f16fd1eec63bb64186"
   end
 
 end

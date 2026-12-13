@@ -4,7 +4,7 @@ class Unar < Formula
   url "https://github.com/MacPaw/XADMaster/archive/refs/tags/v1.10.8.tar.gz"
   sha256 "652953d7988b3c33f4f52b61c357afd1a7c2fc170e5e6e2219f4432b0c4cd39f"
   license "LGPL-2.1-or-later"
-  revision 8
+  revision 9
   compatibility_version 1
   head "https://github.com/MacPaw/XADMaster.git", branch: "master"
 
@@ -81,10 +81,6 @@ class Unar < Formula
     assert_equal "README.md.gz: Gzip\nREADME.md\n", shell_output("#{bin}/lsar README.md.gz")
     system bin/"unar", "README.md.gz"
     assert_path_exists testpath/"README.md"
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "fa457dacf120b233e7eeac9684c4d2c90966da160e75281ee87a90929e4abca9"
   end
 
 end

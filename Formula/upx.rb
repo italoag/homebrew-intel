@@ -29,7 +29,7 @@ class Upx < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "357f270a152f0cad7638eb822e00e3b666cd441756eda7e6c62ff678724b3a0a"
+    sha256 cellar: :any_skip_relocation, tahoe: "bd916695d2db708f1aa121c79c1f62f48a3744530bf9f49d88dbac595c0d642f"
   end
 
 end

@@ -56,7 +56,7 @@ class Snappy < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "9f3b7abfd62e295d7a546fd6810f157a2406d48cb9f7e81d1001c4b704212594"
+    sha256 cellar: :any, tahoe: "4a4ccaef271a214db24c7a3696aa0678844d9796c54c0f7d8362a79c3323a76d"
   end
 
 end

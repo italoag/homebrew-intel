@@ -106,7 +106,7 @@ class Readline < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "50bba05b01af3c0942a6bf674805e39fa5b69098307eee798a4f52d89a620f2e"
+    sha256 cellar: :any, tahoe: "97cfad5b1d4de18891cf79a21430eca645bcbbc34c018fa34463f2868a231d11"
   end
 
 end

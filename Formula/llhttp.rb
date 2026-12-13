@@ -53,7 +53,7 @@ class Llhttp < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "d0a2375fa7393d4cc0ac75a313c7685abe77b12b1e41a3c1771c084a8e1006a0"
+    sha256 cellar: :any, tahoe: "6cf8d1037677ee0527c0c74aca2d7b9f075136c83f2472ad4b188380bd4c5580"
   end
 
 end

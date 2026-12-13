@@ -70,6 +70,9 @@ class OpenjdkAT21 < Formula
     end
   end
 
+  # uses local ports during build process
+  allow_network_access! :build
+
   def install
     boot_jdk = buildpath/"boot-jdk"
     resource("boot-jdk").stage boot_jdk
@@ -166,7 +169,7 @@ class OpenjdkAT21 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "1a5e3f39fc3510d83d3381c1cb315755b690b313162a73ac8f23e45537122e69"
+    sha256 cellar: :any, tahoe: "73a4d308fcc30cbba76b352ed55487992531127edeefbab5bc9cd58cab7cfba2"
   end
 
 end

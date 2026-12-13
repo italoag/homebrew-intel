@@ -77,7 +77,7 @@ class Xxhash < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "fd07bc74a5d6ca8e1b1578b24cc7d373d056ee3be0e486df35cdd6066420d8d6"
+    sha256 cellar: :any, tahoe: "481652b065f12f0d44a0a2ff36a53c0a1babb8d6b0b9c2492aa8ad437c9bfab0"
   end
 
 end

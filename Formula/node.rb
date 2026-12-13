@@ -328,4 +328,9 @@ class Node < Formula
 
     system bin/"node", "wasi-smoke-test.mjs"
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 tahoe: "028b120897ea86cd8e18508498952f9e80890f6f18402ce1f12fc5ce3ab13f6c"
+  end
+
 end

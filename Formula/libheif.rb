@@ -70,7 +70,7 @@ class Libheif < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "0018ea0d98fa4cc2b5dd1446c68eaf771efe4e108ef298124f544459011b2e1a"
+    sha256 cellar: :any, tahoe: "ced90e1305af48201c5bd81e26fcbe2794e8d60c1c22c73b4592fe61777c1b3e"
   end
 
 end

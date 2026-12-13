@@ -37,7 +37,7 @@ class Lame < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "20636cc2ad910dc11e1d6951a755bc0896e5fc9fff33920fda5528e5131055cd"
+    sha256 cellar: :any, tahoe: "b8ca2ff6151d1ec7997947ea05fcca7eeb59e6c8752458a8db50a2be96e2ef5f"
   end
 
 end
