@@ -1,10 +1,9 @@
 class Pygobject3 < Formula
   desc "GNOME Python bindings (based on GObject Introspection)"
   homepage "https://pygobject.gnome.org"
-  url "https://download.gnome.org/sources/pygobject/3.58/pygobject-3.58.1.tar.gz"
-  sha256 "4c80598ade17fbaa7798e01a25d0bf29ce109740786026a074c5c62bb3e79d23"
+  url "https://download.gnome.org/sources/pygobject/3.58/pygobject-3.58.2.tar.gz"
+  sha256 "8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9"
   license "LGPL-2.1-or-later"
-  revision 1
   compatibility_version 1
 
 
@@ -55,7 +54,7 @@ class Pygobject3 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "96777be0e4ea5d4ad4d846c9f67912dc50496cfb67ee9328172da585b871212f"
+    sha256 cellar: :any, tahoe: "e6cc6222175f768deec3a4a573657052d76d90ee6cb1f1776df1ceae3cbab14b"
   end
 
 end

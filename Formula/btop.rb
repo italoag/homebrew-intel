@@ -67,7 +67,7 @@ class Btop < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "f0d56d3cf8973ceb61087f806be41c41b1a37943eee79a9e2f317e2e84e587a7"
+    sha256 tahoe: "b797f874368826104554df069676c456e3872dabb65dc67bb352d6bd069f7507"
   end
 
 end

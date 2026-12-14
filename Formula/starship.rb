@@ -32,4 +32,9 @@ class Starship < Formula
     ENV["STARSHIP_CONFIG"] = ""
     assert_equal "[1;32m❯[0m ", shell_output("#{bin}/starship module character")
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any_skip_relocation, tahoe: "422a61b2d9cfbc1254cd7f22475f422e0cfdeecaa5452b67863c6ce01dfdb61d"
+  end
+
 end

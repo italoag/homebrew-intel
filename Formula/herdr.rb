@@ -61,7 +61,7 @@ class Herdr < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "61de1967288eced1675c7a70de628bacaa3156a14318f5deac7d9c5f0adcd790"
+    sha256 cellar: :any_skip_relocation, tahoe: "2b5876f07bdb41876850b7ce0114fb3b30f9554af2af03f209b1d71567de1894"
   end
 
 end

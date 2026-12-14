@@ -1,10 +1,10 @@
 class X265 < Formula
   desc "H.265/HEVC encoder"
   homepage "https://github.com/Multicorewareinc/x265"
-  url "https://github.com/Multicorewareinc/x265/releases/download/4.3/x265_4.3.tar.gz"
-  sha256 "83c53e4c8bbb8f1e33ed59e10a7d621d1d7801ca853910c3eb41f038b8ffb121"
+  url "https://github.com/Multicorewareinc/x265/releases/download/4.4/x265_4.4.tar.gz"
+  sha256 "b33b181351b004994cc02a92b4d24f389c2d666caf5edb8a96a43422e0989aee"
   license "GPL-2.0-or-later"
-  compatibility_version 2
+  compatibility_version 3
   head "https://github.com/Multicorewareinc/x265.git", branch: "master"
 
 
@@ -85,7 +85,7 @@ class X265 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c337fc622ec3cfd318d23fd2f17a17b6f1072b3ead78d84d2cbfe6f8539f607f"
+    sha256 cellar: :any, tahoe: "f07aaa7eee8218a0de2144b6b467ff3a4112fb5627d8d8837c0ba52e2db66a93"
   end
 
 end

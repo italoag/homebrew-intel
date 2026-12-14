@@ -14,6 +14,8 @@ class FastFloat < Formula
 
   depends_on "italoag/intel/cmake" => :build
 
+  conflicts_with "thors-anvil", because: "thors-anvil ships its own copy of fast_float"
+
   deny_network_access!
 
   def install

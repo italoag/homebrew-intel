@@ -3,8 +3,8 @@ class Pipx < Formula
 
   desc "Execute binaries from Python packages in isolated environments"
   homepage "https://pipx.pypa.io"
-  url "https://files.pythonhosted.org/packages/37/4d/7ba1ff893abbe968d44504336a65210dccf05c8946bd7c9812d78c5f9727/pipx-1.21.1.tar.gz"
-  sha256 "f66cbf312a784fdfbe42d9a83f5ffc1388d671fe021e2febe3e15cc8174ba044"
+  url "https://files.pythonhosted.org/packages/86/0b/698bed571c5eb1529eaaeea420cb8c3d5b66d56bc7737c695b5b9db8dd47/pipx-1.21.2.tar.gz"
+  sha256 "c68c8729bbebbac0a29b576e289106504a53b81b30df404ecda582725664acbc"
   license "MIT"
   head "https://github.com/pypa/pipx.git", branch: "main"
 
@@ -64,7 +64,7 @@ class Pipx < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "b909e2b55c9e0b43442ae0cee852059d2a80fcb04991561cca94c8fb714e6d9f"
+    sha256 cellar: :any_skip_relocation, tahoe: "28aa838630cf70867bbae37ddfb45dea05861808eb23365f9c76429adc24a78f"
   end
 
 end

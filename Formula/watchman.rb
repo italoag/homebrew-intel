@@ -83,7 +83,7 @@ class Watchman < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "2c0cd8f28c062991bcbbcddb78215e6814f1c95ce6c7f6411591e147d6cfc78c"
+    sha256 cellar: :any, tahoe: "c1ff7f09724beef47d540c5900476839e496a347899e96a575c07298392508a4"
   end
 
 end

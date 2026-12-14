@@ -4,6 +4,7 @@ class Libheif < Formula
   url "https://github.com/strukturag/libheif/releases/download/v1.23.7/libheif-1.23.7.tar.gz"
   sha256 "f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475"
   license "LGPL-3.0-or-later"
+  revision 1
   compatibility_version 1
 
 
@@ -70,7 +71,7 @@ class Libheif < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "ced90e1305af48201c5bd81e26fcbe2794e8d60c1c22c73b4592fe61777c1b3e"
+    sha256 cellar: :any, tahoe: "9b81188abff9d808f3e2bc30d6cb1cc93818a7795ee9db3e84e9d5edcc85d5db"
   end
 
 end
