@@ -1597,6 +1597,12 @@ def adoptable_ci_unbuildable(short, done, asset_names, assets):
 def build_shard(idx, local=False):
     checks()
     if not local:
+        # O uninstall da limpeza precisa carregar as fórmulas instaladas. Se o
+        # tap core ainda não existe no runner, o próprio uninstall dispara um
+        # clone grande de homebrew-core fora do retry e pode morrer em rede
+        # antes mesmo do shard começar. Clona primeiro com retry; sem update,
+        # para não migrar azure-cli/casks antes da limpeza.
+        retry('brew', 'tap', '--force', 'homebrew/core')
         clean_ci_runner()
     started = time.monotonic()
     budget = None if local else BUILD_BUDGET_SECONDS

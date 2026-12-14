@@ -90,6 +90,30 @@ class SafetyTests(unittest.TestCase):
             p.clean_ci_runner()
         local_run.assert_not_called()
 
+    def test_ci_core_tap_exists_before_runner_cleanup(self):
+        # No runner limpo o uninstall precisa carregar fórmulas do core; sem o
+        # tap já presente, o próprio uninstall clona homebrew-core sem retry e
+        # um timeout de rede derruba o shard no setup (build 0).
+        events = []
+
+        class StopHere(Exception):
+            pass
+
+        def stop_cleanup():
+            events.append('clean')
+            raise StopHere()
+
+        def fake_retry(*args, **kwargs):
+            events.append(args[:3])
+            return ''
+
+        with patch.object(p, 'checks'), \
+             patch.object(p, 'retry', side_effect=fake_retry), \
+             patch.object(p, 'clean_ci_runner', side_effect=stop_cleanup), \
+             self.assertRaises(StopHere):
+            p.build_shard(0)
+        self.assertEqual(events, [('brew', 'tap', '--force'), 'clean'])
+
     def test_cycle_fails_before_build(self):
         with self.assertRaisesRegex(RuntimeError, 'Ciclo'):
             p.topo(['a'], {'a': ['b'], 'b': ['a']})
