@@ -48,7 +48,7 @@ class DockerCompose < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "39df024f163be1964e66f805d93ffe1c4042973d6a2fb29b43551b751c321897"
+    sha256 cellar: :any_skip_relocation, tahoe: "f72be785dea751ed6b432527201ddcd71cc4288eb0c55cb17177dbf877dd60e9"
   end
 
 end

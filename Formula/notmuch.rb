@@ -84,7 +84,7 @@ class Notmuch < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "b975b46ffb51d29fa54c5f7ce910dceb78d9031c3103dc088717bf754001d900"
+    sha256 cellar: :any, tahoe: "919deba139981e8fbefba975af789ad6137bd3579b628639223c9c7d3ef315e3"
   end
 
 end

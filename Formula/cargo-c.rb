@@ -63,7 +63,7 @@ class CargoC < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "d14abda6dd6707e2a495ec1db65a90dd721f606c60fea8ae823c17914fefe035"
+    sha256 cellar: :any, tahoe: "9f5fbacf0243d6865199110e8616e11f557787a99742e733892931d3f127c837"
   end
 
 end

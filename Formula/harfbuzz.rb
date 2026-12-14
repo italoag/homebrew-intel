@@ -61,7 +61,7 @@ class Harfbuzz < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "ee79cd87e8b23190bae9442bb8e7ff15a9e5018a7be45f8becfb2c8e42359423"
+    sha256 cellar: :any, tahoe: "f4eee4cf14f495cbc919840077bd42a83fcf2a4ce27bb4b86b52dfd7a0c35f0a"
   end
 
 end

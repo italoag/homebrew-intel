@@ -63,7 +63,7 @@ class Ethereum < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "d8fa8ab94266c60e9c35817c85629c9060b97e1324ef1f3b7fb903287eb36bce"
+    sha256 cellar: :any_skip_relocation, tahoe: "c24ac7316e305d1861410e19c2facecf71641a694c89722212aea75dd7fb6581"
   end
 
 end

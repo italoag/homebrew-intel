@@ -82,5 +82,9 @@ class Unar < Formula
     system bin/"unar", "README.md.gz"
     assert_path_exists testpath/"README.md"
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "87e66f8eb03b98e9bc2bd2e59e40ae4fbc889e56ded7c65258fda739a04b4010"
+  end
 
 end

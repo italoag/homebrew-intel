@@ -32,7 +32,7 @@ class Azcopy < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "fcd696868299386b0a704aa321af020a411315a1f75b91e6ad0e012891561fcd"
+    sha256 cellar: :any_skip_relocation, tahoe: "4887c9169416470e42489872e11c377f9f2921ba443fa8d6d53a63b514ab3bbe"
   end
 
 end
