@@ -10,6 +10,7 @@ class Yamllint < Formula
   head "https://github.com/adrienverge/yamllint.git", branch: "master"
 
 
+  depends_on "italoag/intel/sphinx-doc" => :build
   depends_on "italoag/intel/libyaml"
   depends_on "italoag/intel/python@3.15"
 
@@ -27,6 +28,17 @@ class Yamllint < Formula
 
   def install
     virtualenv_install_with_resources
+
+    # Use default theme instead of `sphinx_rtd_theme`.
+    # Avoid adding `sphinx_rtd_theme` PyPI package as
+    # we don't need HTML docs
+    inreplace "docs/conf.py" do |s|
+      s.gsub! "html_theme = 'sphinx_rtd_theme'", "html_theme = 'default'"
+      s.gsub! "sphinx_rtd_theme", "sphinx.ext.autodoc"
+    end
+
+    system "make", "-C", "docs", "man", "SPHINXBUILD=#{formula_opt_bin("sphinx-doc")}/sphinx-build"
+    man1.install "docs/_build/man/yamllint.1"
   end
 
   test do
@@ -45,7 +57,7 @@ class Yamllint < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "7c24c3127bf137da04523fbfabfd54acb5ce40c654a7b363eab94fa7b148633e"
+    sha256 cellar: :any, tahoe: "5e7d5739fdb0907971ecb063dcf9df5856a9b3a79bf78d89fba8e2003cf4ab16"
   end
 
 end

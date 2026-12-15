@@ -46,7 +46,7 @@ class ChartTesting < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "d62ca7b8094307c17416a4f7a995d54e4226f4e79bd0f70144f86cda66b697ee"
+    sha256 cellar: :any_skip_relocation, tahoe: "dd22bbb0586d0ddf5f60592df4e3391999492e1cba66de5c0f9c44465cd3dcef"
   end
 
 end

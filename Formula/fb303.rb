@@ -1,8 +1,8 @@
 class Fb303 < Formula
   desc "Thrift functions for querying information from a service"
   homepage "https://github.com/meta/fb303"
-  url "https://github.com/meta/fb303/archive/refs/tags/v2026.12.07.00.tar.gz"
-  sha256 "20760f2b314ffba3badda72045b826009a5cf5ebf2273da89e66d2c3aa4caa42"
+  url "https://github.com/meta/fb303/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "ff28bd98b8c7fcf7b7074a569418157eedde7bcbb3acb035dc423a585b8a528f"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/fb303.git", branch: "main"
@@ -70,7 +70,7 @@ class Fb303 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "a306b3205e2f9ed1d6c1acda4796a0841e2de99d8ac1a833b08b6df659a852e2"
+    sha256 cellar: :any, tahoe: "1f8a572f2e688fd06eeb94995b284ac9e11e3a9de100ea201d6393ac5b89d79a"
   end
 
 end

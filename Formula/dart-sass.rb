@@ -30,13 +30,18 @@ class DartSass < Formula
     end
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     ENV["PUB_ENVIRONMENT"] = "homebrew:sass"
     ENV["DART_SUPPRESS_ANALYTICS"] = "true"
 
     (buildpath/"build/language").install resource("language")
 
     system "dart", "pub", "get"
+  end
+
+  def install
     with_env(UPDATE_SASS_PROTOCOL: "false") do
       system "dart", "run", "grinder", "protobuf"
     end
@@ -76,7 +81,7 @@ class DartSass < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "a59bbf461c6f78e5747b4ab7e80d5f7d561e17bc0776e9856bced6b36190d967"
+    sha256 cellar: :any, tahoe: "5390d11af6a583c449ea58053f5625b83a394c161a4fef914df445fb6388520e"
   end
 
 end

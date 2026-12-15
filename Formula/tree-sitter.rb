@@ -58,5 +58,9 @@ class TreeSitter < Formula
     system ENV.cc, "test_program.c", "-L#{lib}", "-ltree-sitter", "-o", "test_program"
     assert_equal "tree creation failed", shell_output("./test_program")
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "c5adab4b0d32da1cd8ee369b229076dea3e0b12a275bf4cb2d82f4b51b01701c"
+  end
 
 end

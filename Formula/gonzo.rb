@@ -1,21 +1,11 @@
 class Gonzo < Formula
   desc "Log analysis TUI"
   homepage "https://gonzo.controltheory.com/"
-  url "https://github.com/control-theory/gonzo/archive/refs/tags/v0.4.3.tar.gz"
-  sha256 "cc9b0c79238f39b18f05ac5076c286166984d55056e8583fd9964b6594f7409f"
+  url "https://github.com/control-theory/gonzo/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "1a8f2a1e756ac94fc0083399a292f549da42efa68be51661354af0ce742fa120"
   license "MIT"
   head "https://github.com/control-theory/gonzo.git", branch: "main"
 
-  bottle do
-    manifest_sha256 "db8a6a57d9ed253c4cd1d2069fc32928b55e330a1edc83589f73a69496c420ae"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28b5841cf9d00975af0c80f3a4309d1fc94f6fc703d99acf55a4c5621e00514e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d6602046e138f09da26fa730ac9660480847da629d3fbd85bb6179f64b0deb8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d6602046e138f09da26fa730ac9660480847da629d3fbd85bb6179f64b0deb8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "2d6602046e138f09da26fa730ac9660480847da629d3fbd85bb6179f64b0deb8"
-    sha256 cellar: :any_skip_relocation, sonoma:            "c4c4aab8a07b939305efa47bc763368bf8a3d43f5df116e0da6fd06cfe2f2e7e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b55d2938983e60a000098a29abf11eb79454823ce68bd682e9cc0c301992f30a"
-    sha256 cellar: :any,                 x86_64_linux:      "3dcda4692cf03c51c582043450024d31e083a0e352270a6633dc46e9880a1c80"
-  end
 
   depends_on "italoag/intel/go" => :build
   depends_on "italoag/intel/node" => :build
@@ -53,4 +43,9 @@ class Gonzo < Formula
     output = shell_output("#{bin}/gonzo --test-mode -f #{testpath}/app.log")
     assert_match "Test completed successfully", output
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any_skip_relocation, tahoe: "4a9ce63c9b2ab7f7ed726d985367c1eec69e16c12365cb96c56d510834c1bd70"
+  end
+
 end

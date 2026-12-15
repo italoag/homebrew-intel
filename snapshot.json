@@ -1,8 +1,8 @@
 {
   "tap": "italoag/intel",
-  "fingerprint": "5f9033565934fc7d5c47b62693b4adec0cf41c36c6060b045ddb729df28bae60",
+  "fingerprint": "4abfd649fba87a738862a6c3a4c047366f8b5897a13a5c5f9402b052e0c301dd",
   "tag": "tahoe-bottles",
-  "core_commit": "a3533922a798949706845bbaf0a03f642ef1f7da",
+  "core_commit": "a96624b97ecc9b9e113c3ffcfe053fcfcc556fea",
   "roots": [
     "jq",
     "abseil",
@@ -660,7 +660,6 @@
     "gdk-pixbuf",
     "gflags",
     "glog",
-    "gonzo",
     "googletest",
     "gradle",
     "gradle-completion",
@@ -732,10 +731,5 @@
     "xcb-proto",
     "xtrans"
   ],
-  "pending": [
-    "emacs",
-    "notmuch",
-    "pipx",
-    "tree-sitter"
-  ]
+  "pending": []
 }

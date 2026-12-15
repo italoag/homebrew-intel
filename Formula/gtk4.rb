@@ -119,7 +119,7 @@ class Gtk4 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "04d8bc4ce1aa42a279798f4a8e4aa9c7054a1418003fd7308c2e61e9e2f4ef93"
+    sha256 tahoe: "8adb0df54c150cb84d1c5071caebfd9235f9d7c0d6a234e675f8633e31272460"
   end
 
 end

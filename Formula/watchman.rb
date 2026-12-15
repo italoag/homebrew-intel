@@ -3,8 +3,8 @@ class Watchman < Formula
 
   desc "Watch files and take action when they change"
   homepage "https://meta.github.io/watchman/"
-  url "https://github.com/meta/watchman/archive/refs/tags/v2026.12.07.00.tar.gz"
-  sha256 "db054110dfc52bad70f80dd4f34189d4492666be6a34316658f28002b94fa31d"
+  url "https://github.com/meta/watchman/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "87862fcbfaa9d6861d9b9be59db95ed39425e35c3be718fdbee9864eda19c585"
   license "MIT"
   head "https://github.com/meta/watchman.git", branch: "main"
 
@@ -83,7 +83,7 @@ class Watchman < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c1ff7f09724beef47d540c5900476839e496a347899e96a575c07298392508a4"
+    sha256 cellar: :any, tahoe: "e7dc661c1392960e220cf48cf94b93886d7dffebc4cbc5effcacfd44211bbaea"
   end
 
 end
