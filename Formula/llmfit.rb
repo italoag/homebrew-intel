@@ -1,8 +1,8 @@
 class Llmfit < Formula
   desc "Find what models run on your hardware"
   homepage "https://github.com/AlexsJones/llmfit"
-  url "https://static.crates.io/crates/llmfit/llmfit-1.1.24.crate"
-  sha256 "877494d1b165090b1cfc19cfb4cc02008761fb7fe6d00297d550ea9d7439f62a"
+  url "https://static.crates.io/crates/llmfit/llmfit-1.1.26.crate"
+  sha256 "47fec24fb45ad35ccd2fbd8e1fd2da1b64bdba4f27f45213287569b9ea8d72fc"
   license "MIT"
   head "https://github.com/AlexsJones/llmfit.git", branch: "main"
 
@@ -25,7 +25,7 @@ class Llmfit < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "60935e5dfbe6fb4334106bad4d5d0c9fed4fc97b00d7983825a7ddb52899630b"
+    sha256 cellar: :any_skip_relocation, tahoe: "b4931c0ef70175e96b2c4471895df96cbe79b839d13f13c7deee97ddf9cf6eed"
   end
 
 end

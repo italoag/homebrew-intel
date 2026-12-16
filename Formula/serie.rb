@@ -1,23 +1,23 @@
 class Serie < Formula
   desc "A rich git commit graph in your terminal, like magic"
   homepage "https://github.com/lusingander/serie"
-  version "0.11.2"
+  version "0.11.3"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/lusingander/serie/releases/download/v0.11.2/serie-0.11.2-aarch64-apple-darwin.tar.gz"
-      sha256 "b803797154d1fa6fa42388aee94baa3b4fce6f66d89aaad91e1555f361330232"
+      url "https://github.com/lusingander/serie/releases/download/v0.11.3/serie-0.11.3-aarch64-apple-darwin.tar.gz"
+      sha256 "cdee3ce365fb53d9395a0dff06f33ce607a9c907e16197fe99c4f82b04143316"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/lusingander/serie/releases/download/v0.11.2/serie-0.11.2-x86_64-apple-darwin.tar.gz"
-      sha256 "6b49f72ea4b456f7f13fc6fe6a040983ae373c97f326455033e3cbf44479a6e9"
+      url "https://github.com/lusingander/serie/releases/download/v0.11.3/serie-0.11.3-x86_64-apple-darwin.tar.gz"
+      sha256 "99bf4f644db6c1fa3c54959a2d07bcc06ad23f147bf28faa4bd464eb66ae4604"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/lusingander/serie/releases/download/v0.11.2/serie-0.11.2-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "85dd776a6c2d1d1675ab270d6cdf1cbfd885b86c30c8f01147d9b6df62b181b1"
+      url "https://github.com/lusingander/serie/releases/download/v0.11.3/serie-0.11.3-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "fa2dc52e88239e4c83d28e1fecd6f76f04dcf0357395887bbba59bfbea03250e"
     end
   end
 
@@ -26,7 +26,7 @@ class Serie < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "1a95bc0bf1cd3571a0e3006c77d50f6b5f23f3e725a5d156f7738c8a2f058ac3"
+    sha256 cellar: :any_skip_relocation, tahoe: "d6e5559465d0e16523767321da215eaf5b5dbcfa3e4537961787124b874f1205"
   end
 
 end

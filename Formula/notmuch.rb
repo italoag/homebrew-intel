@@ -21,6 +21,7 @@ class Notmuch < Formula
   depends_on "italoag/intel/gnupg" => :build
   depends_on "italoag/intel/libgpg-error" => :build
   depends_on "italoag/intel/pkgconf" => :build
+  depends_on "italoag/intel/python-setuptools" => :build
   depends_on "italoag/intel/sphinx-doc" => :build
 
   depends_on "italoag/intel/cffi"
@@ -38,6 +39,8 @@ class Notmuch < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     ENV.append "CXXFLAGS", "-std=c++17"
@@ -62,7 +65,7 @@ class Notmuch < Formula
     (prefix/"vim/doc").install "vim/notmuch.txt"
     (prefix/"vim").install "vim/syntax"
 
-    system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "./bindings/python-cffi"
+    system python3, "-m", "pip", "install", *std_pip_args, "./bindings/python-cffi"
   end
 
   test do
@@ -84,7 +87,7 @@ class Notmuch < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "a68e63747eba1769bb7eac5fd66f732b67255437aea2bb0adf0b5049a45e8443"
+    sha256 cellar: :any, tahoe: "227b0b87c38a3a6124d4bb194dd38968d8a45c0a449d624b9c451be1822d31ac"
   end
 
 end

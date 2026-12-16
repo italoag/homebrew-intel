@@ -129,7 +129,7 @@ class ZigAT016 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c364de869eb707cc8a00c134feff50fda55a1c09cb08bcf21fe3b7d658e00fe7"
+    sha256 cellar: :any, tahoe: "4fd6598696b93fc8df8ec444804246e31c97000f49a84ba3b2c608907490e9b3"
   end
 
 end

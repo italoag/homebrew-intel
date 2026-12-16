@@ -81,7 +81,7 @@ class DartSass < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "5390d11af6a583c449ea58053f5625b83a394c161a4fef914df445fb6388520e"
+    sha256 cellar: :any, tahoe: "41a1aa7f70eaa462cfd5bf0580a38ee6497964ef963acc6b93d6e8b50603986f"
   end
 
 end

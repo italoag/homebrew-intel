@@ -2,8 +2,8 @@ class DartSdk < Formula
   desc "Dart Language SDK, including the VM, dart2js, core libraries, and more"
   homepage "https://dart.dev"
   url "https://github.com/dart-lang/sdk.git",
-      tag:      "3.14.3",
-      revision: "a1c36d80a694895d4174b7229251261d7d524d2d"
+      tag:      "3.14.4",
+      revision: "d3a238dfe09ec01d7a421364e6bca21e8d677ad3"
   license "BSD-3-Clause"
   compatibility_version 4
 
@@ -27,8 +27,8 @@ class DartSdk < Formula
   # always pull the latest commit from https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/refs/heads/main
   resource "depot-tools" do
     url "https://chromium.googlesource.com/chromium/tools/depot_tools.git",
-        revision: "ef300f0110c296bf8fe1ca5875f8880c8a69bad1"
-    version "ef300f0110c296bf8fe1ca5875f8880c8a69bad1"
+        revision: "85d0a225084de9575bd1ae560bd94f313c6dc4db"
+    version "85d0a225084de9575bd1ae560bd94f313c6dc4db"
 
     livecheck do
       url "https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/refs/heads/main?format=JSON"
@@ -70,7 +70,7 @@ class DartSdk < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "717c3cd7810621454d88411cccb9854d603a0b2a9124df2ed8dde0f14965b2cc"
+    sha256 cellar: :any, tahoe: "f08587462c870d1c6292e5025ac58532d399af954fc710949cf38a22fe6a60d9"
   end
 
 end

@@ -53,7 +53,7 @@ class Chafa < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "a8a2e64f32673b8c950e6e35378045eb347e020f8c9ebe0fa79fd61df0bb0a85"
+    sha256 cellar: :any, tahoe: "7821c71f83f90205887085a071dc598d270dd6d39aac0b5a4af36061b3bc0dfd"
   end
 
 end
