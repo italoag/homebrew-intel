@@ -74,7 +74,7 @@ class Folly < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "fe0c213eafd1a1a2c12480ae9d62f0bf3b24da4de2f0ace99df9a484f919aae2"
+    sha256 cellar: :any, tahoe: "5bf88070dbadfdfbe91991e0791ebb1d10d2e6a6e0df551abdde9ff6c5019620"
   end
 
 end

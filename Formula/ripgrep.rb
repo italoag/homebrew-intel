@@ -37,7 +37,7 @@ class Ripgrep < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "023f926de5df985fac17b9f9d93bbb9346c84d1b09b363ade20a2bc5be82c5f7"
+    sha256 cellar: :any, tahoe: "5e97f29d49f5fe564652c056c3eb470993fb6ddb21d2488c7a715240e3cd8fbb"
   end
 
 end

@@ -48,7 +48,7 @@ class Cryptography < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "383343006c784b7c1cd1eb5f22395cde25cdde9ffce4eafc88cd3deea1898dd8"
+    sha256 cellar: :any, tahoe: "6416ee2959251c8fb42521e8a8058fa4f693b4d248adb70e1dbdadf7f5741bc7"
   end
 
 end

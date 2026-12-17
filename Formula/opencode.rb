@@ -46,7 +46,7 @@ class Opencode < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "87a97c7ea511f26e229fdd2a6b40415c9fa1b7969ecdffe9ef541160ec5c880f"
+    sha256 cellar: :any_skip_relocation, tahoe: "d9c9abb6c66bc2842651f54fef6994c1d054da55f2db396f1934962d7985f0b2"
   end
 
 end

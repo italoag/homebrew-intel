@@ -1,8 +1,8 @@
 {
   "tap": "italoag/intel",
-  "fingerprint": "f64d4396fd0bc53ad39734b98842fd33673dbbdcebf9d41819eaf73caff15596",
+  "fingerprint": "dec7fad6325dc337e824e4fdb38164c8f591bd51e6aaeb080cc84bbb8d5e02c1",
   "tag": "tahoe-bottles",
-  "core_commit": "15159e5b3be2e761ace303cfe55747c2706d0256",
+  "core_commit": "b75dc6b4e222d8d98dbf7318d66655e8506c2bf4",
   "roots": [
     "jq",
     "abseil",
@@ -732,19 +732,6 @@
     "xtrans"
   ],
   "pending": [
-    "asciidoctor",
-    "cryptography",
-    "esbuild",
-    "fish",
-    "git-delta",
-    "gonzo",
-    "localai",
-    "maturin",
-    "node",
-    "oci-cli",
-    "openclaw-cli",
-    "opencode",
-    "presenterm",
-    "ripgrep"
+    "localai"
   ]
 }

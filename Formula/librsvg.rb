@@ -1,10 +1,9 @@
 class Librsvg < Formula
   desc "Library to render SVG files using Cairo"
   homepage "https://wiki.gnome.org/Projects/LibRsvg"
-  url "https://download.gnome.org/sources/librsvg/2.63/librsvg-2.63.4.tar.xz"
-  sha256 "31f07d9350dad3f8964fd613c31309ac160fdef13dfac59df6fd082de78d6e8f"
+  url "https://download.gnome.org/sources/librsvg/2.63/librsvg-2.63.5.tar.xz"
+  sha256 "66c5f04477d5a7b12da2d14fc7d7f4773b43ad3db77746d97d5d4c53c9858b2d"
   license "LGPL-2.1-or-later"
-  revision 1
   compatibility_version 1
   head "https://gitlab.gnome.org/GNOME/librsvg.git", branch: "main"
 
@@ -93,7 +92,7 @@ class Librsvg < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "7f7edf177cc50ed92e98ba1bac43ec3f00a2576bfbf0625d95fff42643f0bb82"
+    sha256 cellar: :any, tahoe: "1f0ed390603923c9077bd5ba11b501e521c3f3fbab719af6b30c90b183f17c92"
   end
 
 end

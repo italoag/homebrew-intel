@@ -89,7 +89,7 @@ class Fizz < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "457ee5c0a3794549f4035b2a98891da54795fbf1adfd15eec88a622e424f616f"
+    sha256 cellar: :any, tahoe: "18e87666e27268075632b543ea1eaeeb3bc87116e0e5537df73e1accdae52692"
   end
 
 end

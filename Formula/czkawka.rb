@@ -60,7 +60,7 @@ class Czkawka < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "a65cebb364debba249a7afceba6522e0ec7580e3796bde42fc57d7ebe836966c"
+    sha256 cellar: :any, tahoe: "8f3f70926cb2c060a63769683dabcf63c40da7abaf67827263c52dfee8e650ee"
   end
 
 end

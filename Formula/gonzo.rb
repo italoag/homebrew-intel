@@ -45,7 +45,7 @@ class Gonzo < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "4a9ce63c9b2ab7f7ed726d985367c1eec69e16c12365cb96c56d510834c1bd70"
+    sha256 cellar: :any_skip_relocation, tahoe: "9feb307b94e8430cba37797f3160760e2cae4a1279f3d8bed2582f8e60c61018"
   end
 
 end

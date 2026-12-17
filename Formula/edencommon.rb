@@ -70,7 +70,7 @@ class Edencommon < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "96093bf117c3055c85256bf440a84c4983f07885616d1ae8360a47c773409951"
+    sha256 cellar: :any, tahoe: "aea777001c60ca164b648543df4d82cf70c4b3988637648443d2ec2372ef8d63"
   end
 
 end
