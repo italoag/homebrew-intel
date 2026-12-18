@@ -1,8 +1,8 @@
 class Node < Formula
   desc "Open-source, cross-platform JavaScript runtime environment"
   homepage "https://nodejs.org/"
-  url "https://nodejs.org/dist/v26.15.0/node-v26.15.0.tar.xz"
-  sha256 "b41e7fba2d7ecb25d3a6155bb6a4308023ac1df783e05ae078d3e24340235f4b"
+  url "https://nodejs.org/dist/v26.15.1/node-v26.15.1.tar.xz"
+  sha256 "d8c56403ffefb6540335541eb03261a3bb107ada6f4f5798b39890f35556e1f7"
   license "MIT"
   compatibility_version 1
   head "https://github.com/nodejs/node.git", branch: "main"
@@ -327,10 +327,6 @@ class Node < Formula
     JAVASCRIPT
 
     system bin/"node", "wasi-smoke-test.mjs"
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "8ecf2c13f084d290d8f1004b2c409218d74e7faef0e235bf0d1f2f24d14f946d"
   end
 
 end
