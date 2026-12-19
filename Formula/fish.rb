@@ -52,7 +52,7 @@ class Fish < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "83a6c6eca0d67c827c8dd9e9258ebd4a80e4fdb9e388f9b2faf4030f25a7bf21"
+    sha256 tahoe: "4e003ec3d622087e4288792299258a1fbc61076b7c28d7c732ec445be0f356dc"
   end
 
 end

@@ -1,8 +1,8 @@
 class DartSass < Formula
   desc "Reference implementation of Sass, written in Dart"
   homepage "https://sass-lang.com/dart-sass"
-  url "https://github.com/sass/dart-sass/archive/refs/tags/2.1.0.tar.gz"
-  sha256 "89e9de64e720d58c191f5e2a67b2bd34867e2575618ed4a74ec57cac99c0a724"
+  url "https://github.com/sass/dart-sass/archive/refs/tags/2.2.0.tar.gz"
+  sha256 "f2e7df29505f0420769accae34896b5def0b4b543dbdadd37abcf10c78cb0925"
   license "MIT"
   compatibility_version 1
 
@@ -78,7 +78,7 @@ class DartSass < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "30fc93aa74cce2f679afb6a0f773fa33814c1613af001b90a5e1997893c77f8c"
+    sha256 cellar: :any, tahoe: "d27a52ae64150bf167c27d428192ea660a35c7813cdcc8e09af6ad231e80af89"
   end
 
 end

@@ -36,7 +36,7 @@ class Gpgmepp < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "f56f90fad431b655656f121de0f497137a5eb32fbc7fbc0ccd0cebe277a33b1c"
+    sha256 cellar: :any, tahoe: "552e596d1ff65ac817a1b5838741dfcae8859b5ce1708631d1037ae595ccf0c7"
   end
 
 end

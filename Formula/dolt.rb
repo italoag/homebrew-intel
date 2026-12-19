@@ -1,8 +1,8 @@
 class Dolt < Formula
   desc "Git for Data"
   homepage "https://www.dolthub.com"
-  url "https://github.com/dolthub/dolt/archive/refs/tags/v2.8.4.tar.gz"
-  sha256 "d32d61714abd40ac99cca3d6579c9df2bd6e0d91a956bafc29c68ebc7a8a4d20"
+  url "https://github.com/dolthub/dolt/archive/refs/tags/v2.8.6.tar.gz"
+  sha256 "99b3b1e031a1f2bd0b5aa49b45559761ade44d4835be8a97ffca0b8911a2d9a7"
   license "Apache-2.0"
   version_scheme 1
   compatibility_version 1
@@ -48,10 +48,6 @@ class Dolt < Formula
       system bin/"dolt", "sql", "-q", "create table state_populations ( state varchar(14), primary key (state) )"
       assert_match "state_populations", shell_output("#{bin}/dolt sql -q 'show tables'")
     end
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "aadcb7bdb121cc14e4dcfdd5d7e5907602b9e504bfceb8e2186215f4a903a983"
   end
 
 end

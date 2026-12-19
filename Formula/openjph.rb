@@ -47,7 +47,7 @@ class Openjph < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "e91ecf87ae5c4ba53757f84d1b171ec406fe8f543f2563ba7e6ddafaa487826b"
+    sha256 cellar: :any, tahoe: "c95b2dd70b685750729e669ca0df634378f08aa932393c650c01f1e35d037796"
   end
 
 end

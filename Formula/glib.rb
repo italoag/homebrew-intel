@@ -3,8 +3,8 @@ class Glib < Formula
 
   desc "Core application library for C"
   homepage "https://docs.gtk.org/glib/"
-  url "https://download.gnome.org/sources/glib/2.90/glib-2.90.2.tar.xz"
-  sha256 "edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd"
+  url "https://download.gnome.org/sources/glib/2.90/glib-2.90.3.tar.xz"
+  sha256 "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -194,7 +194,7 @@ class Glib < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "3707ded0ac638445dcba624f9ca2cd2dc1cfe3200727719cb43a402c3ea34fe0"
+    sha256 tahoe: "3bd32f1dc2c8976a2b65d0a662c891ba878e4a6e002e7d375581f52fce13b8a3"
   end
 
 end

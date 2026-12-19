@@ -1,9 +1,10 @@
 class Localai < Formula
   desc "OpenAI alternative"
   homepage "https://localai.io"
-  url "https://github.com/mudler/LocalAI/releases/download/v5.2.0/LocalAI-v5.2.0-source.tar.gz"
-  sha256 "70a69b7b03bb3176bff1e763363215905f0272a9ad762e2b0bc8280164add0f8"
+  url "https://github.com/mudler/LocalAI/releases/download/v5.3.0/LocalAI-v5.3.0-source.tar.gz"
+  sha256 "37cd9083eb18126773ded62830f90704b37612f98498db16f7648b808f781f16"
   license "MIT"
+  revision 1
   head "https://github.com/mudler/LocalAI.git", branch: "master"
 
 
@@ -16,11 +17,14 @@ class Localai < Formula
   def install
     ENV["SDKROOT"] = MacOS.sdk_path if OS.mac?
 
-    system "make", "build", "VERSION=#{version}"
+    # Upstream only treats a `v`-prefixed version as a tagged release
+    system "make", "build", "VERSION=v#{version}"
     bin.install "local-ai"
   end
 
   test do
+    assert_match "v#{version}", shell_output("#{bin}/local-ai --version")
+
     addr = "127.0.0.1:#{free_port}"
 
     # The add-on owner opens `/` at startup, which the Linux test sandbox denies
@@ -30,10 +34,6 @@ class Localai < Formula
       response = shell_output("curl -s -i #{addr}/readyz")
       assert_match "HTTP/1.1 200 OK", response
     end
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "492a876ef21e5c14e4f2eeaabe3720525d1198f30003f6ee48ec73a700ebf85d"
   end
 
 end

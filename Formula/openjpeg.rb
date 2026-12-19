@@ -65,7 +65,7 @@ class Openjpeg < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "033b6590424148fbf0de8830e84068c07e3d422dc404c6fdb12053135659e2e9"
+    sha256 cellar: :any, tahoe: "7cd42e1f9a62de2e03025ed6dee615d300182ee0968b12e8d8c84c70a25de3ec"
   end
 
 end

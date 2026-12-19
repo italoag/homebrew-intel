@@ -1,8 +1,8 @@
 class GitDelta < Formula
   desc "Syntax-highlighting pager for git and diff output"
   homepage "https://dandavison.github.io/delta/"
-  url "https://github.com/dandavison/delta/archive/refs/tags/0.24.0.tar.gz"
-  sha256 "52b415a1a25a65d571ac1e40c1b104a03e2fc7c3e017da5947cda426367505e5"
+  url "https://github.com/dandavison/delta/archive/refs/tags/0.25.0.tar.gz"
+  sha256 "01039e7f14e2a42c79498b188291f8a739153848fd2b8a0e1613102cb4a940fe"
   license "MIT"
   compatibility_version 1
   head "https://github.com/dandavison/delta.git", branch: "main"
@@ -53,7 +53,7 @@ class GitDelta < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "ef3074976418ff14f29cee4ff890471aaf1fbc67d55f0f275698013a8994ad63"
+    sha256 cellar: :any, tahoe: "f792ef94b124e68a86c0da8fe754cae92e72c90ffed9aeb1065cf6d4536da526"
   end
 
 end

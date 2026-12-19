@@ -27,7 +27,7 @@ class Xan < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "411a865e2c6d68961cfcd48459c9d82556a041b6afac65e5b27b54afea02acd2"
+    sha256 cellar: :any_skip_relocation, tahoe: "e62bcd3249e5702bd0345259b5f118ccc7f6724a6ee551df4e23ce432e1d35ff"
   end
 
 end

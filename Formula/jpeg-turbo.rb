@@ -65,5 +65,9 @@ class JpegTurbo < Formula
                            test_fixtures("test.jpg")
     assert_path_exists testpath/"out.jpg"
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "2b96bdda4fb299c2c5d58b4009987ee8de7b4366a349f00ae76dbed6820d60aa"
+  end
 
 end

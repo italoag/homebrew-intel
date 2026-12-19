@@ -38,7 +38,7 @@ class LittleCms2 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "6112c8f489aeba1aa5eead805ce7f96444697bfb15c723e85435e90e6edc9316"
+    sha256 cellar: :any, tahoe: "864d9b3a31276068fbea6a00b57eccbe921f75a0763579196b131e8898845c1d"
   end
 
 end

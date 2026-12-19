@@ -1,11 +1,10 @@
 class Onnx < Formula
   desc "Open standard for machine learning interoperability"
   homepage "https://onnx.ai/"
-  url "https://github.com/onnx/onnx/archive/refs/tags/v1.23.2.tar.gz"
-  sha256 "2f23784e27d210a23b059a847c305e305034fb4a842fface3ff37283f85a2b40"
+  url "https://github.com/onnx/onnx/archive/refs/tags/v1.24.0.tar.gz"
+  sha256 "d3ff16e69f07de9ee1447a219cf13a8a7bc20037dacf96426c22f62d2bd2eb7f"
   license "Apache-2.0"
-  revision 2
-  compatibility_version 1
+  compatibility_version 2
 
 
   depends_on "italoag/intel/cmake" => [:build, :test]
@@ -107,7 +106,7 @@ class Onnx < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "147634a19ff3cdc99f88a1920a7409a5722a5a18c8875ed697617018f2efa24d"
+    sha256 cellar: :any, tahoe: "964c682e897ad1064a61b0bd59cbc997bccf21306340a32541c0129a3130ad65"
   end
 
 end
