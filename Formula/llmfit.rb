@@ -25,7 +25,7 @@ class Llmfit < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "b4931c0ef70175e96b2c4471895df96cbe79b839d13f13c7deee97ddf9cf6eed"
+    sha256 cellar: :any_skip_relocation, tahoe: "a4df11372209295709fbc98f35682edb9b3299755c2840d8728702886264e032"
   end
 
 end

@@ -1,10 +1,10 @@
 class Simdutf < Formula
   desc "Unicode conversion routines, fast"
   homepage "https://simdutf.github.io/simdutf/"
-  url "https://github.com/simdutf/simdutf/archive/refs/tags/v9.5.1.tar.gz"
-  sha256 "c04207d091ad016f2b770f54b27987b9180e4dc303e758b990e7573d28eefa0d"
+  url "https://github.com/simdutf/simdutf/archive/refs/tags/v9.6.0.tar.gz"
+  sha256 "ed3d1a58a617bd377ee146bc55aed914cd87c6cecfffa2304ba34717199ca276"
   license any_of: ["Apache-2.0", "MIT"]
-  compatibility_version 9
+  compatibility_version 10
   head "https://github.com/simdutf/simdutf.git", branch: "master"
 
   livecheck do
@@ -43,7 +43,7 @@ class Simdutf < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c4544357b536c0d307f8a32c2157ca5e0014013e0ecec80eee491aca43503970"
+    sha256 cellar: :any, tahoe: "c15f3ef9267e8f79b165d9b2636c199073f2dc3abdb556ef4d133f52b99257ee"
   end
 
 end

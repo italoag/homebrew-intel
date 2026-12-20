@@ -49,5 +49,9 @@ class Dolt < Formula
       assert_match "state_populations", shell_output("#{bin}/dolt sql -q 'show tables'")
     end
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "ea9f464b120aaa9b216e08dc5b94f339e7aefb13970a63b10f6424db61e4f0d2"
+  end
 
 end

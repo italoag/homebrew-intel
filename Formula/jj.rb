@@ -32,7 +32,7 @@ class Jj < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "92340e575dba358fe841ef1a30e2a463cd858a9fedcd19888d40510d24c171ed"
+    sha256 cellar: :any_skip_relocation, tahoe: "2bf0113e8a4bee68f60777cdb5f6c6aba3c1c76db893d5e4582eaf6b50c2e499"
   end
 
 end

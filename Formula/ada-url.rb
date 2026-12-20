@@ -4,7 +4,7 @@ class AdaUrl < Formula
   url "https://github.com/ada-url/ada/archive/refs/tags/v4.1.1.tar.gz"
   sha256 "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c"
   license any_of: ["Apache-2.0", "MIT"]
-  revision 1
+  revision 2
   compatibility_version 2
   head "https://github.com/ada-url/ada.git", branch: "main"
 
@@ -81,7 +81,7 @@ class AdaUrl < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "8ca20eebbec3856a6d6e523c8b7a1e9b7decb6b7c1e8ee0ec135c81a34bff400"
+    sha256 cellar: :any, tahoe: "279771f036175d7afb687d07e4b1748c4990d239571e0673f6e869bb0ce4ee39"
   end
 
 end

@@ -1,8 +1,8 @@
 class Tesseract < Formula
   desc "OCR (Optical Character Recognition) engine"
   homepage "https://tesseract-ocr.github.io/"
-  url "https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.5.tar.gz"
-  sha256 "b02cf6f37cfc95be5bf7e4b2d39e51997b1ac41f7beb4e2bd16777bb67561c79"
+  url "https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.6.tar.gz"
+  sha256 "0344a7f4dee60cb59aa3898537db71e704657e7ed5d1ab3d4abf21f15c8a6cdd"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/tesseract-ocr/tesseract.git", branch: "main"
@@ -85,7 +85,7 @@ class Tesseract < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "38290b893289763b0009b5c17a7f50877c217dc39f28b50ea089f547dec61e2c"
+    sha256 cellar: :any, tahoe: "c27de091709b542e16dac636c5aee7bcea4667c9d9d74132314ce9da63d29adc"
   end
 
 end

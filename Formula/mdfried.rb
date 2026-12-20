@@ -53,7 +53,7 @@ class Mdfried < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "ea068075c6c08da0cc2ad606b25d96ac9a97a8d54b2a72506a27d4e8bbdcb81d"
+    sha256 cellar: :any, tahoe: "e14e3cdebf0476aad24e897939aaddd66c920ad79d4cf7e60205edd38f1732c9"
   end
 
 end

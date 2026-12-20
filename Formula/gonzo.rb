@@ -1,8 +1,8 @@
 class Gonzo < Formula
   desc "Log analysis TUI"
   homepage "https://gonzo.controltheory.com/"
-  url "https://github.com/control-theory/gonzo/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "1a8f2a1e756ac94fc0083399a292f549da42efa68be51661354af0ce742fa120"
+  url "https://github.com/control-theory/gonzo/archive/refs/tags/v0.5.2.tar.gz"
+  sha256 "2e2b83dbfc93a47a0e24e55b99e27f90a95e9bc15b5327a287487b27e6e32e7b"
   license "MIT"
   head "https://github.com/control-theory/gonzo.git", branch: "main"
 
@@ -45,7 +45,7 @@ class Gonzo < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "9feb307b94e8430cba37797f3160760e2cae4a1279f3d8bed2582f8e60c61018"
+    sha256 cellar: :any_skip_relocation, tahoe: "17543fc2e8c3199f2cb5f26fd312043ab34053a3b98076b32b8a7544e12a6898"
   end
 
 end

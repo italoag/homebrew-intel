@@ -35,5 +35,9 @@ class Localai < Formula
       assert_match "HTTP/1.1 200 OK", response
     end
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any_skip_relocation, tahoe: "896f6837f652c4b6739818b6c50d6a4a12a876e73ff8421d4bec79a57ff4d45c"
+  end
 
 end
