@@ -1,6 +1,5 @@
 # Bootstrap pequeno; acrescente nomes canônicos de homebrew/core.
 # Não inclua casks, aliases, HEAD ou opções de compilação.
-jq
 
 # Detectadas no inventário local
 abseil
@@ -36,7 +35,6 @@ dnsmasq
 docker-compose
 dolt
 dos2unix
-double-conversion
 edencommon
 ethereum
 exiftool
@@ -67,8 +65,6 @@ gmime
 gmp
 gnupg
 gnutls
-go
-go@1.26
 gobject-introspection
 gonzo
 googletest
@@ -85,8 +81,6 @@ herdr
 highway
 howard-hinnant-date
 httpie
-icu4c@77
-icu4c@78
 imagemagick
 imath
 jansson
@@ -145,7 +139,6 @@ libusbmuxd
 libuv
 libvmaf
 libvpx
-libwebsockets
 libx11
 libxau
 libxcb
@@ -154,13 +147,11 @@ libxext
 libxrender
 libyaml
 little-cms2
-lld@21
 lld@22
 llhttp
 llvm
 llvm@21
 llvm@22
-localai
 lua
 lz4
 lzlib
@@ -186,7 +177,6 @@ nss
 oci-cli
 oniguruma
 onnx
-openclaw-cli
 openexr
 openjdk@21
 openjdk@25
@@ -208,9 +198,6 @@ pkgconf
 poppler
 presenterm
 protobuf
-protoc-gen-go
-protoc-gen-go-grpc
-python@3.12
 python@3.13
 python@3.14
 qrcp
@@ -237,9 +224,7 @@ talloc
 terminal-notifier
 tesseract
 tree-sitter
-ttyd
 tuios
-ucl
 unar
 unbound
 upx
@@ -261,7 +246,6 @@ yajl
 yamale
 yamllint
 z3
-zig
 
 # Detectadas no inventário local (taps de terceiros)
 yassinebenaid/bunster/bunster
