@@ -1,8 +1,8 @@
 class OpenclawCli < Formula
   desc "Your own personal AI assistant"
   homepage "https://openclaw.ai/"
-  url "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.15.tgz"
-  sha256 "f3c2226cf0a3c116ea5a6067aeeca4709db6dbe8d99c660aab1fece3c3635b7a"
+  url "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.16.tgz"
+  sha256 "4d404aa31a890166bbf19a1cea52f42a9d5e09e1284787476f2e118452935362"
   license "MIT"
 
 
@@ -80,10 +80,6 @@ class OpenclawCli < Formula
 
     output = shell_output("#{bin}/openclaw status")
     assert_match "OpenClaw status", output
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c5748b597b65f261cafda40863d37ce9c989e7d7dc87854909df002e67f8db0e"
   end
 
 end

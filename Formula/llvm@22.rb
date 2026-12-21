@@ -61,6 +61,8 @@ class LlvmAT22 < Formula
     etc/"clang"
   end
 
+  deny_network_access!
+
   def install
     # The clang bindings need a little help finding keg-only libclang.
     inreplace "clang/bindings/python/clang/cindex.py",
@@ -558,7 +560,7 @@ class LlvmAT22 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "53cf28a06e7dd86d0c7fdac81ec8548107e7ebca09f3921ff125a941c19bf504"
+    sha256 cellar: :any, tahoe: "2df39342d5b438128e17175277766b5cc21cd7e435622933a17deb75581eb7a8"
   end
 
 end

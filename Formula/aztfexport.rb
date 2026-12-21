@@ -2,8 +2,8 @@ class Aztfexport < Formula
   desc "Bring your existing Azure resources under the management of Terraform"
   homepage "https://azure.github.io/aztfexport/"
   url "https://github.com/Azure/aztfexport.git",
-      tag:      "v0.21.0",
-      revision: "102efbe46abb01649b7c6dbfa49da5a8704bf180"
+      tag:      "v0.21.1",
+      revision: "76a00502db14a5cc41f4d14252528cdc55d86319"
   license "MPL-2.0"
   head "https://github.com/Azure/aztfexport.git", branch: "main"
 
@@ -32,7 +32,7 @@ class Aztfexport < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "acdea8985765bc84bbf49d16a5c664abb2d48a93d6051a310e205b7a3c678ca5"
+    sha256 cellar: :any_skip_relocation, tahoe: "2115c160561926059a31d42be8abec831b1d7e67c1205720f46fb802c72b33ad"
   end
 
 end

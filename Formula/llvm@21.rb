@@ -68,6 +68,8 @@ class LlvmAT21 < Formula
     etc/"clang"
   end
 
+  deny_network_access!
+
   def install
     # The clang bindings need a little help finding our libclang.
     inreplace "clang/bindings/python/clang/cindex.py",
@@ -556,7 +558,7 @@ class LlvmAT21 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "5afebf17f2ba936675f284d5d91cb5476eb96dfaef487527307af32ba89a8f3a"
+    sha256 cellar: :any, tahoe: "d26ab22e191f601d5440229a810f0ce08b6d12a325083157de36169a554463d8"
   end
 
 end
