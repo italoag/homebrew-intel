@@ -92,7 +92,7 @@ class GobjectIntrospection < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "43a9b62e4f897a7b781b44bbe8d2302c8ee3c0d78dbc35575626bc4a0edf06e5"
+    sha256 tahoe: "fc9b44d831324f4c8ff8a8996dc61651fb31f5ada2f26a5b6922fd7972d7ac17"
   end
 
 end

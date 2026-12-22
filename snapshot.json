@@ -1,8 +1,8 @@
 {
   "tap": "italoag/intel",
-  "fingerprint": "43596822a721887f761b5f0655df5c5fab0e7fb88bb934bbb5aebde98f817ef4",
+  "fingerprint": "f19235097c8053dfa9e9ffd024e21a73917acebbe5f7abaf83ed53b98c0e3b02",
   "tag": "tahoe-bottles",
-  "core_commit": "6e7c44838eb0d87dcd4188cdee1dd6b10d53bc45",
+  "core_commit": "8064b8a138508f97a3d041e4a210ead94f5e054a",
   "roots": [
     "jq",
     "abseil",
@@ -733,7 +733,6 @@
   "pending": [
     "adwaita-icon-theme",
     "asciidoctor",
-    "cairo",
     "cargo-c",
     "chafa",
     "cryptography",
@@ -749,7 +748,6 @@
     "ghostscript",
     "git-delta",
     "gmime",
-    "gobject-introspection",
     "gonzo",
     "gradle",
     "graphene",
@@ -765,7 +763,6 @@
     "lstr",
     "maturin",
     "mdfried",
-    "midnight-commander",
     "mise",
     "node",
     "notmuch",
@@ -778,8 +775,6 @@
     "pipx",
     "poppler",
     "presenterm",
-    "py3cairo",
-    "pygobject3",
     "ripgrep",
     "rtk",
     "ruby",
@@ -788,8 +783,6 @@
     "starship",
     "tesseract",
     "watchman",
-    "webp-pixbuf-loader",
-    "xan",
-    "zig"
+    "xan"
   ]
 }

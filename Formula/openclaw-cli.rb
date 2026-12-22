@@ -81,5 +81,4 @@ class OpenclawCli < Formula
     output = shell_output("#{bin}/openclaw status")
     assert_match "OpenClaw status", output
   end
-
 end
