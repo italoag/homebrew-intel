@@ -57,5 +57,4 @@ class Mise < Formula
     system bin/"mise", "use", "go@1.23"
     assert_match "1.23", shell_output("#{bin}/mise exec -- go version")
   end
-
 end

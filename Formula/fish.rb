@@ -42,5 +42,4 @@ class Fish < Formula
     output = shell_output("#{bin}/fish -c 'set --show fish_function_path'")
     assert_match "#{HOMEBREW_PREFIX}/share/fish/vendor_functions.d", output
   end
-
 end

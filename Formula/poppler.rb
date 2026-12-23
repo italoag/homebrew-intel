@@ -95,7 +95,7 @@ class Poppler < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "24619a947c51ee5704aa2d1ac685c9349ed15361a55c8e1480d8bff746c4fdd7"
+    sha256 tahoe: "b2cf5ec599e4bc4a28dd0087769480676b4f794ab95416a1d8bb3d93900fa66b"
   end
 
 end

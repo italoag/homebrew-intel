@@ -288,19 +288,21 @@ class LlvmAT22 < Formula
     on_macos do
       s += <<~EOS
 
-        Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
-        If you don't want to install the CLT, you can write appropriate configuration files pointing to your
-        SDK at ~/.config/clang.
+        To use `clang` or `clang++`, install the Command Line Tools at
+        `/Library/Developer/CommandLineTools` or specify your SDK path in
+        Clang's configuration files in ~/.config/clang.
 
-        To use the bundled libunwind please use the following LDFLAGS:
+        Use the versions of libunwind and libc++ provided by macOS unless
+        your project requires LLVM's bundled libraries.
+
+        For LLVM's libunwind alone, set:
           LDFLAGS="-L#{opt_lib}/unwind -lunwind"
 
-        To use the bundled libc++ please use the following LDFLAGS:
+        For LLVM's libc++ and libunwind, set:
           LDFLAGS="-L#{opt_lib}/c++ -L#{opt_lib}/unwind -lunwind"
-        Features newer than system libc++ will require the following define to enable:
-          CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
 
-        NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+        To use features newer than the system libc++, also set:
+          CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
       EOS
     end
 
@@ -560,7 +562,7 @@ class LlvmAT22 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "2df39342d5b438128e17175277766b5cc21cd7e435622933a17deb75581eb7a8"
+    sha256 cellar: :any, tahoe: "f884e499d7b5ccef445362db8a3ca2d1c90ce65e2a05e22b4dd9878dd60acef6"
   end
 
 end

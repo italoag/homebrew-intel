@@ -52,7 +52,7 @@ class Ttyd < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "20a984ce1e9b35047c435bba11207e9714a814e83f24807a49a006d33632c116"
+    sha256 cellar: :any, tahoe: "0dae3eaa7b2be914e6614289989fd9ad94cfe3944daa44ccfe16f66551fecc34"
   end
 
 end

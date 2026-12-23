@@ -1,8 +1,8 @@
 class Maturin < Formula
   desc "Build and publish Rust crates as Python packages"
   homepage "https://github.com/PyO3/maturin"
-  url "https://github.com/PyO3/maturin/archive/refs/tags/v1.16.0.tar.gz"
-  sha256 "b22d15b7dc4f27af50b831af0866bcd901bcce2433182c5b2f252dd420531c0d"
+  url "https://github.com/PyO3/maturin/archive/refs/tags/v1.17.0.tar.gz"
+  sha256 "7720884d604a2bcfa2fc1ba7af160b5937ef57469b58c6e35b7e3c948427df2a"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
   head "https://github.com/PyO3/maturin.git", branch: "main"
@@ -43,10 +43,6 @@ class Maturin < Formula
       system python3, "-m", "pip", "install", "brew", "--prefix=./dist", "--no-index", "--find-links=./dist"
       system python3, "-c", "import maturin"
     end
-  end
-  bottle do
-    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "67158e92a97f00a31f8e3c12c3542fd12b287a0ecf4cd115d3edb74e41e135b3"
   end
 
 end

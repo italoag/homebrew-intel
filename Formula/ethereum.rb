@@ -1,8 +1,8 @@
 class Ethereum < Formula
   desc "Official Go implementation of the Ethereum protocol"
   homepage "https://geth.ethereum.org/"
-  url "https://github.com/ethereum/go-ethereum/archive/refs/tags/v1.17.11.tar.gz"
-  sha256 "01e6eca1495911838b4af64ba99facfa0245206d5c4e61425c5189178ad53610"
+  url "https://github.com/ethereum/go-ethereum/archive/refs/tags/v1.17.12.tar.gz"
+  sha256 "250a92761097c82f183c1663d2c65656a13445b8e444dcbd0933db29f7c39896"
   license "LGPL-3.0-or-later"
   head "https://github.com/ethereum/go-ethereum.git", branch: "master"
 
@@ -63,7 +63,7 @@ class Ethereum < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "c24ac7316e305d1861410e19c2facecf71641a694c89722212aea75dd7fb6581"
+    sha256 cellar: :any_skip_relocation, tahoe: "0e1fb3d3493464f3bca702370f9b41de4c5dc8b9f4859d84b194258f1d9b3b53"
   end
 
 end
