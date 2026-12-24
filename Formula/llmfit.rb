@@ -23,5 +23,4 @@ class Llmfit < Formula
     assert_match version.to_s, shell_output("#{bin}/llmfit --version")
     assert_match(/Found \d+ model\(s\)/i, shell_output("#{bin}/llmfit search llama"))
   end
-
 end

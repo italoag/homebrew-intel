@@ -1,8 +1,8 @@
 class Libarchive < Formula
   desc "Multi-format archive and compression library"
   homepage "https://www.libarchive.org"
-  url "https://www.libarchive.org/downloads/libarchive-3.8.11.tar.xz"
-  sha256 "a3dc0872b1b39da34dc18ef1b944f0f11ffd37425d70ae04be679279f1cf43d2"
+  url "https://www.libarchive.org/downloads/libarchive-3.8.12.tar.xz"
+  sha256 "eee4c0cd98fd69ca77fa1d8aaca8fc5ecbb93551f3f577ab4fa81cee86faa950"
   license "BSD-2-Clause"
   compatibility_version 1
 
@@ -59,7 +59,7 @@ class Libarchive < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "94a3c2954adf459a72f0ab933931d1a3149a56f422b48ec000eaf93dc54b28dc"
+    sha256 cellar: :any, tahoe: "99bd96473ae531474a3da5fd886fc92f8141833bc86d35483555803bb03b7529"
   end
 
 end
