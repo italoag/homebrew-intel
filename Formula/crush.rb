@@ -5,13 +5,13 @@
 class Crush < Formula
   desc "A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal."
   homepage "https://charm.sh/crush"
-  version "1.1.0"
+  version "1.2.1"
   license "FSL-1.1-MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Darwin_x86_64.tar.gz"
-      sha256 "3ffb223f6e2d58550cefb85d835b2eb7f949a43b4087a2c17c4ecf3a9119c7e9"
+      url "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Darwin_x86_64.tar.gz"
+      sha256 "771f34c627f2503de2243a542e342e4a777073a1da9129543027b5bc138d2023"
 
       define_method(:install) do
         bin.install "crush"
@@ -22,8 +22,8 @@ class Crush < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Darwin_arm64.tar.gz"
-      sha256 "c6947caee78c21f19a0d2ab650544a8cdc4423363c5c1b32404af8fd260ef485"
+      url "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Darwin_arm64.tar.gz"
+      sha256 "c2f516079e1086c529208ae54922ac4b67f4d67264a110a11ff721045c08e6cb"
 
       define_method(:install) do
         bin.install "crush"
@@ -37,8 +37,8 @@ class Crush < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Linux_x86_64.tar.gz"
-      sha256 "240c0f0635f2817432b57e9decdbb3b55e14fd0716ae51c25b7165993a4233b9"
+      url "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Linux_x86_64.tar.gz"
+      sha256 "08ce8cb885c354d0a6585b48e6cfc188229b192efe31547581cd55a3827908f3"
       define_method(:install) do
         bin.install "crush"
         bash_completion.install "completions/crush.bash" => "crush"
@@ -48,8 +48,8 @@ class Crush < Formula
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Linux_armv7.tar.gz"
-      sha256 "73eb0620db3cd95d60a469c7b9cdcdcbce62bebd54ae1ffa3ab2a6b2e620d097"
+      url "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Linux_armv7.tar.gz"
+      sha256 "23c209a2e13e546655e50e2a71f0cf87f467ac7e98a5e72d43e41fd0e25974ff"
       define_method(:install) do
         bin.install "crush"
         bash_completion.install "completions/crush.bash" => "crush"
@@ -59,8 +59,8 @@ class Crush < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Linux_arm64.tar.gz"
-      sha256 "91c386a23ee64420ec772f23f0db3b22c6964a3186595b1afdac2703500639d2"
+      url "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Linux_arm64.tar.gz"
+      sha256 "988af6b6c4919405dd599a90b8c7abe51bfc1466cb4cc2fa5589dc43d1055207"
       define_method(:install) do
         bin.install "crush"
         bash_completion.install "completions/crush.bash" => "crush"
@@ -72,7 +72,7 @@ class Crush < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "c1642a56929b52b2bfe1a6ebf36aa1d07c4b1fe81986879602eaf467a08a65a7"
+    sha256 cellar: :any_skip_relocation, tahoe: "6af32ce17daee68c294543aacfc3f567c057be71d7abf6c84c1dc13ff7d16b99"
   end
 
 end

@@ -4,6 +4,7 @@ class Onnx < Formula
   url "https://github.com/onnx/onnx/archive/refs/tags/v1.24.0.tar.gz"
   sha256 "d3ff16e69f07de9ee1447a219cf13a8a7bc20037dacf96426c22f62d2bd2eb7f"
   license "Apache-2.0"
+  revision 1
   compatibility_version 2
 
 
@@ -106,7 +107,7 @@ class Onnx < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "964c682e897ad1064a61b0bd59cbc997bccf21306340a32541c0129a3130ad65"
+    sha256 cellar: :any, tahoe: "a2e27f3f7c78263c27f4b804be9e82f107e0489d496727f1b9499f4faa6d4d4e"
   end
 
 end

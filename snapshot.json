@@ -1,8 +1,8 @@
 {
   "tap": "italoag/intel",
-  "fingerprint": "9b121df937d2f496891e5c1262207f85eb12f6413da1834a20593534df257853",
+  "fingerprint": "d71417725de86b4dd2b20b46154b3fddfb80be74b85f1f876ccaefbd9c515ab9",
   "tag": "tahoe-bottles",
-  "core_commit": "2765660e3d74306e88574fd9a3cfd65efec664a5",
+  "core_commit": "86573f75e6564a2829df50bf49185330447a81dc",
   "roots": [
     "jq",
     "abseil",
@@ -743,7 +743,6 @@
     "edencommon",
     "esbuild",
     "fb303",
-    "fbthrift",
     "fish",
     "git-delta",
     "gonzo",
@@ -761,6 +760,7 @@
     "mise",
     "node",
     "oci-cli",
+    "onnx",
     "openclaw-cli",
     "opencode",
     "pipx",
@@ -771,7 +771,6 @@
     "rust",
     "rustscan",
     "starship",
-    "wangle",
     "watchman",
     "xan"
   ]
