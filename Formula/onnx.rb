@@ -107,7 +107,7 @@ class Onnx < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "a2e27f3f7c78263c27f4b804be9e82f107e0489d496727f1b9499f4faa6d4d4e"
+    sha256 cellar: :any, tahoe: "ba795aa45c25e76b7724e5439ecd7c116a0159fb570f20e933431b57361eeb42"
   end
 
 end

@@ -18,7 +18,7 @@ class Openjph < Formula
 
   # Find Threads in the installed CMake config as targets now link it publicly
   patch do
-    url "https://github.com/daeho-ro/OpenJPH/commit/3dfa201688b96f3b5dab3057bce89975ba7f2ad5.patch?full_index=1"
+    url "https://github.com/aous72/OpenJPH/commit/3dfa201688b96f3b5dab3057bce89975ba7f2ad5.patch?full_index=1"
     sha256 "7cfd6ff20a8e86fa17a60132d3c1cacc7bd2c97d6b229cf26d4482488a1374c7"
     type :unofficial
     resolves "https://github.com/aous72/OpenJPH/pull/420"
@@ -47,7 +47,7 @@ class Openjph < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "c95b2dd70b685750729e669ca0df634378f08aa932393c650c01f1e35d037796"
+    sha256 cellar: :any, tahoe: "be2833595ce41e43f14c84ec8d21a4b04221069deea9b17ab3e37fa0ccc302b9"
   end
 
 end

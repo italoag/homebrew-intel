@@ -1,8 +1,8 @@
 {
   "tap": "italoag/intel",
-  "fingerprint": "d71417725de86b4dd2b20b46154b3fddfb80be74b85f1f876ccaefbd9c515ab9",
+  "fingerprint": "2d6046b59e08674ebb790900bb6323c144b5bf94c5ce82c6cf5d4d5a7cb2cde7",
   "tag": "tahoe-bottles",
-  "core_commit": "86573f75e6564a2829df50bf49185330447a81dc",
+  "core_commit": "cd48aced257a14dcfba6edeace0dad33bd9c8773",
   "roots": [
     "jq",
     "abseil",
@@ -740,9 +740,7 @@
     "dart-sass",
     "dart-sdk",
     "dartaotruntime",
-    "edencommon",
     "esbuild",
-    "fb303",
     "fish",
     "git-delta",
     "gonzo",
@@ -760,7 +758,6 @@
     "mise",
     "node",
     "oci-cli",
-    "onnx",
     "openclaw-cli",
     "opencode",
     "pipx",
