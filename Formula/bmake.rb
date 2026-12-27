@@ -1,8 +1,8 @@
 class Bmake < Formula
   desc "Portable version of NetBSD make(1)"
   homepage "https://www.crufty.net/help/sjg/bmake.html"
-  url "https://www.crufty.net/ftp/pub/sjg/bmake-20261212.tar.gz"
-  sha256 "a28f0b96120463a00cc6760a9d7b3bda312ba7ef7bf94d745d01ede6e7477bb9"
+  url "https://www.crufty.net/ftp/pub/sjg/bmake-20261221.tar.gz"
+  sha256 "3301026c2f53ae5546d2fb6eb1edc01237c6513d30aaa61e3ba263a65ca665da"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -46,7 +46,7 @@ class Bmake < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "9ff04fdfece7ef3fc2fe93a8dce976a994133fad9527c53dc15afb687a1a8dc3"
+    sha256 tahoe: "9ae4b5f0356f7c4859df68c5ba174accea2927d9d507c71583af69acf4ab298f"
   end
 
 end
