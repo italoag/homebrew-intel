@@ -69,7 +69,7 @@ class Unbound < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "0504b0fe13fe8343ae53b422213c0b960b9e07f8801e4e349b0deef2d89c1086"
+    sha256 tahoe: "e25f81ded041e6b64da876023c6097bd6edda956f0b2f1a6d1dd7928f8a04789"
   end
 
 end

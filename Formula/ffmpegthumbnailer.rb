@@ -36,5 +36,4 @@ class Ffmpegthumbnailer < Formula
     system bin/"ffmpegthumbnailer", "-i", "v.mp4", "-o", "out.jpg"
     assert_path_exists testpath/"out.jpg", "Failed to create thumbnail!"
   end
-
 end

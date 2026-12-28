@@ -1,10 +1,10 @@
 class Lz4 < Formula
   desc "Extremely Fast Compression algorithm"
   homepage "https://lz4.github.io/lz4/"
-  url "https://github.com/lz4/lz4/archive/refs/tags/v1.11.1.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/lz4-1.11.1.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/legacy/lz4-1.11.1.tar.gz"
-  sha256 "683fed08a844ad012196381e40badf80c0bbe4962959761416d41c9e67d77ec7"
+  url "https://github.com/lz4/lz4/archive/refs/tags/v1.12.0.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/lz4-1.12.0.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/legacy/lz4-1.12.0.tar.gz"
+  sha256 "90da509d3f0e5d4c6457ab1046a32c986a8e0785ab899086df1cffbcc2220954"
   license "BSD-2-Clause"
   compatibility_version 1
   head "https://github.com/lz4/lz4.git", branch: "dev"
@@ -49,7 +49,7 @@ class Lz4 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "7824ee29ede167d90ed84b16f388d83a31ef07f6bdebf871fb2e31c17795f4b3"
+    sha256 cellar: :any, tahoe: "5ec78f63be6d83259143756155f7a3aeb9f89c63c03902e985068c95225c7032"
   end
 
 end

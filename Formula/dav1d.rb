@@ -34,5 +34,4 @@ class Dav1d < Formula
     assert_path_exists (testpath/"00000000.md5")
     assert_match "0b31f7ae90dfa22cefe0f2a1ad97c620", (testpath/"00000000.md5").read
   end
-
 end

@@ -37,13 +37,14 @@ class Libepoxy < Formula
   uses_from_macos "italoag/intel/python@3.15" => :build
 
   on_linux do
-    depends_on "freeglut"
+    depends_on "italoag/intel/libx11" => :build
+    depends_on "libglvnd" => :no_linkage # dlopen-ed
   end
 
   deny_network_access!
 
   def install
-    system "meson", "setup", "build", *std_meson_args
+    system "meson", "setup", "build", "-Dtests=false", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
   end

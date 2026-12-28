@@ -41,7 +41,7 @@ class Libevent < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "fc62c0b93b7ec6f7051380a4573ec58abb17ae55235f5b84949088e26625d89f"
+    sha256 cellar: :any, tahoe: "c75ccb4e3978a1e462200929a7a0d8851e5fe88e5f80dd378b9a6cd91e8649b1"
   end
 
 end
