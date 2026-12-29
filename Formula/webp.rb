@@ -43,7 +43,7 @@ class Webp < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "08c07e08f691a14d7a39ef6fcc6b2be76ecf5919b96e5243da682abab02f1bd8"
+    sha256 cellar: :any, tahoe: "3d63c2b7f806199968fadc9dcbbd2f34d09e1908d6b251a8423e1cbc09450021"
   end
 
 end

@@ -68,11 +68,12 @@ class Fontconfig < Formula
   end
 
   post_install_steps do
-    run "fc-cache", args: ["--force", "--really-force", "--verbose"], base: :bin
+    # Clear the caches instead of using `--force`, which adds a two second sleep
+    remove "cache/fontconfig/*.cache-*", base: :var
+    run "fc-cache", args: ["--verbose"], base: :bin
   end
 
   test do
     system bin/"fc-list"
   end
-
 end

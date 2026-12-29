@@ -21,8 +21,6 @@ class Czkawka < Formula
   depends_on "italoag/intel/pkgconf"
   depends_on "italoag/intel/webp-pixbuf-loader"
 
-  uses_from_macos "bzip2"
-
   on_macos do
     depends_on "italoag/intel/gettext"
     depends_on "italoag/intel/graphene"

@@ -41,7 +41,7 @@ class Libpng < Formula
     system "make", "install"
 
     # Avoid rebuilds of dependants that hardcode this path.
-    inreplace lib/"pkgconfig/libpng.pc", prefix, opt_prefix
+    inreplace [bin/"libpng-config", lib/"pkgconfig/libpng.pc"].map(&:realpath), prefix, opt_prefix
   end
 
   test do
@@ -61,7 +61,7 @@ class Libpng < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "543631f3460510ad6d07fc27d9f70966db818650ffc867069d06a5cd262190df"
+    sha256 cellar: :any, tahoe: "52fd087508982812d8d7971daa357413ec9e5e99114f231cfb1746b764404c3f"
   end
 
 end

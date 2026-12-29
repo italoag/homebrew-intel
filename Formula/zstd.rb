@@ -69,7 +69,7 @@ class Zstd < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "d110e64f1173e2c24e7439ca3b3d7585c198b67ccbb341c04ff65370fa1b576d"
+    sha256 cellar: :any, tahoe: "adca854a4476fd4e03129c6b2e569e94a66cf84ab3f2987fa241359ee0af8921"
   end
 
 end
