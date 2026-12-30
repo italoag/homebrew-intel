@@ -1476,6 +1476,23 @@ def load_plan():
     raise RuntimeError('plan.json ausente no release; execute o job plan primeiro.')
 
 
+def apply_local_formula_overrides():
+    # .work/formula-overrides/<short>.rb substitui a fórmula do plano somente
+    # no builder local. Serve para toolchain de build já instalada (rust/llvm)
+    # quando ela é build-only do alvo: o fingerprint runtime do bottle não a
+    # carrega, mas o brew --build-bottle exigiria a versão mais nova mesmo assim.
+    # Não vale no CI: overrides são uma decisão explícita da máquina que valida
+    # o artefato com postinstall/test/linkage antes de publicar.
+    override_dir = WORK / 'formula-overrides'
+    if not override_dir.is_dir():
+        return
+    formula_dir = TAP_ROOT / 'Formula'
+    for source in sorted(override_dir.glob('*.rb')):
+        target = formula_dir / source.name
+        target.write_text(source.read_text())
+        print('Override local de fórmula:', source.stem, flush=True)
+
+
 def write_formula_dir(plan_data):
     formula_dir = TAP_ROOT / 'Formula'
     formula_dir.mkdir(exist_ok=True)
@@ -1871,6 +1888,8 @@ def build_shard(idx, local=False):
     asset_names = {asset['name'] for asset in assets}
     done = combined_manifest(release, assets, fps=fps)
     write_formula_dir(plan_data)
+    if local:
+        apply_local_formula_overrides()
     # Sanitiza .rb promovidos cujo bottle aponta para asset ausente no release
     # (órfão de publish anterior ou dep que outro shard ainda não publicou):
     # sem o bloco bottle o brew compila da fonte em vez de falhar no 404 — e

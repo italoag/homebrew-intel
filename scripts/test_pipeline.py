@@ -1117,6 +1117,22 @@ class LocalModeTests(unittest.TestCase):
             self.assertEqual(p.local_rebuild_targets(), set())
 
 
+    def test_local_formula_override_rewrites_only_named_formula(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            work = root / '.work'
+            tap = root / 'tap'
+            (work / 'formula-overrides').mkdir(parents=True)
+            (tap / 'Formula').mkdir(parents=True)
+            (work / 'formula-overrides' / 'rust.rb').write_text('class Rust < Formula\nend\n')
+            (tap / 'Formula' / 'rust.rb').write_text('atual')
+            (tap / 'Formula' / 'node.rb').write_text('intacto')
+            with patch.object(p, 'WORK', work), patch.object(p, 'TAP_ROOT', tap):
+                p.apply_local_formula_overrides()
+            self.assertEqual((tap / 'Formula' / 'rust.rb').read_text(),
+                             'class Rust < Formula\nend\n')
+            self.assertEqual((tap / 'Formula' / 'node.rb').read_text(), 'intacto')
+
     def test_forced_file_members_reads_rebuild_txt(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
