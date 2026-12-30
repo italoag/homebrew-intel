@@ -425,7 +425,7 @@ end
             def info_by_name(ref):
                 short = ref.split('/')[-1]
                 return {'full_name': short, 'bottle': {}, 'aliases': [], 'oldnames': []}
-            def deps_by_name(ref):
+            def deps_by_name(ref, annotate=False):
                 return ['openjdk'] if ref.endswith('gradle') else []
             with patch.object(p, 'ROOT', root), \
                  patch.object(p, 'formula_info', side_effect=info_by_name), \
@@ -741,6 +741,121 @@ class SingleOwnerBuildTests(unittest.TestCase):
                          {'openssl': 'o2', 'jq': 'j1'}, owner2)
         self.assertNotEqual(a['jq'], b['jq'])
 
+    def test_annotated_build_and_test_deps_stay_out_of_runtime_graph(self):
+        # rust/asciidoctor são necessários para compilar/testar ripgrep, mas o
+        # binário instalado linka só em pcre2; o fp não pode cascatear neles.
+        def info_by_name(ref):
+            short = ref.split('/')[-1]
+            return {'full_name': short, 'bottle': {}, 'aliases': [], 'oldnames': []}
+        values = {
+            'homebrew/core/ripgrep': ['pcre2', 'rust [build]',
+                                      'asciidoctor [test]'],
+        }
+        def deps_by_name(ref, annotate=False):
+            return values.get(ref, [])
+        with patch.object(p, 'formula_info', side_effect=info_by_name),              patch.object(p, 'deps', side_effect=deps_by_name),              patch.object(p, 'run', return_value='class Ripgrep < Formula\nend\n'):
+            graph, sources, reusable, aux = p.build_graph(['ripgrep'], set())
+        self.assertEqual(graph['ripgrep'], ['pcre2', 'rust', 'asciidoctor'])
+        self.assertEqual(aux['runtime_graph']['ripgrep'], ['pcre2'])
+
+    def test_split_annotated_dep_accepts_multiple_tag_suffixes(self):
+        self.assertEqual(p.split_annotated_dep('python@3.15 [build] [test]'),
+                         ('python@3.15', {'build', 'test'}))
+        self.assertEqual(p.split_annotated_dep('rust [build]'),
+                         ('rust', {'build'}))
+        self.assertEqual(p.split_annotated_dep('openssl@4'),
+                         ('openssl@4', set()))
+
+    def test_build_only_chain_does_not_invalidate_dependent_fp(self):
+        # Caso real: rust linka llvm, mas node usa rust apenas no build. Um
+        # bump de llvm muda o fp do rust, não o do node.
+        order = ['llvm', 'rust', 'node']
+        graph = {'llvm': [], 'rust': ['llvm'], 'node': ['rust']}
+        runtime = {'llvm': [], 'rust': ['llvm'], 'node': []}
+        owner = {name: name for name in order}
+        base_sources = {'llvm': 'llvm-old', 'rust': 'rust-src', 'node': 'node-src'}
+        bumped_sources = {**base_sources, 'llvm': 'llvm-new'}
+        base = p.member_fps(order, graph, base_sources, owner,
+                            runtime_graph=runtime)
+        bumped = p.member_fps(order, graph, bumped_sources, owner,
+                              runtime_graph=runtime)
+        self.assertNotEqual(base['rust'], bumped['rust'])
+        self.assertEqual(base['node'], bumped['node'])
+
+    def test_migration_certifies_dependent_when_only_build_chain_changed(self):
+        # O fp antigo do node foi calculado com rust/llvm antigos. Como rust é
+        # build-only para node e a dep runtime openssl continua válida, a prova
+        # de hash legado pode reendereçar o checkpoint sem recompilar.
+        order = ['llvm', 'openssl', 'rust', 'node']
+        graph = {'llvm': [], 'openssl': [], 'rust': ['llvm'],
+                 'node': ['rust', 'openssl']}
+        runtime = {'llvm': [], 'openssl': [], 'rust': ['llvm'],
+                   'node': ['openssl']}
+        owner = {name: name for name in order}
+        old_sources = {'llvm': 'llvm-old', 'openssl': 'openssl-src',
+                       'rust': 'rust-src', 'node': 'node-src'}
+        current_sources = {**old_sources, 'llvm': 'llvm-new'}
+        old_fp = p.member_fps(order, graph, old_sources, owner)
+        current_fp = p.member_fps(order, graph, current_sources, owner,
+                                  runtime_graph=runtime)
+        table = {name: {'fp': old_fp[name]} for name in order}
+        safe = p.migration_safe_fps(
+            order, graph, runtime, current_sources, current_sources,
+            current_sources, owner, {}, current_fp,
+            [('manifest.json', table)])
+        self.assertIn(old_fp['node'], safe['node'])
+        self.assertNotIn(old_fp['rust'], safe.get('rust', ()))
+        self.assertIn(old_fp['openssl'], safe['openssl'])
+
+    def test_migration_rejects_dependent_when_runtime_dep_changed(self):
+        # Mesma reconstrução de hash, mas openssl (runtime de node) mudou:
+        # certificar herdaria ABI potencialmente errada, então rebuilda.
+        order = ['openssl', 'node']
+        graph = {'openssl': [], 'node': ['openssl']}
+        runtime = graph
+        owner = {name: name for name in order}
+        old_sources = {'openssl': 'openssl-old', 'node': 'node-src'}
+        current_sources = {'openssl': 'openssl-new', 'node': 'node-src'}
+        old_fp = p.member_fps(order, graph, old_sources, owner)
+        current_fp = p.member_fps(order, graph, current_sources, owner,
+                                  runtime_graph=runtime)
+        table = {name: {'fp': old_fp[name]} for name in order}
+        safe = p.migration_safe_fps(
+            order, graph, runtime, current_sources, current_sources,
+            current_sources, owner, {}, current_fp,
+            [('manifest.json', table)])
+        self.assertNotIn(old_fp['node'], safe.get('node', ()))
+        self.assertNotIn(old_fp['openssl'], safe.get('openssl', ()))
+
+    def test_migration_uses_the_valid_runtime_checkpoint_not_just_any(self):
+        # openssl tem um checkpoint velho (com o qual node foi construído) e um
+        # novo válido. A presença do novo não certifica o artefato antigo: o
+        # hash do node referencia exatamente o checkpoint velho.
+        order = ['openssl', 'node']
+        graph = {'openssl': [], 'node': ['openssl']}
+        runtime = graph
+        owner = {name: name for name in order}
+        old_sources = {'openssl': 'openssl-old', 'node': 'node-src'}
+        current_sources = {'openssl': 'openssl-new', 'node': 'node-src'}
+        old_fp = p.member_fps(order, graph, old_sources, owner)
+        legacy_now = p.member_fps(order, graph, current_sources, owner)
+        current_fp = p.member_fps(order, graph, current_sources, owner,
+                                  runtime_graph=runtime)
+        table = {
+            # O checkpoint novo prova que existe UM openssl válido, mas não foi
+            # com ele que este node antigo foi construído.
+            'openssl': {'fp': legacy_now['openssl']},
+            'node': {'fp': old_fp['node']},
+        }
+        # O checkpoint velho aparece em um fragmento antigo e poderia completar
+        # a combinação de hash se a busca não filtrasse deps runtime.
+        tables = [('manifest.json', table),
+                  ('manifest-0.json', {'openssl': {'fp': old_fp['openssl']}})]
+        safe = p.migration_safe_fps(
+            order, graph, runtime, current_sources, current_sources,
+            current_sources, owner, {}, current_fp, tables)
+        self.assertNotIn(old_fp['node'], safe.get('node', ()))
+
     def test_exact_fp_allows_bottle_when_version_is_not_derived(self):
         # Algumas fórmulas (aom, re2, dart-sdk) não expõem versão parseável do
         # URL. O fp do plan ainda prova que o asset publicado é o conteúdo atual.
@@ -794,6 +909,12 @@ class SingleOwnerBuildTests(unittest.TestCase):
                 p.install_missing_deps('u/intel/target', 'u/intel', {}, {'id': 1},
                                        {'llvm'}, time.monotonic() + 600)
         self.assertEqual(wait.call_args.kwargs['timeout'], 0)
+
+    def test_node_is_dedicated_local_build_not_ci(self):
+        # node já consumiu o limite inteiro de 6h do shard; deixá-lo no CI
+        # duplicaria trabalho com o builder local pedido pelo usuário.
+        self.assertIn('node', p.CI_UNBUILDABLE)
+        self.assertIn('llvm', p.CI_UNBUILDABLE)
 
     def test_wait_for_publish_rejects_asset_from_previous_version(self):
         # Bump do llvm 23.1.6 -> 23.1.7: o asset velho não pode autorizar
@@ -1070,6 +1191,27 @@ class LocalModeTests(unittest.TestCase):
                     tap = parent / 'homebrew-intel'
                     self.assertFalse(tap.is_symlink())
                     self.assertEqual((tap / 'marker').read_text(), 'clone')
+
+    def test_release_assets_uses_short_cache_and_upload_invalidates_it(self):
+        # Cada listagem custa ~10 páginas no release atual; repetir isso por
+        # membro/shard foi o que esgotou o rate limit da instalação.
+        p._release_assets_cache.clear()
+        def fake_api(path, data=None, binary=False, method=None):
+            if '&page=' in path:
+                page = int(path.split('&page=', 1)[1])
+                return [{'name': 'a'}] if page == 1 else []
+            return {'name': 'uploaded'}
+        with tempfile.TemporaryDirectory() as tmp,              patch.object(p, 'repo', return_value='u/homebrew-intel'),              patch.object(p.time, 'monotonic', return_value=100.0),              patch.object(p, 'api', side_effect=fake_api) as api:
+            self.assertEqual(p.release_assets(1), [{'name': 'a'}])
+            self.assertEqual(p.release_assets(1), [{'name': 'a'}])
+            # Duas chamadas de listagem (page=1/page=2), não quatro.
+            self.assertEqual(api.call_count, 2)
+            path = Path(tmp) / 'x'
+            path.write_text('x')
+            p.upload_asset(1, path)
+            self.assertNotIn(1, p._release_assets_cache)
+        p._release_assets_cache.clear()
+
 
 
 if __name__ == '__main__':

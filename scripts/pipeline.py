@@ -15,6 +15,7 @@ publicado sobrevive a timeout/falha, e a run seguinte refaz só o que falta.
 import atexit
 import functools
 import hashlib
+import heapq
 import http.client
 import json
 import os
@@ -54,11 +55,11 @@ HEAVY = (('llvm', 40), ('lld', 40), ('rust', 45), ('openjdk', 35), ('gcc', 30),
 BUILD_TOOLS = {'pkgconf', 'pkg-config', 'cmake', 'ninja', 'meson', 'autoconf',
                'automake', 'libtool', 'm4'}
 # Membros que não cabem no limite de 6h do job: o llvm do core é um PGO de
-# três estágios (~10h nesta classe de hardware) e morre sempre no timeout,
-# queimando o runner inteiro sem publicar nada. O shard do CI não os tenta;
+# três estágios (~10h nesta classe de hardware) e node já morreu no timeout em
+# make install depois de horas de fila/compilação. O shard do CI não os tenta;
 # eles saem no builder dedicado (modo local). O bottle já publicado continua
 # servindo: wait_for_publish adota pelo asset, sem olhar o fingerprint.
-CI_UNBUILDABLE = {'llvm'}
+CI_UNBUILDABLE = {'llvm', 'node'}
 
 
 class Skipped(Exception):
@@ -238,11 +239,29 @@ def brew_update():
         retry('brew', 'update')
 
 
-def deps(name):
+def deps(name, annotate=False):
     # Dependências de teste fazem parte do fechamento para permitir brew test.
-    # --formula evita carregar cask homônimo (ex.: reviewdog/tap).
-    return run('brew', 'deps', '--formula', '--direct', '--full-name',
-               '--include-build', '--include-test', name, capture=True).split()
+    # --formula evita carregar cask homônimo (ex.: reviewdog/tap). --annotate
+    # marca [build]/[test] e permite separar o que afeta o binário instalado.
+    args = ['brew', 'deps', '--formula', '--direct', '--full-name',
+            '--include-build', '--include-test']
+    if annotate:
+        args.append('--annotate')
+    # Uma dependência por linha; com --annotate o sufixo "[build]" contém
+    # espaço e split() o separaria como se fosse outra dependência.
+    return run(*args, name, capture=True).splitlines()
+
+
+def split_annotated_dep(line):
+    # `brew deps --annotate` termina deps não-runtime com um ou mais sufixos:
+    # "python@3.15 [build]", "... [test]" ou "... [build] [test]". O nome de
+    # fórmula nunca contém espaço, então o primeiro token é sempre a dep.
+    match = re.fullmatch(r'([^\s]+)((?:\s+\[[^\]]+\])+)', line)
+    if not match:
+        return line, set()
+    tags = {tag for annotation in re.findall(r'\[([^\]]+)\]', match.group(2))
+            for tag in re.split(r'[\s,]+', annotation) if tag}
+    return match.group(1), tags
 
 
 def formula_info(name):
@@ -418,12 +437,30 @@ def release_for_tag(create=False):
                 'manifest.json registra o fingerprint publicado por fórmula.'})
 
 
+_release_assets_cache = {}
+# O release já passa de 900 assets (~10 páginas por listagem). Sem cache curto,
+# cada adoção/espera de dep em 5 shards repetia essa paginação e a run batia o
+# rate limit da instalação em ~1h. 5min é suficientemente fresco porque o pior
+# efeito de não enxergar um asset novo é adiar o membro; nunca compila duplicado.
+# Também cobre o loop de espera de 2min, que com TTL menor continuaria paginando.
+RELEASE_ASSETS_TTL = 300
+
+
+def invalidate_release_assets(release_id):
+    _release_assets_cache.pop(release_id, None)
+
+
 def release_assets(release_id):
+    now = time.monotonic()
+    cached = _release_assets_cache.get(release_id)
+    if cached and now - cached[0] < RELEASE_ASSETS_TTL:
+        return list(cached[1])
     assets, page = [], 1
     while True:
         batch = api(f'/repos/{repo()}/releases/{release_id}/assets'
                     f'?per_page=100&page={page}')
         if not batch:
+            _release_assets_cache[release_id] = (now, list(assets))
             return assets
         assets.extend(batch)
         page += 1
@@ -469,16 +506,22 @@ def upload_asset(release_id, path, name=None):
     endpoint = (f'/repos/{repo()}/releases/{release_id}/assets?name=' +
                 urllib.parse.quote(name))
     try:
-        return api(endpoint, path.read_bytes(), binary=True)
+        uploaded = api(endpoint, path.read_bytes(), binary=True)
+        invalidate_release_assets(release_id)
+        return uploaded
     except ApiError as err:
         if err.code != 422:
             raise
+    # 422 significa que o asset existe agora; ignora cache para achar o id real.
+    invalidate_release_assets(release_id)
     # Substitui asset de mesmo nome (versão anterior já substituída no manifesto).
     for asset in release_assets(release_id):
         if asset['name'] == name:
             api(f"/repos/{repo()}/releases/assets/{asset['id']}", method='DELETE')
             break
-    return api(endpoint, path.read_bytes(), binary=True)
+    uploaded = api(endpoint, path.read_bytes(), binary=True)
+    invalidate_release_assets(release_id)
+    return uploaded
 
 
 def load_manifest(release):
@@ -788,7 +831,8 @@ def restore_tap():
 
 def build_graph(roots, external_taps):
     graph, sources, reusable = {}, {}, {}
-    aux = {'aliases': {}, 'renames': {}, 'frozen': [], 'skipped': []}
+    aux = {'aliases': {}, 'renames': {}, 'frozen': [], 'skipped': [],
+           'runtime_graph': {}}
     pending = list(roots)
     while pending:
         name = pending.pop()
@@ -818,10 +862,19 @@ def build_graph(roots, external_taps):
         if info['full_name'].removeprefix('homebrew/core/') != name:
             raise RuntimeError('Use nome canônico em vez de alias: ' + name)
         subs = dep_substitutions()
-        discovered = [canonical(substitute_dep(dep, subs), external_taps)
-                      for dep in deps(full_ref)]
+        discovered, runtime = [], []
+        for raw in deps(full_ref, annotate=True):
+            dep, tags = split_annotated_dep(raw)
+            resolved = canonical(substitute_dep(dep, subs), external_taps)
+            discovered.append(resolved)
+            # Só deps presentes no binário instalado entram no fingerprint:
+            # compiladores/geradores (rust, python, go) e deps de teste não
+            # invalidam um bottle que continua linkando exatamente igual.
+            if not tags & {'build', 'test'}:
+                runtime.append(resolved)
         injected = [canonical(dep, external_taps) for dep in extra_deps(name)]
         graph[name] = list(dict.fromkeys(discovered + injected))
+        aux['runtime_graph'][name] = list(dict.fromkeys(runtime + injected))
         sources[name] = run('brew', 'cat', '--formula', full_ref, capture=True)
         # arm64-only upstream (openjdk 27 largou Intel): o install recusa no
         # runner x86_64; o info JSON nem expõe o requisito, só a fonte.
@@ -867,36 +920,184 @@ def owners(order):
     return file_owner, dropped
 
 
-def member_fps(order, graph, sources, file_owner, patch_shas=None,
-               ignore_build_tools=True):
-    # Fingerprint por fórmula: fonte UPSTREAM (invariante a mudanças de
-    # normalização nossas) + patches embutidos + fingerprint das deps, para que
-    # mudança em uma dependência invalide os dependentes em cascata. O subgrafo
-    # de donos tem ordem própria: uma dep descartada resolve para o dono core,
-    # que pode aparecer depois em order.
-    # Ferramentas de build ficam de fora (ignore_build_tools): entram no grafo
-    # de quase tudo, mas não mudam o binário produzido. Incluí-las fazia um
-    # bump de patch do pkgconf invalidar 160 fórmulas — inclusive o llvm, que
-    # não cabe no orçamento de 6h e queimava um runner por run sem publicar.
-    patch_shas = patch_shas or {}
+def fingerprint_graph(order, graph, file_owner, ignore_build_tools=True):
+    # Subgrafo de donos: uma dep descartada resolve para o dono core, que pode
+    # aparecer depois em order. Ferramentas clássicas de build ficam de fora:
+    # entram no grafo de quase tudo e um bump de patch do pkgconf invalidava
+    # 160 fórmulas — inclusive o llvm, que não cabe no orçamento de 6h.
     owner_names = [name for name in order if file_owner[short_name(name)] == name]
-    ograph = {name: {file_owner[short_name(dep)] for dep in graph[name]
+    ograph = {name: {file_owner[short_name(dep)] for dep in graph.get(name, [])
                      if file_owner[short_name(dep)] != name}
               for name in owner_names}
     if ignore_build_tools:
         ograph = {name: {dep for dep in deps if short_name(dep) not in BUILD_TOOLS}
                   for name, deps in ograph.items()}
+    return owner_names, ograph
+
+
+def member_fp_digest(source, dep_fps, patch_shas, name):
+    # Sem o termo quando não há patch: preserva o fp de quem já publicou.
+    payload = source + json.dumps(sorted(dep_fps)) + (
+        json.dumps(patch_shas[name], sort_keys=True) if name in patch_shas else '')
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
+def member_fps(order, graph, sources, file_owner, patch_shas=None,
+               ignore_build_tools=True, runtime_graph=None):
+    # Fingerprint por fórmula: fonte UPSTREAM (invariante a mudanças de
+    # normalização nossas) + patches embutidos + fingerprint das deps de
+    # RUNTIME, para que mudança de ABI/biblioteca invalide dependentes em
+    # cascata. Deps exclusivas de build/test (rust/python/go gerando ou
+    # compilando o binário) ficam fora: o artefato instalado não linka nelas e
+    # continua validado por brew test/linkage. O grafo completo segue mandando
+    # no particionamento e na instalação; aqui ele é só o fallback legado.
+    patch_shas = patch_shas or {}
+    cascade = graph if runtime_graph is None else runtime_graph
+    owner_names, ograph = fingerprint_graph(
+        order, cascade, file_owner, ignore_build_tools)
     fps = {}
     for name in topo(owner_names, ograph):
-        dep_fps = sorted(fps[dep] for dep in ograph[name])
-        # Sem o termo quando não há patch: preserva o fp de quem já publicou.
-        payload = sources[name] + json.dumps(dep_fps) + (
-            json.dumps(patch_shas[name], sort_keys=True) if name in patch_shas else '')
-        fps[name] = hashlib.sha256(payload.encode()).hexdigest()
+        fps[name] = member_fp_digest(
+            sources[name], [fps[dep] for dep in ograph[name]], patch_shas, name)
     for name in order:
         if file_owner[short_name(name)] != name:
             fps[name] = fps[file_owner[short_name(name)]]
     return fps
+
+
+def legacy_fp_variants(order, graph, sources, legacy_norm, normalized,
+                       file_owner, patch_shas):
+    # Formatos de fingerprint que já publicaram checkpoints. O primeiro é o
+    # predecessor imediato do fp runtime-aware; os outros cobrem migrações
+    # anteriores do pipeline (fonte normalizada e/ou build tools incluídas).
+    specs = [
+        ('upstream-all-deps', sources, patch_shas, True),
+        ('normalized-legacy', legacy_norm, {}, True),
+        ('normalized-with-build-tools', normalized, patch_shas, False),
+    ]
+    variants = []
+    for label, source_map, patches, ignore_tools in specs:
+        owner_names, ograph = fingerprint_graph(
+            order, graph, file_owner, ignore_tools)
+        variants.append({
+            'label': label,
+            'sources': source_map,
+            'patches': patches,
+            'ignore_tools': ignore_tools,
+            'owner_names': owner_names,
+            'ograph': ograph,
+            'fps': member_fps(order, graph, source_map, file_owner, patches,
+                              ignore_build_tools=ignore_tools),
+        })
+    return variants
+
+
+def reconstructs_legacy_fp(name, target, variant, known_fps, safe_fps,
+                           runtime_deps, max_attempts=2000):
+    # Prova conservadora: o hash só confere se a fonte/patches atuais e uma
+    # combinação de fps de deps publicadas forem exatamente os usados no bottle.
+    # Build deps podem estar velhas sem problema; deps de runtime são filtradas
+    # depois pela validade em cascata. Busca best-first prioriza fps atuais e
+    # fps já comprovados; falhar a busca só causa rebuild, nunca falso positivo.
+    deps = sorted(variant['ograph'][name])
+    choices, penalties = [], []
+    for dep in deps:
+        values = known_fps.get(dep) or []
+        if dep in runtime_deps:
+            # Não basta a dep ter algum checkpoint válido em outro fragmento:
+            # o hash do dependente precisa ter sido calculado exatamente com um
+            # desses checkpoints. Um valor antigo da mesma dep representa outra
+            # ABI e não pode certificar o artefato.
+            values = [fp_value for fp_value in values
+                      if fp_value in safe_fps.get(dep, ())]
+        if not values:
+            return False
+        def priority(fp_value):
+            if fp_value == variant['fps'].get(dep):
+                rank = 0
+            elif fp_value in safe_fps.get(dep, ()):  # runtime-validado
+                rank = 1
+            else:
+                rank = 2
+            return rank
+        ranked = sorted(dict.fromkeys(values),
+                        key=lambda fp_value: (priority(fp_value), fp_value))[:6]
+        choices.append(ranked)
+        penalties.append([priority(fp_value) for fp_value in ranked])
+    def digest(indices):
+        dep_fps = [choices[i][indices[i]] for i in range(len(deps))]
+        return member_fp_digest(variant['sources'][name], dep_fps,
+                                variant['patches'], name)
+    if not deps:
+        return digest(()) == target
+    start = (0,) * len(deps)
+    heap = [(0, start)]
+    seen, attempts = set(), 0
+    while heap and attempts < max_attempts:
+        _, indices = heapq.heappop(heap)
+        if indices in seen:
+            continue
+        seen.add(indices)
+        attempts += 1
+        if digest(indices) == target:
+            return True
+        for pos in range(len(deps)):
+            if indices[pos] + 1 >= len(choices[pos]):
+                continue
+            nxt = list(indices)
+            nxt[pos] += 1
+            nxt = tuple(nxt)
+            if nxt not in seen:
+                penalty = sum(penalties[i][nxt[i]] for i in range(len(deps)))
+                heapq.heappush(heap, (penalty, nxt))
+    return False
+
+
+def migration_safe_fps(order, graph, runtime_graph, sources, legacy_norm,
+                       normalized, file_owner, patch_shas, fps, tables):
+    # fingerprints antigos que podem ser reendereçados para o fp runtime-aware
+    # sem rebuild. Um fp é seguro quando (a) ainda confere no formato legado
+    # atual ou (b) reconstruímos o hash publicado a partir dos checkpoints das
+    # deps — e todas as deps de runtime já foram comprovadas válidas. O critério
+    # é intencionalmente incompleto: falso negativo só reconstrói; falso
+    # positivo certificaria ABI errada, então é inaceitável.
+    variants = legacy_fp_variants(order, graph, sources, legacy_norm, normalized,
+                                  file_owner, patch_shas)
+    owner_names, runtime_ograph = fingerprint_graph(
+        order, runtime_graph, file_owner, True)
+    owner_by_short = {short_name(name): name for name in owner_names}
+    known_fps = {name: [] for name in owner_names}
+    for _, table in tables:
+        for short, entry in table.items():
+            owner = owner_by_short.get(short)
+            fp_value = (entry or {}).get('fp') if isinstance(entry, dict) else None
+            if owner and fp_value and fp_value not in known_fps[owner]:
+                known_fps[owner].append(fp_value)
+    safe_fps, runtime_valid = {}, {}
+    for name in topo(owner_names, runtime_ograph):
+        published = known_fps.get(name, [])
+        safe = set()
+        # O fp novo já estar publicado também comprova a entrada; não migra,
+        # mas permite que dependentes migrem em cascata.
+        exact_current = fps[name] in published
+        for variant in variants:
+            current = variant['fps'][name]
+            safe.update(fp_value for fp_value in published if fp_value == current)
+        for fp_value in published:
+            if fp_value in safe or fp_value == fps[name]:
+                continue
+            runtime_deps_ok = all(runtime_valid.get(dep, False)
+                                  for dep in runtime_ograph[name])
+            if not runtime_deps_ok:
+                continue
+            if any(reconstructs_legacy_fp(name, fp_value, variant,
+                                          known_fps, safe_fps,
+                                          runtime_ograph[name])
+                   for variant in variants):
+                safe.add(fp_value)
+        safe_fps[name] = safe
+        runtime_valid[name] = exact_current or bool(safe)
+    return safe_fps
 
 
 def graft_bottle_block(normalized, promoted):
@@ -1082,10 +1283,13 @@ def plan():
                 print(f'Fórmula {reason} upstream; fora do plano: {name}',
                       flush=True)
                 skipped.add(name)
+    runtime_graph = aux.get('runtime_graph') or {}
     if skipped:
         roots = [r for r in roots if r not in skipped]
         graph = {n: [d for d in ds if d not in skipped]
                  for n, ds in graph.items() if n not in skipped}
+        runtime_graph = {n: [d for d in ds if d not in skipped]
+                         for n, ds in runtime_graph.items() if n not in skipped}
     if aux.get('deprecated'):
         print('Aviso: deprecated upstream: ' + ', '.join(sorted(aux['deprecated'])),
               flush=True)
@@ -1132,7 +1336,8 @@ def plan():
     # Principal + fragmentos: os fragmentos são o checkpoint de cada shard e
     # valem mesmo quando um publish falha em consolidar — só o manifesto
     # principal deixaria membros publicados como pendentes e os rebuildaria.
-    fps = member_fps(order, graph, sources, file_owner, patch_shas)
+    fps = member_fps(order, graph, sources, file_owner, patch_shas,
+                     runtime_graph=runtime_graph)
     manifest = combined_manifest(release, fps=fps)
     # Membro congelado (origem sumiu): fp do manifesto preserva o bottle já
     # publicado; recalcular sobre o .rb local invalidaria e tentaria rebuild.
@@ -1146,20 +1351,15 @@ def plan():
         # o bottle já publicado continua válido e não precisa rebuild.
         legacy_norm = {n: transform(s, tap, set(graph), reusable[n])
                        for n, s in sources.items()}
-        # Dois fp legados: o da normalização antiga (deps curtas) e o que
-        # ainda contava ferramentas de build. Um bottle publicado sob
-        # qualquer um deles continua válido — só o fp é atualizado.
-        legacy_fps = member_fps(order, graph, legacy_norm, file_owner)
-        legacy_fps_tools = member_fps(order, graph, normalized, file_owner,
-                                      patch_shas, ignore_build_tools=False)
-        legacy_candidates = {name: {legacy_fps[name], legacy_fps_tools[name]}
-                             for name in order}
         tables = [('manifest.json', manifest)]
         for asset in release_assets(release['id']):
             if re.fullmatch(r'manifest-(?:\d+|local)\.json', asset['name']):
                 fetched = fetch_if_present(asset['browser_download_url'])
                 if fetched:
                     tables.append((asset['name'], json.loads(fetched)))
+        migration_safe = migration_safe_fps(
+            order, graph, runtime_graph, sources, legacy_norm, normalized,
+            file_owner, patch_shas, fps, tables)
         migrated = 0
         for asset_name, table in tables:
             dirty = False
@@ -1177,7 +1377,7 @@ def plan():
                 # removido) ficaram eternamente "publicados" com ABI quebrada.
                 # Mudança real de dep exige rebuild real; migração por versão
                 # escondia isso e o rebuild.txt virava remendo permanente.
-                if entry['fp'] in legacy_candidates[name]:
+                if entry['fp'] in migration_safe.get(name, ()):
                     table[short] = {**entry, 'fp': fps[name]}
                     migrated += 1
                     dirty = True
@@ -1188,6 +1388,10 @@ def plan():
         if migrated:
             print(f'{migrated} checkpoints migrados para o novo fingerprint',
                   flush=True)
+            # O merge inicial foi feito antes da migração e pode ter escolhido
+            # um fragmento antigo (o node 26.13 sombreava o 26.15). Recalcula
+            # já com os checkpoints reendereçados para o fp runtime-aware.
+            manifest = combined_manifest(release, fps=fps)
     assets = {asset['name'] for asset in release_assets(release['id'])}
     build_set = set()
     for name in order:
@@ -2018,6 +2222,7 @@ def publish():
             continue
         print('Removendo asset órfão:', name, flush=True)
         api(f"/repos/{repo()}/releases/assets/{asset['id']}", method='DELETE')
+        invalidate_release_assets(release['id'])
     manifest_path = WORK / 'manifest.json'
     manifest_path.parent.mkdir(exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True))
