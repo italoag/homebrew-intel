@@ -5,6 +5,7 @@ import io
 import json
 import os
 import subprocess
+import tarfile
 from pathlib import Path
 import tempfile
 import time
@@ -855,6 +856,147 @@ class SingleOwnerBuildTests(unittest.TestCase):
             order, graph, runtime, current_sources, current_sources,
             current_sources, owner, {}, current_fp, tables)
         self.assertNotIn(old_fp['node'], safe.get('node', ()))
+
+    def write_bottle_formula(self, archive, short, formula):
+        payload = formula.encode()
+        with tarfile.open(archive, 'w:gz') as tar:
+            member = tarfile.TarInfo(f'{short}/1.0/.brew/{short}.rb')
+            member.size = len(payload)
+            tar.addfile(member, io.BytesIO(payload))
+
+    def test_embedded_bottle_formula_extracts_the_build_time_source(self):
+        formula = 'class Ripgrep < Formula\n  url "https://e.org/rg.tar.gz"\nend\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp) / 'ripgrep.tar.gz'
+            self.write_bottle_formula(archive, 'ripgrep', formula)
+            self.assertEqual(p.embedded_bottle_formula(archive, 'ripgrep'),
+                             formula)
+            self.assertIsNone(p.embedded_bottle_formula(archive, 'ausente'))
+
+    def adoption_fixture(self, tmp, embedded_formula=None):
+        short = 'ripgrep'
+        formula = ('class Ripgrep < Formula\n'
+                   '  url "https://e.org/ripgrep-16.0.0.tar.gz"\n'
+                   'end\n')
+        asset = 'ripgrep-16.0.0.tahoe.bottle.tar.gz'
+        tap = Path(tmp) / 'tap'
+        (tap / 'Formula').mkdir(parents=True)
+        rb = tap / 'Formula' / 'ripgrep.rb'
+        rb.write_text(formula)
+        archive = Path(tmp) / 'orig.tar.gz'
+        self.write_bottle_formula(archive, short,
+                                  embedded_formula or formula)
+        bottle = ('  bottle do\n'
+                  '    root_url "https://github.com/u/homebrew-intel/releases/download/tahoe-bottles"\n'
+                  '    sha256 tahoe: "' + 'a' * 64 + '"\n'
+                  '  end\n')
+        promoted = formula.replace('end\n', bottle + 'end\n')
+        assets = [
+            {'name': asset, 'browser_download_url': 'asset-url', 'size': 1},
+            {'name': 'Formula-ripgrep.rb', 'browser_download_url': 'formula-url'},
+        ]
+        def fake_download(url, dest):
+            Path(dest).write_bytes(archive.read_bytes())
+            return dest
+        return {
+            'formula': formula, 'asset': asset, 'tap': tap, 'rb': rb,
+            'promoted': promoted, 'assets': assets,
+            'download': fake_download,
+        }
+
+    def test_same_version_bottle_is_adopted_only_after_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = self.adoption_fixture(tmp)
+            fragment = {}
+            with patch.object(p, 'TAP_ROOT', fx['tap']), \
+                 patch.object(p, 'WORK', Path(tmp) / 'work'), \
+                 patch.object(p, 'release_assets', return_value=fx['assets']), \
+                 patch.object(p, 'download', side_effect=fx['download']), \
+                 patch.object(p, 'fetch_if_present',
+                              return_value=fx['promoted'].encode()), \
+                 patch.object(p, 'cache_downloaded_bottle'), \
+                 patch.object(p, 'brew_install') as install, \
+                 patch.object(p, 'verify_poured'), \
+                 patch.object(p, 'has_test_block', return_value=False), \
+                 patch.object(p, 'run'), \
+                 patch.object(p, 'upload_asset') as upload:
+                adopted = p.try_adopt_published_bottle(
+                    'ripgrep', 0, 'u/intel', 'u/intel/ripgrep', 'ripgrep',
+                    {'id': 1}, fragment, {'ripgrep': 'fp-atual'},
+                    {'ripgrep': {'fp': 'fp-antigo', 'asset': fx['asset']}})
+            self.assertTrue(adopted)
+            self.assertEqual(fragment['ripgrep'],
+                             {'fp': 'fp-atual', 'asset': fx['asset']})
+            install.assert_called_once_with(
+                '--force-bottle', '--include-test', '--ignore-dependencies',
+                'u/intel/ripgrep')
+            upload.assert_called_once()
+            self.assertIn('bottle do', fx['rb'].read_text())
+
+    def test_same_version_bottle_is_rejected_when_embedded_source_differs(self):
+        old_formula = ('class Ripgrep < Formula\n'
+                       '  url "https://e.org/ripgrep-old.tar.gz"\n'
+                       'end\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = self.adoption_fixture(tmp, embedded_formula=old_formula)
+            with patch.object(p, 'TAP_ROOT', fx['tap']), \
+                 patch.object(p, 'WORK', Path(tmp) / 'work'), \
+                 patch.object(p, 'release_assets', return_value=fx['assets']), \
+                 patch.object(p, 'download', side_effect=fx['download']), \
+                 patch.object(p, 'brew_install') as install:
+                adopted = p.try_adopt_published_bottle(
+                    'ripgrep', 0, 'u/intel', 'u/intel/ripgrep', 'ripgrep',
+                    {'id': 1}, {}, {'ripgrep': 'fp-atual'},
+                    {'ripgrep': {'fp': 'fp-antigo', 'asset': fx['asset']}})
+            self.assertFalse(adopted)
+            install.assert_not_called()
+
+    def test_failed_adoption_validation_restores_source_for_real_build(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = self.adoption_fixture(tmp)
+            original = fx['rb'].read_text()
+            with patch.object(p, 'TAP_ROOT', fx['tap']), \
+                 patch.object(p, 'WORK', Path(tmp) / 'work'), \
+                 patch.object(p, 'release_assets', return_value=fx['assets']), \
+                 patch.object(p, 'download', side_effect=fx['download']), \
+                 patch.object(p, 'fetch_if_present',
+                              return_value=fx['promoted'].encode()), \
+                 patch.object(p, 'cache_downloaded_bottle'), \
+                 patch.object(p, 'brew_install',
+                              side_effect=subprocess.CalledProcessError(1, ['brew'])), \
+                 patch.object(p, 'has_test_block', return_value=False), \
+                 patch.object(p.subprocess, 'run') as uninstall:
+                adopted = p.try_adopt_published_bottle(
+                    'ripgrep', 0, 'u/intel', 'u/intel/ripgrep', 'ripgrep',
+                    {'id': 1}, {}, {'ripgrep': 'fp-atual'},
+                    {'ripgrep': {'fp': 'fp-antigo', 'asset': fx['asset']}})
+            self.assertFalse(adopted)
+            self.assertEqual(fx['rb'].read_text(), original)
+            uninstall.assert_called_once()
+
+    def test_file_patch_prevents_same_version_adoption(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = self.adoption_fixture(tmp)
+            patched = fx['formula'].replace(
+                'end\n', '  patch do\n    file "Patches/ripgrep/fix.diff"\n  end\nend\n')
+            fx['rb'].write_text(patched)
+            with patch.object(p, 'TAP_ROOT', fx['tap']), \
+                 patch.object(p, 'WORK', Path(tmp) / 'work'), \
+                 patch.object(p, 'download') as download:
+                adopted = p.try_adopt_published_bottle(
+                    'ripgrep', 0, 'u/intel', 'u/intel/ripgrep', 'ripgrep',
+                    {'id': 1}, {}, {'ripgrep': 'fp-atual'},
+                    {'ripgrep': {'fp': 'fp-antigo', 'asset': fx['asset']}})
+            self.assertFalse(adopted)
+            download.assert_not_called()
+
+    def test_write_aux_files_uses_generated_tap_root_not_the_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tap = Path(tmp)
+            with patch.object(p, 'TAP_ROOT', tap):
+                p.write_aux_files({}, {'old-name': 'new-name'})
+            self.assertEqual(json.loads((tap / 'formula_renames.json').read_text()),
+                             {'old-name': 'new-name'})
 
     def test_exact_fp_allows_bottle_when_version_is_not_derived(self):
         # Algumas fórmulas (aom, re2, dart-sdk) não expõem versão parseável do

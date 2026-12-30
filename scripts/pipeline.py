@@ -23,6 +23,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import time
 import urllib.error
 import urllib.parse
@@ -466,7 +467,7 @@ def release_assets(release_id):
         page += 1
 
 
-def download(url, attempts=4):
+def download(url, attempts=4, dest=None):
     # Downloads passam por CDN do GitHub: quedas transitórias de conexão
     # (RemoteDisconnected, reset, timeout) não podem derrubar o shard.
     req = urllib.request.Request(url)
@@ -474,7 +475,11 @@ def download(url, attempts=4):
     for attempt in range(attempts):
         try:
             with urllib.request.urlopen(req, timeout=60) as res:
-                return res.read()
+                if dest is None:
+                    return res.read()
+                with open(dest, 'wb') as stream:
+                    shutil.copyfileobj(res, stream)
+                return dest
         except urllib.error.HTTPError as err:
             # 404/403 são respostas reais (asset ausente, sem acesso): falha
             # na hora para os fallbacks de strip/source-build agirem.
@@ -660,6 +665,30 @@ def bottle_matches_version(source, short, asset):
     revision = re.search(r'^  revision (\d+)\s*$', source, re.M)
     expected = f'{version}_{revision.group(1)}' if revision else version
     return asset[len(short) + 1:].startswith(expected + '.')
+
+
+def embedded_bottle_formula(archive, short):
+    # Todo bottle produzido pelo brew carrega em .brew/<nome>.rb a fórmula
+    # exata usada na compilação. Essa evidência é muito melhor que o nome do
+    # asset: prova que nenhum bump revisionless/build flag mudou desde então.
+    try:
+        with tarfile.open(archive, 'r:gz') as tar:
+            candidates = [member for member in tar.getmembers()
+                          if member.isfile() and '/.brew/' in member.name
+                          and member.name.endswith('.rb')]
+            if not candidates:
+                return None
+            wanted = '/.brew/' + short + '.rb'
+            member = next((item for item in candidates
+                           if item.name.endswith(wanted)), None)
+            if member is None:
+                return None
+            payload = tar.extractfile(member)
+            if payload is None:
+                return None
+            return payload.read().decode()
+    except (tarfile.TarError, OSError, EOFError, UnicodeDecodeError):
+        return None
 
 
 def published_bottle_matches_formula(short, entry, asset_names, source,
@@ -1138,7 +1167,7 @@ def write_aux_files(aliases, renames):
         if link.is_symlink() or link.exists():
             link.unlink()
         link.symlink_to('../Formula/' + target + '.rb')
-    renames_path = ROOT / 'formula_renames.json'
+    renames_path = TAP_ROOT / 'formula_renames.json'
     if renames:
         renames_path.write_text(json.dumps(renames, indent=2, sort_keys=True) + '\n')
     elif renames_path.exists():
@@ -1359,7 +1388,8 @@ def plan():
         legacy_norm = {n: transform(s, tap, set(graph), reusable[n])
                        for n, s in sources.items()}
         tables = [('manifest.json', manifest)]
-        for asset in release_assets(release['id']):
+        release_asset_list = release_assets(release['id'])
+        for asset in release_asset_list:
             if re.fullmatch(r'manifest-(?:\d+|local)\.json', asset['name']):
                 fetched = fetch_if_present(asset['browser_download_url'])
                 if fetched:
@@ -1643,6 +1673,115 @@ def missing_bottles(full, tap):
             continue
         missing.append(short)
     return missing
+
+
+def cache_downloaded_bottle(archive, short, asset):
+    # brew procura <nome>--<versão>.<tag>.bottle.tar.gz no cache. Copiar o
+    # tarball já baixado para inspeção evita baixar openjdk/ghidra duas vezes;
+    # se o nome não casar o brew simplesmente baixa de novo (só ineficiente).
+    if not asset.startswith(short + '-'):
+        return
+    try:
+        cache = Path(run('brew', '--cache', capture=True).strip())
+        target = cache / (short + '--' + asset[len(short) + 1:])
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(archive, target)
+    except Exception as err:
+        print(f'Cache de bottle não aproveitado para {short}: {err}', flush=True)
+
+
+def try_adopt_published_bottle(name, idx, tap, full, short, release, fragment,
+                               fps, done):
+    # Antes de recompilar só porque o fp mudou, tenta provar que o bottle da
+    # mesma versão ainda é o artefato correto: a fórmula embutida no tarball
+    # precisa ser byte-a-byte a normalizada atual (incluindo revisionless
+    # changes e flags), e o binário precisa passar no test/linkage contra as
+    # deps runtime atuais já instaladas. Falha em qualquer etapa -> build real.
+    entry = done.get(short) or {}
+    asset = entry.get('asset')
+    if not asset:
+        return False
+    rb = TAP_ROOT / 'Formula' / (short + '.rb')
+    if not rb.is_file():
+        return False
+    current = rb.read_text()
+    if not bottle_matches_version(current, short, asset):
+        return False
+    if re.search(r'(?m)^\s*file\s+"[^"]+"', current):
+        # patch do file vive fora do .rb e não é embutido no tarball; sem prova
+        # do conteúdo do patch não há adoção segura.
+        print(f'[{idx}] {short}: patch externo impede adoção; reconstruindo',
+              flush=True)
+        return False
+    assets = release_assets(release['id'])
+    asset_map = {item['name']: item for item in assets}
+    info = asset_map.get(asset)
+    formula_info_asset = asset_map.get(f'Formula-{short}.rb')
+    if not info or not formula_info_asset:
+        return False
+    archive_dir = WORK / 'adopted-evidence'
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    archive = archive_dir / asset
+    try:
+        try:
+            download(info['browser_download_url'], dest=archive)
+        except Exception as err:
+            print(f'[{idx}] {short}: evidência não baixou ({err}); reconstruindo',
+                  flush=True)
+            return False
+        embedded = embedded_bottle_formula(archive, short)
+        if embedded is None:
+            print(f'[{idx}] {short}: bottle sem fórmula embutida; reconstruindo',
+                  flush=True)
+            return False
+        if strip_bottle_block(embedded) != strip_bottle_block(current):
+            print(f'[{idx}] {short}: fonte embutida diverge da atual; reconstruindo',
+                  flush=True)
+            return False
+        promoted_payload = fetch_if_present(
+            formula_info_asset['browser_download_url'])
+        if promoted_payload is None:
+            print(f'[{idx}] {short}: Formula promovida indisponível; reconstruindo',
+                  flush=True)
+            return False
+        grafted = graft_bottle_block(current, promoted_payload.decode())
+        asset_names = set(asset_map)
+        if ('bottle do' not in grafted
+                or bottle_block_missing(grafted, short, asset_names)):
+            print(f'[{idx}] {short}: bloco bottle promovido inválido; reconstruindo',
+                  flush=True)
+            return False
+        rb.write_text(grafted)
+        cache_downloaded_bottle(archive, short, asset)
+        try:
+            brew_install('--force-bottle', '--include-test',
+                         '--ignore-dependencies', full)
+            verify_poured(full, name)
+            if has_test_block(short):
+                run('brew', 'test', full)
+            run('brew', 'linkage', '--test', full)
+        except Exception as err:
+            # A fonte é a mesma, mas a ABI não sobreviveu às deps atuais (ou o
+            # teste reprovou). Restaura a fórmula sem bottle e cai no build real.
+            print(f'[{idx}] {short}: bottle existente reprovou na validação '
+                  f'({err}); reconstruindo', flush=True)
+            rb.write_text(current)
+            subprocess.run(['brew', 'uninstall', '--force',
+                            '--ignore-dependencies', short],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                           check=False,
+                           env={**os.environ, 'HOMEBREW_NO_AUTOREMOVE': '1'})
+            return False
+        fragment[short] = {'fp': fps[name], 'asset': asset}
+        upload_asset(release['id'], rb, f'Formula-{short}.rb')
+        print(f'[{idx}] {short}: bottle existente validado; adotado sem rebuild',
+              flush=True)
+        return True
+    finally:
+        try:
+            archive.unlink()
+        except FileNotFoundError:
+            pass
 
 
 def brew_install(*args, cmd='install'):
@@ -1972,7 +2111,7 @@ def build_shard(idx, local=False):
         try:
             process_member(name, idx, tap, full, short, build_set, reusable,
                            release, fragment, order_index, root_url, fps,
-                           local, wait_deadline if wait else None)
+                           local, wait_deadline if wait else None, done=done)
         except Skipped as why:
             print(f'[{idx}] {short}: pulado — {why}', flush=True)
         except Deferred as dep:
@@ -2021,7 +2160,7 @@ def build_shard(idx, local=False):
 
 def process_member(name, idx, tap, full, short, build_set, reusable, release,
                    fragment, order_index, root_url, fps, local=False,
-                   wait_deadline=None):
+                   wait_deadline=None, done=None):
     if local:
         if formula_info(full).get('installed'):
             if short not in local_rebuild_targets():
@@ -2071,6 +2210,10 @@ def process_member(name, idx, tap, full, short, build_set, reusable, release,
             # `--build-bottle`"). A saída é a dep ganhar bottle válido, o que
             # rebuild.txt pede explicitamente.
             raise Deferred('sem bottle para: ' + ', '.join(sorted(missing)))
+        if (not local and done is not None
+                and try_adopt_published_bottle(name, idx, tap, full, short,
+                                               release, fragment, fps, done)):
+            return
         # Sem --ignore-dependencies: o flag chega ao filho de build e zera
         # HOMEBREW_DEPENDENCIES (build.rb retorna antes de expand_deps) — o
         # superenv fica sem os opt_bin/pkgconfig das deps e compilações morrem
