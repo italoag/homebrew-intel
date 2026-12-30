@@ -1145,6 +1145,16 @@ class LocalModeTests(unittest.TestCase):
             with patch.object(p, 'ROOT', root):
                 self.assertEqual(p.forced_file_members(), set())
 
+    def test_local_rebuild_target_enters_build_set_even_when_plan_published(self):
+        # O comentário da feature promete rebuild local sobre plan.json antigo;
+        # sem entrar em build_set, PIPELINE_LOCAL_ONLY filtrava o membro fora.
+        # O teste da montagem da fila inteira é indireto: aqui cobrimos a
+        # união de alvos que alimenta build_set no modo local.
+        with patch.dict(os.environ, {'PIPELINE_LOCAL_REBUILD': 'node'}, clear=True), \
+             patch.object(p, 'forced_file_members', return_value={'merve'}):
+            forced = p.local_forced_shorts()
+        self.assertEqual(forced, {'merve', 'node'})
+
     def test_installed_member_is_uninstalled_only_when_requested(self):
         args = ('rust', 0, 'u/intel', 'u/intel/rust', 'rust', set(), {}, {},
                 {}, {}, 'url', {})

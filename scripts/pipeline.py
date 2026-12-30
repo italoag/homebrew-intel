@@ -699,6 +699,13 @@ def local_rebuild_targets():
     return {name.strip() for name in raw.split(',')} - {''}
 
 
+def local_forced_shorts():
+    # No builder dedicado, rebuild.txt (intenção do CI) e PIPELINE_LOCAL_REBUILD
+    # (intenção do operador) precisam entrar no build_set mesmo quando o plano
+    # já considerava o membro publicado.
+    return forced_file_members() | local_rebuild_targets()
+
+
 def checks():
     # O modo local (PIPELINE_ALLOW_LOCAL=1) constrói numa máquina própria e
     # publica no mesmo release; não desinstala kegs da máquina.
@@ -1865,8 +1872,9 @@ def build_shard(idx, local=False):
         # build_set mesmo num plan.json antigo que ainda os tinha como
         # publicados — sem isso eles cairiam no ramo de despejo em vez do
         # ramo de compilação.
+        forced_shorts = local_forced_shorts()
         forced_names = {n for n in plan_data['order']
-                        if short_name(n) in forced_file_members()}
+                        if short_name(n) in forced_shorts}
         build_set |= forced_names
         # Máquina própria: assume o build_set inteiro na ordem da jornada,
         # publicando no fragmento 'local' — o plan combina todos os fragmentos.
