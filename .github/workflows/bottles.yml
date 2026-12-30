@@ -47,6 +47,10 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v7
+        with:
+          # A adoção de bottle compara patches externos com o commit gravado no
+          # INSTALL_RECEIPT; sem histórico o shard teria que recompilar llvm.
+          fetch-depth: 0
       - name: Install Metal toolchain when missing
         # O Xcode 26 separou o toolchain Metal num componente à parte; o
         # configure do openjdk exige 'metal' no PATH ou via xcrun.

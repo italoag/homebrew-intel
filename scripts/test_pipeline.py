@@ -758,6 +758,49 @@ class SingleOwnerBuildTests(unittest.TestCase):
             graph, sources, reusable, aux = p.build_graph(['ripgrep'], set())
         self.assertEqual(graph['ripgrep'], ['pcre2', 'rust', 'asciidoctor'])
         self.assertEqual(aux['runtime_graph']['ripgrep'], ['pcre2'])
+        self.assertEqual(aux['test_graph']['ripgrep'], ['asciidoctor'])
+
+    def test_validation_closure_omits_build_toolchain_but_keeps_test_tools(self):
+        runtime = {
+            'git-delta': ['libgit2@1.9', 'oniguruma'],
+            'libgit2@1.9': ['openssl@4'],
+            'rust': ['llvm'],
+        }
+        test = {'git-delta': ['shellcheck']}
+        deps = p.validation_dep_names('git-delta', runtime, test)
+        self.assertEqual(set(deps),
+                         {'libgit2@1.9', 'oniguruma', 'openssl@4', 'shellcheck'})
+        self.assertNotIn('rust', deps)
+        self.assertNotIn('llvm', deps)
+        without_test = p.validation_dep_names('git-delta', runtime, test,
+                                              include_test=False)
+        self.assertNotIn('shellcheck', without_test)
+
+    def test_adoption_installs_runtime_and_test_deps_before_full_build_deps(self):
+        runtime = {'node': ['openssl@4'], 'openssl@4': ['ca-certificates'],
+                   'rust': ['llvm']}
+        test = {'node': ['testtool']}
+        fps = {'node': 'fp-node', 'openssl@4': 'fp-ossl',
+               'ca-certificates': 'fp-ca'}
+        with patch.object(p, 'adopt_bottles'), \
+             patch.object(p, 'formula_info', return_value={'installed': []}), \
+             patch.object(p, 'has_test_block', return_value=True), \
+             patch.object(p, 'install_missing_deps') as install_deps, \
+             patch.object(p, 'try_adopt_published_bottle', return_value=True) as adopt, \
+             patch.object(p, 'missing_bottles') as missing:
+            p.process_member(
+                'node', 0, 'u/intel', 'u/intel/node', 'node', {'node'},
+                {'node': False}, {'id': 1}, {}, {'node': 0}, 'root', fps,
+                done={'node': {'fp': 'fp-antigo', 'asset': 'node-old.bottle.tar.gz'}},
+                runtime_graph=runtime, test_graph=test)
+        install_deps.assert_called_once()
+        kwargs = install_deps.call_args.kwargs
+        self.assertEqual(set(kwargs['dep_names']),
+                         {'openssl@4', 'ca-certificates', 'testtool'})
+        self.assertNotIn('rust', kwargs['dep_names'])
+        self.assertNotIn('llvm', kwargs['dep_names'])
+        adopt.assert_called_once()
+        missing.assert_not_called()
 
     def test_split_annotated_dep_accepts_multiple_tag_suffixes(self):
         self.assertEqual(p.split_annotated_dep('python@3.15 [build] [test]'),
@@ -857,12 +900,17 @@ class SingleOwnerBuildTests(unittest.TestCase):
             current_sources, owner, {}, current_fp, tables)
         self.assertNotIn(old_fp['node'], safe.get('node', ()))
 
-    def write_bottle_formula(self, archive, short, formula):
+    def write_bottle_formula(self, archive, short, formula, receipt=None):
         payload = formula.encode()
         with tarfile.open(archive, 'w:gz') as tar:
             member = tarfile.TarInfo(f'{short}/1.0/.brew/{short}.rb')
             member.size = len(payload)
             tar.addfile(member, io.BytesIO(payload))
+            if receipt is not None:
+                encoded = json.dumps(receipt).encode()
+                member = tarfile.TarInfo(f'{short}/1.0/INSTALL_RECEIPT.json')
+                member.size = len(encoded)
+                tar.addfile(member, io.BytesIO(encoded))
 
     def test_embedded_bottle_formula_extracts_the_build_time_source(self):
         formula = 'class Ripgrep < Formula\n  url "https://e.org/rg.tar.gz"\nend\n'
@@ -873,7 +921,39 @@ class SingleOwnerBuildTests(unittest.TestCase):
                              formula)
             self.assertIsNone(p.embedded_bottle_formula(archive, 'ausente'))
 
-    def adoption_fixture(self, tmp, embedded_formula=None):
+    def test_external_patch_evidence_accepts_unchanged_patch_from_receipt(self):
+        formula = ('class X < Formula\n'
+                   '  patch do\n'
+                   '    file "Patches/x/fix.diff"\n'
+                   '  end\n'
+                   'end\n')
+        receipt = {'source': {'tap_git_head': 'a' * 40}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = root / 'x.tar.gz'
+            self.write_bottle_formula(archive, 'x', formula, receipt=receipt)
+            patch_file = root / 'tap' / 'Patches' / 'x' / 'fix.diff'
+            patch_file.parent.mkdir(parents=True)
+            patch_file.write_bytes(b'patch-atual')
+            with patch.object(p, 'TAP_ROOT', root / 'tap'), \
+                 patch.object(p.subprocess, 'check_call', return_value=None), \
+                 patch.object(p, 'git_file_at_commit', return_value=b'patch-atual'):
+                self.assertTrue(p.external_patch_contents_unchanged(formula, archive))
+            with patch.object(p, 'TAP_ROOT', root / 'tap'), \
+                 patch.object(p.subprocess, 'check_call', return_value=None), \
+                 patch.object(p, 'git_file_at_commit', return_value=b'patch-velho'):
+                self.assertFalse(p.external_patch_contents_unchanged(formula, archive))
+
+    def test_external_patch_evidence_requires_install_receipt(self):
+        formula = 'class X < Formula\n  file "Patches/x/fix.diff"\nend\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp) / 'x.tar.gz'
+            self.write_bottle_formula(archive, 'x', formula)
+            self.assertFalse(p.external_patch_contents_unchanged(formula, archive))
+        self.assertTrue(p.external_patch_contents_unchanged(
+            'class X < Formula\nend\n', archive))
+
+    def adoption_fixture(self, tmp, embedded_formula=None, receipt=None):
         short = 'ripgrep'
         formula = ('class Ripgrep < Formula\n'
                    '  url "https://e.org/ripgrep-16.0.0.tar.gz"\n'
@@ -885,7 +965,8 @@ class SingleOwnerBuildTests(unittest.TestCase):
         rb.write_text(formula)
         archive = Path(tmp) / 'orig.tar.gz'
         self.write_bottle_formula(archive, short,
-                                  embedded_formula or formula)
+                                  embedded_formula or formula,
+                                  receipt=receipt)
         bottle = ('  bottle do\n'
                   '    root_url "https://github.com/u/homebrew-intel/releases/download/tahoe-bottles"\n'
                   '    sha256 tahoe: "' + 'a' * 64 + '"\n'
@@ -933,6 +1014,41 @@ class SingleOwnerBuildTests(unittest.TestCase):
             upload.assert_called_once()
             self.assertIn('bottle do', fx['rb'].read_text())
 
+    def test_patched_bottle_is_adopted_when_patch_contents_are_proven(self):
+        patched_formula = ('class Ripgrep < Formula\n'
+                           '  url "https://e.org/ripgrep-16.0.0.tar.gz"\n'
+                           '  patch do\n'
+                           '    file "Patches/ripgrep/fix.diff"\n'
+                           '  end\n'
+                           'end\n')
+        receipt = {'source': {'tap_git_head': 'b' * 40}}
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = self.adoption_fixture(tmp, embedded_formula=patched_formula,
+                                       receipt=receipt)
+            fx['rb'].write_text(patched_formula)
+            patch_file = fx['tap'] / 'Patches' / 'ripgrep' / 'fix.diff'
+            patch_file.parent.mkdir(parents=True)
+            patch_file.write_bytes(b'mesmo-patch')
+            with patch.object(p, 'TAP_ROOT', fx['tap']), \
+                 patch.object(p, 'WORK', Path(tmp) / 'work'), \
+                 patch.object(p, 'release_assets', return_value=fx['assets']), \
+                 patch.object(p, 'download', side_effect=fx['download']), \
+                 patch.object(p, 'fetch_if_present',
+                              return_value=fx['promoted'].encode()), \
+                 patch.object(p, 'cache_downloaded_bottle'), \
+                 patch.object(p, 'brew_install'), \
+                 patch.object(p, 'verify_poured'), \
+                 patch.object(p, 'has_test_block', return_value=False), \
+                 patch.object(p, 'run'), \
+                 patch.object(p.subprocess, 'check_call', return_value=None), \
+                 patch.object(p, 'git_file_at_commit', return_value=b'mesmo-patch'), \
+                 patch.object(p, 'upload_asset'):
+                adopted = p.try_adopt_published_bottle(
+                    'ripgrep', 0, 'u/intel', 'u/intel/ripgrep', 'ripgrep',
+                    {'id': 1}, {}, {'ripgrep': 'fp-atual'},
+                    {'ripgrep': {'fp': 'fp-antigo', 'asset': fx['asset']}})
+            self.assertTrue(adopted)
+
     def test_same_version_bottle_is_rejected_when_embedded_source_differs(self):
         old_formula = ('class Ripgrep < Formula\n'
                        '  url "https://e.org/ripgrep-old.tar.gz"\n'
@@ -974,21 +1090,29 @@ class SingleOwnerBuildTests(unittest.TestCase):
             self.assertEqual(fx['rb'].read_text(), original)
             uninstall.assert_called_once()
 
-    def test_file_patch_prevents_same_version_adoption(self):
+    def test_file_patch_without_receipt_prevents_same_version_adoption(self):
         with tempfile.TemporaryDirectory() as tmp:
-            fx = self.adoption_fixture(tmp)
-            patched = fx['formula'].replace(
-                'end\n', '  patch do\n    file "Patches/ripgrep/fix.diff"\n  end\nend\n')
+            # A fonte embutida é exatamente a atual; o que falta é a prova do
+            # conteúdo do patch externo (o tarball de teste não tem receipt).
+            patched = ('class Ripgrep < Formula\n'
+                       '  url "https://e.org/ripgrep-16.0.0.tar.gz"\n'
+                       '  patch do\n'
+                       '    file "Patches/ripgrep/fix.diff"\n'
+                       '  end\n'
+                       'end\n')
+            fx = self.adoption_fixture(tmp, embedded_formula=patched)
             fx['rb'].write_text(patched)
             with patch.object(p, 'TAP_ROOT', fx['tap']), \
                  patch.object(p, 'WORK', Path(tmp) / 'work'), \
-                 patch.object(p, 'download') as download:
+                 patch.object(p, 'release_assets', return_value=fx['assets']), \
+                 patch.object(p, 'download', side_effect=fx['download']), \
+                 patch.object(p, 'brew_install') as install:
                 adopted = p.try_adopt_published_bottle(
                     'ripgrep', 0, 'u/intel', 'u/intel/ripgrep', 'ripgrep',
                     {'id': 1}, {}, {'ripgrep': 'fp-atual'},
                     {'ripgrep': {'fp': 'fp-antigo', 'asset': fx['asset']}})
             self.assertFalse(adopted)
-            download.assert_not_called()
+            install.assert_not_called()
 
     def test_write_aux_files_uses_generated_tap_root_not_the_checkout(self):
         with tempfile.TemporaryDirectory() as tmp:

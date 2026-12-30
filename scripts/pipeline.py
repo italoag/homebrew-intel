@@ -667,6 +667,26 @@ def bottle_matches_version(source, short, asset):
     return asset[len(short) + 1:].startswith(expected + '.')
 
 
+def embedded_install_receipt(archive):
+    # O receipt do bottle registra o commit do tap usado na compilação. Ele é
+    # a âncora que permite provar que patches externos (não embutidos no
+    # tarball) continuam byte-a-byte os mesmos.
+    try:
+        with tarfile.open(archive, 'r:gz') as tar:
+            member = next((item for item in tar.getmembers()
+                           if item.isfile()
+                           and item.name.endswith('/INSTALL_RECEIPT.json')), None)
+            if member is None:
+                return None
+            payload = tar.extractfile(member)
+            if payload is None:
+                return None
+            return json.loads(payload.read())
+    except (tarfile.TarError, OSError, EOFError, UnicodeDecodeError,
+            json.JSONDecodeError):
+        return None
+
+
 def embedded_bottle_formula(archive, short):
     # Todo bottle produzido pelo brew carrega em .brew/<nome>.rb a fórmula
     # exata usada na compilação. Essa evidência é muito melhor que o nome do
@@ -689,6 +709,41 @@ def embedded_bottle_formula(archive, short):
             return payload.read().decode()
     except (tarfile.TarError, OSError, EOFError, UnicodeDecodeError):
         return None
+
+
+def external_patch_refs(source):
+    # Qualquer `file "..."` em nível de fórmula torna a fonte embutida
+    # insuficiente: o conteúdo referenciado não entra no tarball. A regex é
+    # intencionalmente conservadora — um falso positivo só causa rebuild.
+    return re.findall(r'(?m)^\s*file\s+"([^"]+)"', source)
+
+
+def git_file_at_commit(commit, rel):
+    return subprocess.check_output(['git', 'show', f'{commit}:{rel}'],
+                                   cwd=ROOT, stderr=subprocess.DEVNULL)
+
+
+def external_patch_contents_unchanged(source, archive):
+    refs = external_patch_refs(source)
+    if not refs:
+        return True
+    receipt = embedded_install_receipt(archive)
+    commit = ((receipt or {}).get('source') or {}).get('tap_git_head')
+    if not isinstance(commit, str) or not re.fullmatch(r'[0-9a-f]{40}', commit):
+        return False
+    try:
+        subprocess.check_call(['git', 'cat-file', '-e', commit + '^{commit}'],
+                              cwd=ROOT, stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL)
+        for rel in refs:
+            current_path = TAP_ROOT / rel
+            if not current_path.is_file():
+                return False
+            if current_path.read_bytes() != git_file_at_commit(commit, rel):
+                return False
+    except (OSError, subprocess.CalledProcessError):
+        return False
+    return True
 
 
 def published_bottle_matches_formula(short, entry, asset_names, source,
@@ -868,7 +923,7 @@ def restore_tap():
 def build_graph(roots, external_taps):
     graph, sources, reusable = {}, {}, {}
     aux = {'aliases': {}, 'renames': {}, 'frozen': [], 'skipped': [],
-           'runtime_graph': {}}
+           'runtime_graph': {}, 'test_graph': {}}
     pending = list(roots)
     while pending:
         name = pending.pop()
@@ -898,19 +953,23 @@ def build_graph(roots, external_taps):
         if info['full_name'].removeprefix('homebrew/core/') != name:
             raise RuntimeError('Use nome canônico em vez de alias: ' + name)
         subs = dep_substitutions()
-        discovered, runtime = [], []
+        discovered, runtime, test_only = [], [], []
         for raw in deps(full_ref, annotate=True):
             dep, tags = split_annotated_dep(raw)
             resolved = canonical(substitute_dep(dep, subs), external_taps)
             discovered.append(resolved)
-            # Só deps presentes no binário instalado entram no fingerprint:
-            # compiladores/geradores (rust, python, go) e deps de teste não
-            # invalidam um bottle que continua linkando exatamente igual.
+            # --direct garante que a anotação é da relação com ESTA fórmula,
+            # não de uma toolchain transitiva. rust/python/cmake ficam fora do
+            # fingerprint quando são só build; ferramentas invocadas pelo test
+            # ficam fora do fp, mas entram no fechamento de validação.
             if not tags & {'build', 'test'}:
                 runtime.append(resolved)
+            if 'test' in tags:
+                test_only.append(resolved)
         injected = [canonical(dep, external_taps) for dep in extra_deps(name)]
         graph[name] = list(dict.fromkeys(discovered + injected))
         aux['runtime_graph'][name] = list(dict.fromkeys(runtime + injected))
+        aux['test_graph'][name] = list(dict.fromkeys(test_only))
         sources[name] = run('brew', 'cat', '--formula', full_ref, capture=True)
         # arm64-only upstream (openjdk 27 largou Intel): o install recusa no
         # runner x86_64; o info JSON nem expõe o requisito, só a fonte.
@@ -1320,12 +1379,15 @@ def plan():
                       flush=True)
                 skipped.add(name)
     runtime_graph = aux.get('runtime_graph') or {}
+    test_graph = aux.get('test_graph') or {}
     if skipped:
         roots = [r for r in roots if r not in skipped]
         graph = {n: [d for d in ds if d not in skipped]
                  for n, ds in graph.items() if n not in skipped}
         runtime_graph = {n: [d for d in ds if d not in skipped]
                          for n, ds in runtime_graph.items() if n not in skipped}
+        test_graph = {n: [d for d in ds if d not in skipped]
+                      for n, ds in test_graph.items() if n not in skipped}
     if aux.get('deprecated'):
         print('Aviso: deprecated upstream: ' + ', '.join(sorted(aux['deprecated'])),
               flush=True)
@@ -1477,6 +1539,7 @@ def plan():
     run('brew', 'readall', '--os=tahoe', '--arch=intel', '--aliases', tap)
     verify_closure(order, file_owner, dropped, graph, tap)
     plan_data = {'tap': tap, 'order': order, 'graph': graph, 'roots': roots,
+                 'runtime_graph': runtime_graph, 'test_graph': test_graph,
                  'normalized': normalized, 'reusable': reusable, 'fps': fps,
                  'build_set': sorted(build_set), 'shards': shards,
                  'file_owner': file_owner, 'dropped': sorted(dropped),
@@ -1707,12 +1770,6 @@ def try_adopt_published_bottle(name, idx, tap, full, short, release, fragment,
     current = rb.read_text()
     if not bottle_matches_version(current, short, asset):
         return False
-    if re.search(r'(?m)^\s*file\s+"[^"]+"', current):
-        # patch do file vive fora do .rb e não é embutido no tarball; sem prova
-        # do conteúdo do patch não há adoção segura.
-        print(f'[{idx}] {short}: patch externo impede adoção; reconstruindo',
-              flush=True)
-        return False
     assets = release_assets(release['id'])
     asset_map = {item['name']: item for item in assets}
     info = asset_map.get(asset)
@@ -1737,6 +1794,10 @@ def try_adopt_published_bottle(name, idx, tap, full, short, release, fragment,
         if strip_bottle_block(embedded) != strip_bottle_block(current):
             print(f'[{idx}] {short}: fonte embutida diverge da atual; reconstruindo',
                   flush=True)
+            return False
+        if not external_patch_contents_unchanged(current, archive):
+            print(f'[{idx}] {short}: sem prova de patches externos inalterados; '
+                  'reconstruindo', flush=True)
             return False
         promoted_payload = fetch_if_present(
             formula_info_asset['browser_download_url'])
@@ -1862,9 +1923,28 @@ def wait_for_publish(release, dep_short, timeout=0, interval=120,
         time.sleep(interval)
 
 
+def validation_dep_names(name, runtime_graph, test_graph, include_test=True):
+    # Deps necessárias para validar um bottle já construído: runtime do alvo e
+    # ferramentas invocadas pelo test block, mais o fechamento RUNTIME delas.
+    # Build deps do alvo ficam fora — o binário já existe e não será compilado.
+    if not runtime_graph:
+        return None
+    direct = list(runtime_graph.get(name, []))
+    if include_test:
+        direct += (test_graph or {}).get(name, [])
+    seen, stack = set(), list(direct)
+    while stack:
+        dep = stack.pop()
+        if dep in seen:
+            continue
+        seen.add(dep)
+        stack.extend(runtime_graph.get(dep, []))
+    return list(seen)
+
+
 def install_missing_deps(full, tap, order_index, release=None,
                          build_set_shorts=(), wait_deadline=None, fps=None,
-                         upgrade_outdated=False):
+                         upgrade_outdated=False, dep_names=None):
     # --build-bottle exige bottle em toda dep instalável: pré-instala as
     # ausentes sempre com --force-bottle (despeja bottle adotado/publicado e
     # nunca compila dependência), deixando o install final tratar só do alvo.
@@ -1873,9 +1953,12 @@ def install_missing_deps(full, tap, order_index, release=None,
     # a árvore mistura dep qualificada com dep curta de .rb antigo promovido
     # ('already locked' -> auto-deadlock).
     installed = set(run('brew', 'list', '--formula', capture=True).split())
-    all_deps = run('brew', 'deps', '--formula', '--full-name',
-                   '--include-build', '--include-test', full,
-                   capture=True).split()
+    if dep_names is None:
+        all_deps = run('brew', 'deps', '--formula', '--full-name',
+                       '--include-build', '--include-test', full,
+                       capture=True).split()
+    else:
+        all_deps = list(dep_names)
     fp_by_short = {short_name(name): fp for name, fp in (fps or {}).items()}
     for dep_short in sorted({dep.split('/')[-1] for dep in all_deps},
                             key=lambda d: order_index.get(d, 0)):
@@ -2111,7 +2194,9 @@ def build_shard(idx, local=False):
         try:
             process_member(name, idx, tap, full, short, build_set, reusable,
                            release, fragment, order_index, root_url, fps,
-                           local, wait_deadline if wait else None, done=done)
+                           local, wait_deadline if wait else None, done=done,
+                           runtime_graph=plan_data.get('runtime_graph'),
+                           test_graph=plan_data.get('test_graph'))
         except Skipped as why:
             print(f'[{idx}] {short}: pulado — {why}', flush=True)
         except Deferred as dep:
@@ -2160,7 +2245,8 @@ def build_shard(idx, local=False):
 
 def process_member(name, idx, tap, full, short, build_set, reusable, release,
                    fragment, order_index, root_url, fps, local=False,
-                   wait_deadline=None, done=None):
+                   wait_deadline=None, done=None, runtime_graph=None,
+                   test_graph=None):
     if local:
         if formula_info(full).get('installed'):
             if short not in local_rebuild_targets():
@@ -2191,9 +2277,6 @@ def process_member(name, idx, tap, full, short, build_set, reusable, release,
         # outro shard ainda compila são adotadas quando publicarem, senão o
         # membro é adiado (só o shard dono compila).
         adopt_bottles(release, full, TAP_ROOT / 'Formula', fps)
-        install_missing_deps(full, tap, order_index, release,
-                             {short_name(n) for n in build_set}, wait_deadline,
-                             fps=fps, upgrade_outdated=local)
         tab = formula_info(full).get('installed') or []
         if not local and tab and not all(item.get('poured_from_bottle')
                                         for item in tab):
@@ -2202,6 +2285,24 @@ def process_member(name, idx, tap, full, short, build_set, reusable, release,
             # equivale e evita o auto-deadlock da travagem de deps.) No modo
             # local nada é desinstalado: um keg da máquina nunca é tocado.
             run('brew', 'uninstall', '--force', '--ignore-dependencies', full)
+        if not local and done is not None and (done.get(short) or {}).get('asset'):
+            # Adoção valida um binário que já existe; só runtime+test deps são
+            # necessárias. Não bloqueie a validação em rust/llvm/cmake quando
+            # eles eram apenas ferramentas da compilação original.
+            validation_deps = validation_dep_names(
+                name, runtime_graph, test_graph,
+                include_test=has_test_block(short))
+            install_missing_deps(full, tap, order_index, release,
+                                 {short_name(n) for n in build_set},
+                                 wait_deadline, fps=fps,
+                                 upgrade_outdated=local,
+                                 dep_names=validation_deps)
+            if try_adopt_published_bottle(name, idx, tap, full, short,
+                                          release, fragment, fps, done):
+                return
+        install_missing_deps(full, tap, order_index, release,
+                             {short_name(n) for n in build_set}, wait_deadline,
+                             fps=fps, upgrade_outdated=local)
         missing = missing_bottles(full, tap)
         if missing:
             # --build-bottle exige bottle em TODA dep. Construir sem o flag
@@ -2210,10 +2311,6 @@ def process_member(name, idx, tap, full, short, build_set, reusable, release,
             # `--build-bottle`"). A saída é a dep ganhar bottle válido, o que
             # rebuild.txt pede explicitamente.
             raise Deferred('sem bottle para: ' + ', '.join(sorted(missing)))
-        if (not local and done is not None
-                and try_adopt_published_bottle(name, idx, tap, full, short,
-                                               release, fragment, fps, done)):
-            return
         # Sem --ignore-dependencies: o flag chega ao filho de build e zera
         # HOMEBREW_DEPENDENCIES (build.rb retorna antes de expand_deps) — o
         # superenv fica sem os opt_bin/pkgconfig das deps e compilações morrem
