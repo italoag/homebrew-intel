@@ -157,6 +157,7 @@ class Ruby < Formula
           alias :old_default_bindir :default_bindir
           alias :old_ruby :ruby
           alias :old_default_specifications_dir :default_specifications_dir
+          alias :old_default_user_install :default_user_install
         end
 
         def self.default_user_install
@@ -275,5 +276,4 @@ class Ruby < Formula
     system bin/"bundle", "install", "--binstubs=#{testpath}/bin"
     assert_path_exists testpath/"bin/github-markup", "github-markup is not installed in #{testpath}/bin"
   end
-
 end

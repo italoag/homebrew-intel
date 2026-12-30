@@ -76,4 +76,9 @@ class Fontconfig < Formula
   test do
     system bin/"fc-list"
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 tahoe: "a4a6e943417a68bafbaa7666bf34ee54ad94909ee969daef94484c9567900450"
+  end
+
 end

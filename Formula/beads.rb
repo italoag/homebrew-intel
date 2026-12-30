@@ -1,8 +1,8 @@
 class Beads < Formula
   desc "Memory upgrade for your coding agent"
   homepage "https://github.com/gastownhall/beads"
-  url "https://github.com/gastownhall/beads/archive/refs/tags/v1.4.2.tar.gz"
-  sha256 "4db31daa984c3cb5c8f7ef35b29439d1f7b002f778948cf1fc278b18f8db938f"
+  url "https://github.com/gastownhall/beads/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "1cd90e342d1f59ba122199276e16d75ab7b4efc29c7dbe9427d32efcc559e41e"
   license "MIT"
   compatibility_version 1
   head "https://github.com/gastownhall/beads.git", branch: "main"
@@ -51,7 +51,7 @@ class Beads < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "858edf2bf27699a3cce66ba2fc86920de0e027f11224e380a4cb61500e120cfc"
+    sha256 cellar: :any, tahoe: "07fde444eec3aef3caaa29adaf218b01a4afc0bc9604e80ca91fe347ddc37816"
   end
 
 end

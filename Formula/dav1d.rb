@@ -34,4 +34,9 @@ class Dav1d < Formula
     assert_path_exists (testpath/"00000000.md5")
     assert_match "0b31f7ae90dfa22cefe0f2a1ad97c620", (testpath/"00000000.md5").read
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "2993c6a19f84127093611a04d1ba8e7249226df3abe7176471015ab4857e8b76"
+  end
+
 end
