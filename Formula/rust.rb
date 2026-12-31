@@ -288,4 +288,9 @@ class Rust < Formula
     end
     assert missing_linkage.empty?, "Missing linkage: #{missing_linkage.join(", ")}"
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "781ab447bed3f0190404165f0dc524b1a73178f15cca85d08f60b82768381876"
+  end
+
 end

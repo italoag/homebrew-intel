@@ -104,7 +104,7 @@ class Ghostscript < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "09953c21c8404c651e7671eda73a9323db57f3651a440ae2e44301494fe884d6"
+    sha256 tahoe: "6c99ab52e9aa32d8f0841867eeb9a288f6035c60a90ef85e7afc8d3c6c9e03c8"
   end
 
 end

@@ -276,4 +276,9 @@ class Ruby < Formula
     system bin/"bundle", "install", "--binstubs=#{testpath}/bin"
     assert_path_exists testpath/"bin/github-markup", "github-markup is not installed in #{testpath}/bin"
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 tahoe: "451166cdff71639b5f0f115741cecaddf83a7f921f63d8fcc3459ad8f305353d"
+  end
+
 end

@@ -44,4 +44,9 @@ class Maturin < Formula
       system python3, "-c", "import maturin"
     end
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "c8b4497ab481cd3455da79ea0bef28271059a6924e17f439edb5caf7e008333d"
+  end
+
 end

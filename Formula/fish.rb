@@ -42,4 +42,9 @@ class Fish < Formula
     output = shell_output("#{bin}/fish -c 'set --show fish_function_path'")
     assert_match "#{HOMEBREW_PREFIX}/share/fish/vendor_functions.d", output
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 tahoe: "76a901ae22a6e707f5913bcf40edba9c56b2d2b8e8868f00590640e93a22e518"
+  end
+
 end

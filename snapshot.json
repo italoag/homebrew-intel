@@ -2,7 +2,7 @@
   "tap": "italoag/intel",
   "fingerprint": "d28bfca470df1194dc39f62dd6e512e3b7a4c0f07f7ddf4ed9a1b62e33b8e6c5",
   "tag": "tahoe-bottles",
-  "core_commit": "535e17f894b18c97e02f8f9176728270f36c2237",
+  "core_commit": "6443e9928ca2d26d1a65f9c6f9add30aa3e217ad",
   "roots": [
     "abseil",
     "ada-url",
@@ -692,27 +692,10 @@
     "xtrans"
   ],
   "pending": [
-    "adwaita-icon-theme",
-    "asciidoctor",
-    "cargo-c",
-    "chafa",
     "czkawka",
-    "dart-sass",
-    "dart-sdk",
-    "dartaotruntime",
-    "fish",
-    "ghostscript",
-    "git-delta",
-    "gtk4",
-    "librsvg",
     "llmfit",
-    "maturin",
-    "mdfried",
     "mise",
     "oci-cli",
-    "pipx",
-    "ruby",
-    "rust",
     "rustscan",
     "starship"
   ]

@@ -70,7 +70,7 @@ class DartSdk < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "2192c37c68d326af2ecd494313db005122083f2435559e1f6cf5907013cb748b"
+    sha256 cellar: :any, tahoe: "6e2f1195ee1233b6564ae5a346e51f0cb8b08f92787d03c4f1b2cf59b791862c"
   end
 
 end
