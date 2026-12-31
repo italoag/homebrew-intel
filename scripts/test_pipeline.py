@@ -1114,6 +1114,18 @@ class SingleOwnerBuildTests(unittest.TestCase):
             self.assertFalse(adopted)
             install.assert_not_called()
 
+    def test_delete_release_asset_treats_404_as_already_deleted(self):
+        asset = {'id': 123, 'name': 'Formula-zig.rb'}
+        with patch.object(p, 'api',
+                          side_effect=p.ApiError(404, '/x', 'not found')) as api:
+            p.delete_release_asset(asset)
+        api.assert_called_once_with(
+            '/repos/italoag/homebrew-intel/releases/assets/123', method='DELETE')
+        with patch.object(p, 'api',
+                          side_effect=p.ApiError(500, '/x', 'boom')):
+            with self.assertRaises(p.ApiError):
+                p.delete_release_asset(asset)
+
     def test_write_aux_files_uses_generated_tap_root_not_the_checkout(self):
         with tempfile.TemporaryDirectory() as tmp:
             tap = Path(tmp)

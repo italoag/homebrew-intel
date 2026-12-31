@@ -2390,6 +2390,18 @@ def process_member(name, idx, tap, full, short, build_set, reusable, release,
             fragment[short] = {'fp': fps[name], 'reused': True}
 
 
+def delete_release_asset(asset):
+    # A listagem do release pode estar alguns minutos velha ou o upload de outro
+    # shard já ter substituído/deletado o asset. 404 no DELETE significa que o
+    # objetivo final já é verdadeiro; publish precisa ser idempotente.
+    try:
+        api(f"/repos/{repo()}/releases/assets/{asset['id']}", method='DELETE')
+    except ApiError as err:
+        if err.code != 404:
+            raise
+        print('Asset já removido; ignorando:', asset['name'], flush=True)
+
+
 def publish():
     checks()
     WORK.mkdir(exist_ok=True)
@@ -2488,7 +2500,7 @@ def publish():
                             and name.startswith(member_prefixes)):
             continue
         print('Removendo asset órfão:', name, flush=True)
-        api(f"/repos/{repo()}/releases/assets/{asset['id']}", method='DELETE')
+        delete_release_asset(asset)
         invalidate_release_assets(release['id'])
     manifest_path = WORK / 'manifest.json'
     manifest_path.parent.mkdir(exist_ok=True)
