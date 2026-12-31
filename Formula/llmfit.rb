@@ -23,4 +23,9 @@ class Llmfit < Formula
     assert_match version.to_s, shell_output("#{bin}/llmfit --version")
     assert_match(/Found \d+ model\(s\)/i, shell_output("#{bin}/llmfit search llama"))
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any_skip_relocation, tahoe: "007e0fe1c491b97c62eec441958c31dbea5a860d89e2221a9870d24f93ba95ea"
+  end
+
 end

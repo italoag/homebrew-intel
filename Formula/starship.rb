@@ -29,7 +29,7 @@ class Starship < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "eb26e0a5f6faaa82e1d43d75a3f9934101c01cef8abc074fceaf5e735e06026c"
+    sha256 cellar: :any_skip_relocation, tahoe: "07ffe2b478b35eb0111360492ed7b3fd4992d5311f6a133a08fc1fd017e45c19"
   end
 
 end

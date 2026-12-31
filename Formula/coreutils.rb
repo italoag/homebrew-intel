@@ -21,7 +21,6 @@ class Coreutils < Formula
 
   depends_on "italoag/intel/texinfo" => :build
   depends_on "italoag/intel/gmp"
-  depends_on "italoag/intel/gettext"
   uses_from_macos "gperf" => :build
 
   on_macos do
@@ -128,7 +127,7 @@ class Coreutils < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "949c1e2e90963715296e8035b41c907a7aff52bc794b1740346caace75088894"
+    sha256 tahoe: "9b2c820605211603882ea464ab36dc0005e1329bf6582ab87a5a224a712574db"
   end
 
 end
