@@ -2,7 +2,7 @@ class Libserdes < Formula
   desc "Schema ser/deserializer lib for Avro + Confluent Schema Registry"
   homepage "https://github.com/confluentinc/libserdes"
   url "https://github.com/confluentinc/libserdes.git",
-      tag:      "v8.4.1",
+      tag:      "v8.4.2",
       revision: "8cf97f7395bf5131d14bacfe896c6a5731b1f0c8"
   license "Apache-2.0"
   compatibility_version 1
@@ -50,7 +50,7 @@ class Libserdes < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "43747411da3ad9e6245a89b1674cb03ca2430e0105408affbb64a8c39d28a461"
+    sha256 cellar: :any, tahoe: "f61da725eec5c56568ea4793dc185a46374f2e67d4210e79290362d2b01cd4af"
   end
 
 end

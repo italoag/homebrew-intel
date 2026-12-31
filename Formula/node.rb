@@ -331,7 +331,7 @@ class Node < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "1382a41b496923e231549caa81d41632b40b357281812e6a91d2ee232a3ade97"
+    sha256 tahoe: "ebd57cc9f7f94d041765cd257117973a09e171ddf331c33b4f5f3fc93fd3c371"
   end
 
 end

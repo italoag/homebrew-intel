@@ -97,7 +97,7 @@ class Gmime < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 tahoe: "ad1a796aee3d0ac72f3baebe570f447f816a3668c43fb75b3f11dd729411b8ee"
+    sha256 tahoe: "8f6a55eebce4d061f1faa2415f0d98b906bde0a8fa53214bf20eb801e7f21136"
   end
 
 end

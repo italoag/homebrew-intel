@@ -36,4 +36,9 @@ class Ffmpegthumbnailer < Formula
     system bin/"ffmpegthumbnailer", "-i", "v.mp4", "-o", "out.jpg"
     assert_path_exists testpath/"out.jpg", "Failed to create thumbnail!"
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 cellar: :any, tahoe: "b37f9a7edfe2d8618bda3bcf21e2a41108c89a8601bcd602ffc220a1137c95f7"
+  end
+
 end

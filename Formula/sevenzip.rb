@@ -1,10 +1,9 @@
 class Sevenzip < Formula
   desc "7-Zip is a file archiver with a high compression ratio"
   homepage "https://7-zip.org"
-  url "https://github.com/ip7z/7zip/archive/refs/tags/26.06.tar.gz"
-  sha256 "63bbf0ede83e4286ec8a2905ed732a12acc36dd4771984d870b054240ce761fa"
+  url "https://github.com/ip7z/7zip/archive/refs/tags/26.07.tar.gz"
+  sha256 "6e0abc1da308f547ffeb832d349de41b37c4f853e516d6fb19e7d6b5d368fa25"
   license all_of: ["LGPL-2.1-or-later", "BSD-3-Clause", "BSD-2-Clause", :public_domain]
-  revision 1
   compatibility_version 2
   head "https://github.com/ip7z/7zip.git", branch: "main"
 
@@ -122,7 +121,7 @@ class Sevenzip < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "1d5a1867d75d925bb5ce8c8c634cd83fb0a03bd63e54e504a861799f6584a456"
+    sha256 cellar: :any, tahoe: "f2bedf564897920ac8ffc2dae79a9dffe366a0911fbf7cbc7721c0420586f4b5"
   end
 
 end

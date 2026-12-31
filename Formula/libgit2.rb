@@ -1,10 +1,10 @@
 class Libgit2 < Formula
   desc "C library of Git core methods that is re-entrant and linkable"
   homepage "https://libgit2.org/"
-  url "https://github.com/libgit2/libgit2/archive/refs/tags/v1.9.8.tar.gz"
-  sha256 "392a850a06ae1810364c0bbdf0c7c25c969a0b9191455a44c256b8c65d4fa4ff"
+  url "https://github.com/libgit2/libgit2/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "8abf4c52a1494031a50ba2e9627027dee21a0c8b146b83b4c913eec21d9782f5"
   license "GPL-2.0-only" => { with: "GCC-exception-2.0" }
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/libgit2/libgit2.git", branch: "main"
 
   livecheck do
@@ -28,7 +28,7 @@ class Libgit2 < Formula
 
   def install
     # Remove bundled libraries
-    rm_r(Dir["deps/*"] - ["deps/ntlmclient", "deps/xdiff"])
+    rm_r(Dir["deps/*"] - ["deps/ntlmclient", "deps/reftable", "deps/xdiff"])
 
     args = %w[
       -DBUILD_EXAMPLES=OFF
@@ -38,8 +38,11 @@ class Libgit2 < Formula
       -DUSE_HTTP_PARSER=llhttp
       -DUSE_SSH=ON
     ]
-    # TODO: Switch to USE_REGEX in 1.10
-    args << "-DREGEX_BACKEND=pcre2" if OS.linux?
+    if OS.linux?
+      args << "-DUSE_REGEX=pcre2"
+      # Avoid opportunistic linkage with `krb5`
+      args << "-DUSE_AUTH_NEGOTIATE=OFF"
+    end
 
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *args, *std_cmake_args
     system "cmake", "--build", "build"
@@ -62,10 +65,9 @@ class Libgit2 < Formula
         return 0;
       }
     C
-    libssh2 = Formula["italoag/intel/libssh2"]
     flags = %W[
       -I#{include}
-      -I#{libssh2.opt_include}
+      -I#{formula_opt_include("libssh2")}
       -L#{lib}
       -lgit2
     ]
@@ -74,7 +76,7 @@ class Libgit2 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "fae69a861238f093af0faf745f0e7b2f38bd12ead5bff1b4d997c0b2f79cd9dc"
+    sha256 cellar: :any, tahoe: "d99a40cd3150d6f3a262200b009e2f555709e230dae37864a705dd15cf6bf983"
   end
 
 end

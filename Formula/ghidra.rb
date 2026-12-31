@@ -50,7 +50,7 @@ class Ghidra < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "e20ad201b4d797a66aa9d39c0b6342b0671540e53bdf746eb32611ee41a3a703"
+    sha256 cellar: :any_skip_relocation, tahoe: "4d9153bcce67cce0d11022fa5a1d01b04c5f5a22bc1bb2a1be63d2f44bbb31e3"
   end
 
 end

@@ -89,4 +89,9 @@ class Imagemagick < Formula
       assert_match feature, features
     end
   end
+  bottle do
+    root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
+    sha256 tahoe: "eac90f890c9b55b0b91fde6522e0c9ec2f4e3aa558be0eafe04b5418d2ed4051"
+  end
+
 end

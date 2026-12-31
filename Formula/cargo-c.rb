@@ -4,6 +4,7 @@ class CargoC < Formula
   url "https://github.com/lu-zero/cargo-c/archive/refs/tags/v0.10.28.tar.gz"
   sha256 "1069764333ff3ef36b8822be6a058d5241b4d12884ac003e7d66695a8a1238e9"
   license "MIT"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -14,7 +15,7 @@ class CargoC < Formula
 
   depends_on "italoag/intel/pkgconf" => :build
   depends_on "italoag/intel/rust" => :build
-  depends_on "italoag/intel/libgit2"
+  depends_on "italoag/intel/libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/rust-lang/rust/issues/167894
   depends_on "italoag/intel/libssh2"
   depends_on "italoag/intel/openssl@4"
 
@@ -52,8 +53,8 @@ class CargoC < Formula
     assert_match cargo_error, shell_output("#{bin}/cargo-cbuild cbuild 2>&1", 1)
 
     [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
       formula_opt_lib("libssh2")/shared_library("libssh2"),
+      dep("libgit2").opt_lib/shared_library("libgit2"),
       dep("openssl").opt_lib/shared_library("libssl"),
       dep("openssl").opt_lib/shared_library("libcrypto"),
     ].each do |library|
