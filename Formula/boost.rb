@@ -1,11 +1,10 @@
 class Boost < Formula
   desc "Collection of portable C++ source libraries"
   homepage "https://www.boost.org/"
-  url "https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz"
-  sha256 "ea7b982002cc9dfbe59b0b217b206f470dc75f3de0bb2973d844118934d82411"
+  url "https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.93.0-b2-nodocs.tar.xz"
+  sha256 "1baff5ff15cf3a36b09711761b2487bab4ad8a32b752419e60ea0c99ee04320f"
   license "BSL-1.0"
-  revision 1
-  compatibility_version 2
+  compatibility_version 3
   head "https://github.com/boostorg/boost.git", branch: "master"
 
   livecheck do
@@ -134,7 +133,7 @@ class Boost < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "48ee21e044299fc7d06c133015d8920ee102c65636c0cf0ad6e97ec862eed66d"
+    sha256 cellar: :any, tahoe: "3cbe01fbf68fa65292dccef5b750f745275e4caec7ec83adf58f823fd844af0e"
   end
 
 end

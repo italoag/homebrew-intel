@@ -4,6 +4,7 @@ class Edencommon < Formula
   url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.12.14.00.tar.gz"
   sha256 "e33ab577d896a0b95823bfe3c3e399b0e1dcbb56690adba7605632ca473bf0eb"
   license "MIT"
+  revision 1
   compatibility_version 1
   head "https://github.com/facebookexperimental/edencommon.git", branch: "main"
 
@@ -36,6 +37,7 @@ class Edencommon < Formula
 
     shared_args = %W[
       -DCMAKE_CXX_STANDARD=20
+      -DCMAKE_DISABLE_FIND_PACKAGE_LibUnwind=ON
       -DBUILD_SHARED_LIBS=ON
       -DCMAKE_INSTALL_RPATH=#{rpath}
     ]
@@ -70,7 +72,7 @@ class Edencommon < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "04e35787be845e54a396f9b44549058df234d6cc5bdcfa9133c746226c3a18dd"
+    sha256 cellar: :any, tahoe: "57f22e64befdf5021b2545b1e63a315f0789c89dfc9935010740205c23aa80b6"
   end
 
 end

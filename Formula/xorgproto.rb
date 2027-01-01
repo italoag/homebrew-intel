@@ -1,8 +1,8 @@
 class Xorgproto < Formula
   desc "X.Org: Protocol Headers"
   homepage "https://www.x.org/"
-  url "https://xorg.freedesktop.org/archive/individual/proto/xorgproto-2026.1.tar.gz"
-  sha256 "7fa90e48cbaca6bc4c99d176e88c5c147ab0ed42358e14a0869ee9c8a610ae7e"
+  url "https://xorg.freedesktop.org/archive/individual/proto/xorgproto-2026.2.tar.gz"
+  sha256 "0e015dd622e1e06fc6dade914623a4ab3438e2010d7462ac9b920b0b07de1ac1"
   license "MIT"
   compatibility_version 1
 
@@ -34,7 +34,7 @@ class Xorgproto < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "eacfb500de4ef0ec145e1ca2d020de9e05f09e69a9ed41aa10484ab7d83b4a0c"
+    sha256 cellar: :any_skip_relocation, tahoe: "c61fbb63d5510c686a0b651586dadafb889b4e06a21d02185f1828c6db71adcd"
   end
 
 end

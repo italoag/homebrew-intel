@@ -1,10 +1,9 @@
 class CargoC < Formula
   desc "Helper program to build and install c-like libraries"
   homepage "https://github.com/lu-zero/cargo-c"
-  url "https://github.com/lu-zero/cargo-c/archive/refs/tags/v0.10.28.tar.gz"
-  sha256 "1069764333ff3ef36b8822be6a058d5241b4d12884ac003e7d66695a8a1238e9"
+  url "https://github.com/lu-zero/cargo-c/archive/refs/tags/v0.10.29.tar.gz"
+  sha256 "019cae4c62cba9fee852b99f8147eda39d702690aa2dd7b1f4069691c3e6c207"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -64,7 +63,7 @@ class CargoC < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "254bca852af93bdaf2c28846c27152c7cc1106b4c3c2dafdae0bac8355f63ae9"
+    sha256 cellar: :any, tahoe: "2b9aa876fbaefdbd004373b8e3d8ddea5aeeaf6cfa79cda9c415fe786ec46e5b"
   end
 
 end
