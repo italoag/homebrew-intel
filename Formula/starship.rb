@@ -1,8 +1,8 @@
 class Starship < Formula
   desc "Cross-shell prompt for astronauts"
   homepage "https://starship.rs/"
-  url "https://github.com/starship/starship/archive/refs/tags/v1.28.1.tar.gz"
-  sha256 "5594f98715739cd399f5ffccedafe1ae3b159985d8bcd6cbc73ccf7e1b2c2c34"
+  url "https://github.com/starship/starship/archive/refs/tags/v1.28.2.tar.gz"
+  sha256 "80cdadb9e462d1abe7b588fd9112cce54f5f0b0977251fabfcae71e9adf87e30"
   license "ISC"
   head "https://github.com/starship/starship.git", branch: "main"
 
@@ -29,7 +29,7 @@ class Starship < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "07ffe2b478b35eb0111360492ed7b3fd4992d5311f6a133a08fc1fd017e45c19"
+    sha256 cellar: :any_skip_relocation, tahoe: "08b19ad7774365be040e77555336af4c5bed1fee28c5cf0c3e24f7920aac7376"
   end
 
 end

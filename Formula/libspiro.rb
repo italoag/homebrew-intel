@@ -1,29 +1,30 @@
 class Libspiro < Formula
   desc "Library to simplify the drawing of curves"
   homepage "https://github.com/fontforge/libspiro"
-  url "https://github.com/fontforge/libspiro/releases/download/20261208/libspiro-dist-20261208.tar.gz"
-  sha256 "26173531494e2da8661f59fde227449bbe447c1b5f88f78b416643be185d100b"
+  url "https://github.com/fontforge/libspiro/releases/download/20261231/libspiro-dist-20261231.tar.gz"
+  sha256 "6e365b1e4114cd97ee476fccd99a0221c7ab17822d557aeb4331e2ee8f056fa0"
   license "GPL-3.0-or-later"
   version_scheme 1
   compatibility_version 1
+  head "https://github.com/fontforge/libspiro.git", branch: "master"
 
 
-  head do
-    url "https://github.com/fontforge/libspiro.git", branch: "master"
+  depends_on "italoag/intel/autoconf" => :build
+  depends_on "italoag/intel/automake" => :build
+  depends_on "italoag/intel/libtool" => :build
 
-    depends_on "italoag/intel/autoconf" => :build
-    depends_on "italoag/intel/automake" => :build
-    depends_on "italoag/intel/libtool" => :build
+  # Fix inverted check using `sincos()` by default, which is missing on macOS 15
+  patch do
+    url "https://github.com/fontforge/libspiro/commit/a88a742e3f569c4e081635ada616e3ac4cba5333.patch?full_index=1"
+    sha256 "85dd5aa254eb7d4bdb2a3629ef60dbb6a3183bc4203781c401bd67f0aa0c6786"
+    type :unofficial
+    resolves "https://github.com/fontforge/libspiro/pull/34"
   end
 
   deny_network_access!
 
   def install
-    if build.head?
-      system "autoreconf", "--force", "--install", "--verbose"
-      system "automake"
-    end
-
+    system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--prefix=#{prefix}"
     system "make", "install"
   end
@@ -56,7 +57,7 @@ class Libspiro < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "0bb655fb813af7f550451d393ab1eabc0bb19fcb153e2c95b40b5d9f7514fa24"
+    sha256 cellar: :any, tahoe: "660907a9d00a61c8892db0b2129b7b4388d2dbfee8848d0960054b14401fca28"
   end
 
 end

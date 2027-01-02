@@ -1,8 +1,8 @@
 class AklompBase64 < Formula
   desc "Fast Base64 stream encoder/decoder in C99, with SIMD acceleration"
-  homepage "https://github.com/aklomp/base64"
-  url "https://github.com/aklomp/base64/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "2e84a02a0119c0c5baf0cd73e4b35ee5cd8878dca57309442ef21b0a8349660a"
+  homepage "https://github.com/aklomp/akbase64"
+  url "https://github.com/aklomp/akbase64/archive/refs/tags/v0.6.1.tar.gz"
+  sha256 "6d1c8284d9d946e21972a56925d9283cd16d679019627c40eb7708c0b73c6550"
   license "BSD-2-Clause"
   compatibility_version 1
 
@@ -27,7 +27,7 @@ class AklompBase64 < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "2d71edb7b53d572a7280cf461b7ac37755657e5abb20e96876a9c805e5eea21f"
+    sha256 cellar: :any, tahoe: "0d0f7ddeb5a2b95322350a11ce44e507629b9e327d0d9d6a4725815fb5a526a1"
   end
 
 end

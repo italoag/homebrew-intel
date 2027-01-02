@@ -4,6 +4,7 @@ class Merve < Formula
   url "https://github.com/nodejs/merve/archive/refs/tags/v1.2.4.tar.gz"
   sha256 "b1658109e8b8163f49ce2a334f5f825f42d5a3f4ad9b4b356bb0ec4c9f98807d"
   license "Apache-2.0"
+  revision 1
   compatibility_version 1
 
 
@@ -51,7 +52,7 @@ class Merve < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any, tahoe: "48b7ad79b4194dd0ccbfe5b5bdb523b336ab066e3f5b43bd9e620bcfcfa49f83"
+    sha256 cellar: :any, tahoe: "2705f370d73f8528a59e1bba8e43ba91146da1ac5f1c055c7989c58def111df2"
   end
 
 end

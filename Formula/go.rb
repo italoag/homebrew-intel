@@ -23,7 +23,7 @@ class Go < Formula
 
 
   on_macos do
-    depends_on macos: :monterey
+    depends_on macos: :ventura
   end
 
   # Don't update this unless this version cannot bootstrap the new version.
@@ -125,7 +125,7 @@ class Go < Formula
   end
   bottle do
     root_url "https://github.com/italoag/homebrew-intel/releases/download/tahoe-bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "c97567a215b6d77be3c6af58d599c3d1e5c72bc987ed3fa24b5e61ee4cbbfe50"
+    sha256 cellar: :any_skip_relocation, tahoe: "a0a19a6d96c33012daed1ebfb869e9d54110ea46b4f774a0d2792a4e0b090794"
   end
 
 end
